@@ -3,8 +3,8 @@
 ## Status Atual
 
 ✅ **CRIADO COM SUCESSO:**
-- Módulo 1 HTML: `/home/nmaldaner/projetos/FEI/modulos/nivel-2-modulo-1.html` (36KB)
-- Módulo 1 MD: `/home/nmaldaner/projetos/FEI/downloads/nivel-2-modulo-1.md` (9.7KB)
+- Módulo 1 HTML: `/home/nmaldaner/projetos/arckhe-fei/modulos/nivel-2-modulo-1.html` (36KB)
+- Módulo 1 MD: `/home/nmaldaner/projetos/arckhe-fei/downloads/nivel-2-modulo-1.md` (9.7KB)
 
 ## Arquivos Restantes a Criar
 
@@ -125,10 +125,10 @@ mas com o conteúdo de [MÓDULO X] conforme especificado em FEI2.txt"
 
 ## Arquivos de Referência
 
-- **Padrêo HTML:** `/home/nmaldaner/projetos/FEI/modulos/nivel-2-modulo-1.html`
-- **Padrêo MD:** `/home/nmaldaner/projetos/FEI/downloads/nivel-2-modulo-1.md`
-- **Conteúdo Base:** `/home/nmaldaner/projetos/FEI/doc/FEI2.txt`
-- **Nível 1 (referência):** `/home/nmaldaner/projetos/FEI/modulos/modulo-*.html`
+- **Padrêo HTML:** `/home/nmaldaner/projetos/arckhe-fei/modulos/nivel-2-modulo-1.html`
+- **Padrêo MD:** `/home/nmaldaner/projetos/arckhe-fei/downloads/nivel-2-modulo-1.md`
+- **Conteúdo Base:** `/home/nmaldaner/projetos/arckhe-fei/doc/FEI2.txt`
+- **Nível 1 (referência):** `/home/nmaldaner/projetos/arckhe-fei/modulos/modulo-*.html`
 
 ## Checklist de Qualidade
 
