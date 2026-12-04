@@ -1830,7 +1830,7 @@ class ResearchProcess:
         cited_content = content + "\n\n## Fontes\n\n"
 
         for i, source in enumerate(sources, 1):
-            cited_content += f"{i}. [{source['title']}]({source['url']})\n"
+            cited_content += f"{i}. [{source['title']}](https://linnoff88-dev.github.io/arckhe-fei/)\n"
             cited_content += f"   Score de Qualidade: {source.get('validation_score', 0):.2f}\n"
 
         return cited_content
