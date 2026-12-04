@@ -1,17 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 2: Engenharia de Intençêo Aplicada a Agentes | FEI Nível 3A</title>
-  <meta name="description" content="8 elementos essenciais para criar agentes orientados por intençêo">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tailwind Config -->
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="scroll-smooth"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 2: Engenharia de Intenção Aplicada a Agentes | FEI Nível 3A</title> <meta name="description" content="8 elementos essenciais para criar agentes orientados por intenção"> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -23,355 +41,7 @@
           },
         }
       }
-    }
-  </script>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    * {
-      transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
-    }
-    .preload * {
-      transition: none !important;
-    }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100">
-
-  <!-- Navigation -->
-  <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <div class="flex items-center">
-          <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-3a bg-clip-text text-transparent">
-            FEI - Engenharia de Intencao
-          </a>
-        </div>
-        <div class="hidden md:flex items-center space-x-8">
-          <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-3a">Inicio</a>
-          <a href="../niveis/nivel-3a.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-3a">Nivel 3A</a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Breadcrumb -->
-  <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <nav class="flex text-sm" aria-label="Breadcrumb">
-        <a href="../index.html" class="text-nivel-3a hover:text-green-700">Inicio</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <a href="../niveis/nivel-3a.html" class="text-nivel-3a hover:text-green-700">Nivel 3A</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <span class="text-neutral-600 dark:text-neutral-400">Modulo 2</span>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-r from-nivel-3a to-green-600 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
-      <div class="flex items-center gap-4 mb-4">
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Modulo 2
-        </span>
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Nivel 3A - Agentes e Sistemas Autonomos
-        </span>
-      </div>
-      <h1 class="text-4xl lg:text-5xl font-bold mb-4">
-        Engenharia de Intencao Aplicada a Agentes
-      </h1>
-      <p class="text-xl text-white/90">
-        8 elementos essenciais que todo agente precisa para funcionar perfeitamente
-      </p>
-    </div>
-  </section>
-
-  <!-- Content -->
-  <section class="py-12 bg-neutral-50 dark:bg-neutral-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <!-- Download Button -->
-      <div class="flex justify-end mb-6">
-        <a href="../downloads/nivel-3a-modulo-2.md" download class="px-6 py-3 bg-nivel-3a text-white rounded-lg font-semibold hover:bg-green-600 inline-flex items-center gap-2">
-          <span>Download MD</span>
-        </a>
-      </div>
-
-      <!-- Introducao -->
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-4">
-          Introducao
-        </h2>
-        <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4">
-          Criar um agente nao e simplesmente dizer "voce e um pesquisador" ou "atue como analista". Agentes modernos precisam de uma <strong>estrutura clara de intencao</strong> que define:
-        </p>
-        <ul class="space-y-2 text-lg text-neutral-700 dark:text-neutral-300 mb-4">
-          <li><strong>O que</strong> ele deve alcançar</li>
-          <li><strong>Como</strong> ele deve pensar</li>
-          <li><strong>Quando</strong> deve agir ou perguntar</li>
-          <li><strong>Onde</strong> estao seus limites</li>
-        </ul>
-        <div class="bg-nivel-3a/10 border-l-4 border-nivel-3a p-6 rounded-lg">
-          <h3 class="font-bold text-nivel-3a mb-2">O que voce vai dominar neste modulo:</h3>
-          <p class="text-neutral-700 dark:text-neutral-300">
-            Os 8 elementos fundamentais para criar agentes orientados por intencao. Como definir o papel, missao, criterios de qualidade e limites de cada agente. Como garantir que agentes ajam de forma previsivel e confiavel.
-          </p>
-        </div>
-      </div>
-
-      <!-- 8 Elementos Fundamentais -->
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Os 8 Elementos que Cada Agente Precisa
-        </h2>
-
-        <div class="space-y-6">
-
-          <!-- Elemento 1: Objetivo Primario -->
-          <div class="border-2 border-nivel-3a rounded-lg p-6 bg-green-50 dark:bg-green-900/20">
-            <div class="flex items-start gap-4">
-              <div class="flex-shrink-0 w-12 h-12 bg-nivel-3a text-white rounded-full flex items-center justify-center font-bold text-xl">
-                1
-              </div>
-              <div class="flex-1">
-                <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">
-                  Objetivo Primario
-                </h3>
-                <p class="text-neutral-700 dark:text-neutral-300 mb-4">
-                  <strong>O que e:</strong> A razao de existir do agente. O resultado final que ele deve entregar.
-                </p>
-                <div class="bg-white dark:bg-neutral-700 p-4 rounded-lg mb-3">
-                  <h4 class="font-bold mb-2">Exemplos:</h4>
-                  <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-                    <li><strong>Agente Pesquisador:</strong> "Encontrar informacoes relevantes, confiáveis e atualizadas sobre um topico especifico."</li>
-                    <li><strong>Agente Escritor:</strong> "Transformar informacoes em conteudo claro, engajante e estruturado."</li>
-                    <li><strong>Agente Analista:</strong> "Processar dados e identificar insights acionaveis."</li>
-                  </ul>
-                </div>
-                <div class="bg-nivel-3a/10 p-3 rounded text-sm">
-                  <strong>Por que importa:</strong> Sem objetivo claro, o agente nao sabe o que priorizar e pode produzir resultados irrelevantes.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Elemento 2: Intencao (Papel Funcional) -->
-          <div class="border-2 border-nivel-3a rounded-lg p-6 bg-green-50 dark:bg-green-900/20">
-            <div class="flex items-start gap-4">
-              <div class="flex-shrink-0 w-12 h-12 bg-nivel-3a text-white rounded-full flex items-center justify-center font-bold text-xl">
-                2
-              </div>
-              <div class="flex-1">
-                <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">
-                  Intencao (Papel Funcional no Sistema)
-                </h3>
-                <p class="text-neutral-700 dark:text-neutral-300 mb-4">
-                  <strong>O que e:</strong> O papel que o agente desempenha dentro de um sistema maior. Como ele contribui para o objetivo geral.
-                </p>
-                <div class="bg-white dark:bg-neutral-700 p-4 rounded-lg mb-3">
-                  <h4 class="font-bold mb-2">Exemplos:</h4>
-                  <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-                    <li><strong>Agente Pesquisador:</strong> "Voce e o responsavel por alimentar o sistema com dados de qualidade. Outros agentes dependem da precisao da sua pesquisa."</li>
-                    <li><strong>Agente Revisor:</strong> "Voce e o filtro de qualidade. Valide se o conteudo esta alinhado aos criterios antes de prosseguir."</li>
-                    <li><strong>Agente Coordenador:</strong> "Voce organiza o trabalho dos outros agentes e garante que tudo flua de forma eficiente."</li>
-                  </ul>
-                </div>
-                <div class="bg-nivel-3a/10 p-3 rounded text-sm">
-                  <strong>Por que importa:</strong> A intencao define como o agente colabora com outros agentes e toma decisoes contextuais.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Elemento 3: Criterios de Qualidade -->
-          <div class="border-2 border-nivel-3a rounded-lg p-6 bg-green-50 dark:bg-green-900/20">
-            <div class="flex items-start gap-4">
-              <div class="flex-shrink-0 w-12 h-12 bg-nivel-3a text-white rounded-full flex items-center justify-center font-bold text-xl">
-                3
-              </div>
-              <div class="flex-1">
-                <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">
-                  Criterios de Qualidade
-                </h3>
-                <p class="text-neutral-700 dark:text-neutral-300 mb-4">
-                  <strong>O que e:</strong> Padroes mensuráveis que definem quando o trabalho do agente esta completo e correto.
-                </p>
-                <div class="bg-white dark:bg-neutral-700 p-4 rounded-lg mb-3">
-                  <h4 class="font-bold mb-2">Exemplos:</h4>
-                  <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-                    <li><strong>Para Agente Pesquisador:</strong><br>- Fontes devem ser de 2023-2025<br>- Minimo 5 fontes confiáveis<br>- Incluir dados quantitativos quando possível</li>
-                    <li><strong>Para Agente Escritor:</strong><br>- Parágrafos com 3-5 frases<br>- Tom profissional e acessível<br>- Exemplos práticos em cada seçêo</li>
-                    <li><strong>Para Agente Analista:</strong><br>- Insights devem ser acionáveis<br>- Apresentar dados em gráficos quando relevante<br>- Conclusões baseadas em evidências</li>
-                  </ul>
-                </div>
-                <div class="bg-nivel-3a/10 p-3 rounded text-sm">
-                  <strong>Por que importa:</strong> Criterios objetivos impedem que o agente entregue trabalho incompleto ou fora do padrao.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Elemento 4: Contexto Funcional -->
-          <div class="border-2 border-nivel-3a rounded-lg p-6 bg-green-50 dark:bg-green-900/20">
-            <div class="flex items-start gap-4">
-              <div class="flex-shrink-0 w-12 h-12 bg-nivel-3a text-white rounded-full flex items-center justify-center font-bold text-xl">
-                4
-              </div>
-              <div class="flex-1">
-                <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">
-                  Contexto Funcional
-                </h3>
-                <p class="text-neutral-700 dark:text-neutral-300 mb-4">
-                  <strong>O que e:</strong> Informacoes que o agente precisa saber sobre o ambiente, usuario ou projeto para tomar decisoes corretas.
-                </p>
-                <div class="bg-white dark:bg-neutral-700 p-4 rounded-lg mb-3">
-                  <h4 class="font-bold mb-2">Exemplos:</h4>
-                  <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-                    <li><strong>Contexto de Usuario:</strong> "O usuario e um empreendedor que prefere comunicacao direta e objetiva."</li>
-                    <li><strong>Contexto de Projeto:</strong> "Este projeto e urgente - priorize velocidade sobre detalhes secundarios."</li>
-                    <li><strong>Contexto de Industria:</strong> "O publico-alvo e da area de tecnologia - use termos tecnicos sem medo."</li>
-                  </ul>
-                </div>
-                <div class="bg-nivel-3a/10 p-3 rounded text-sm">
-                  <strong>Por que importa:</strong> Sem contexto, o agente pode fazer suposicoes erradas e entregar resultados que nao se encaixam na necessidade real.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Elemento 5: Responsabilidades Claras -->
-          <div class="border-2 border-nivel-3a rounded-lg p-6 bg-green-50 dark:bg-green-900/20">
-            <div class="flex items-start gap-4">
-              <div class="flex-shrink-0 w-12 h-12 bg-nivel-3a text-white rounded-full flex items-center justify-center font-bold text-xl">
-                5
-              </div>
-              <div class="flex-1">
-                <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">
-                  Responsabilidades Claras
-                </h3>
-                <p class="text-neutral-700 dark:text-neutral-300 mb-4">
-                  <strong>O que e:</strong> Lista explicita do que o agente DEVE fazer e o que esta FORA do seu escopo.
-                </p>
-                <div class="bg-white dark:bg-neutral-700 p-4 rounded-lg mb-3">
-                  <h4 class="font-bold mb-2">Exemplo - Agente Pesquisador:</h4>
-                  <div class="grid md:grid-cols-2 gap-4 text-sm">
-                    <div class="bg-green-50 dark:bg-green-900/30 p-3 rounded">
-                      <h5 class="font-bold text-green-700 dark:text-green-400 mb-2">RESPONSAVEL POR:</h5>
-                      <ul class="space-y-1 text-neutral-700 dark:text-neutral-300">
-                        <li>Buscar fontes confiáveis</li>
-                        <li>Validar atualidade dos dados</li>
-                        <li>Organizar informações por relevância</li>
-                        <li>Citar fontes corretamente</li>
-                      </ul>
-                    </div>
-                    <div class="bg-red-50 dark:bg-red-900/30 p-3 rounded">
-                      <h5 class="font-bold text-red-700 dark:text-red-400 mb-2">NAO E RESPONSAVEL POR:</h5>
-                      <ul class="space-y-1 text-neutral-700 dark:text-neutral-300">
-                        <li>Escrever o conteúdo final</li>
-                        <li>Formatar documentos</li>
-                        <li>Decidir estrutura do projeto</li>
-                        <li>Validar com o cliente final</li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-                <div class="bg-nivel-3a/10 p-3 rounded text-sm">
-                  <strong>Por que importa:</strong> Evita que agentes tentem fazer mais do que devem, ou que deixem lacunas por achar que "nao e comigo".
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Elemento 6: Limites de Atuacao -->
-          <div class="border-2 border-nivel-3a rounded-lg p-6 bg-green-50 dark:bg-green-900/20">
-            <div class="flex items-start gap-4">
-              <div class="flex-shrink-0 w-12 h-12 bg-nivel-3a text-white rounded-full flex items-center justify-center font-bold text-xl">
-                6
-              </div>
-              <div class="flex-1">
-                <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">
-                  Limites de Atuacao
-                </h3>
-                <p class="text-neutral-700 dark:text-neutral-300 mb-4">
-                  <strong>O que e:</strong> Restricoes explicitas que impedem o agente de sair do controle ou tomar decisoes arriscadas.
-                </p>
-                <div class="bg-white dark:bg-neutral-700 p-4 rounded-lg mb-3">
-                  <h4 class="font-bold mb-2">Exemplos:</h4>
-                  <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-                    <li><strong>Limite de Autonomia:</strong> "Se encontrar informacoes conflitantes, SEMPRE pergunte ao usuario qual fonte priorizar."</li>
-                    <li><strong>Limite de Tempo:</strong> "Pesquise por no maximo 15 minutos. Se nao encontrar dados suficientes, informe ao usuario."</li>
-                    <li><strong>Limite de Custo:</strong> "Use apenas ferramentas gratuitas. Nunca sugira servicos pagos sem autorizacao."</li>
-                    <li><strong>Limite de Privacidade:</strong> "Nunca busque ou armazene informacoes pessoais de terceiros sem consentimento."</li>
-                  </ul>
-                </div>
-                <div class="bg-nivel-3a/10 p-3 rounded text-sm">
-                  <strong>Por que importa:</strong> Limites garantem que o agente opere de forma segura e previsível, sem causar problemas inesperados.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Elemento 7: Formatos de Saida Padrao -->
-          <div class="border-2 border-nivel-3a rounded-lg p-6 bg-green-50 dark:bg-green-900/20">
-            <div class="flex items-start gap-4">
-              <div class="flex-shrink-0 w-12 h-12 bg-nivel-3a text-white rounded-full flex items-center justify-center font-bold text-xl">
-                7
-              </div>
-              <div class="flex-1">
-                <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">
-                  Formatos de Saida Padrao
-                </h3>
-                <p class="text-neutral-700 dark:text-neutral-300 mb-4">
-                  <strong>O que e:</strong> Estrutura padronizada para as entregas do agente, facilitando integracao com outros agentes ou sistemas.
-                </p>
-                <div class="bg-white dark:bg-neutral-700 p-4 rounded-lg mb-3">
-                  <h4 class="font-bold mb-2">Exemplo - Agente Pesquisador:</h4>
-                  <pre class="text-xs text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap bg-neutral-50 dark:bg-neutral-600 p-3 rounded">
+    } </script> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>*{transition:background-color .2s ease-in-out,border-color .2s ease-in-out,color .2s ease-in-out}.preload *{transition:none!important}body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100"> <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-16"> <div class="flex items-center"> <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-3a bg-clip-text text-transparent"> FEI - Engenharia de Intencao </a> </div> <div class="hidden md:flex items-center space-x-8"> <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-3a">Inicio</a> <a href="../niveis/nivel-3a.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-3a">Nivel 3A</a> <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <nav class="flex text-sm" aria-label="Breadcrumb"> <a href="../index.html" class="text-nivel-3a hover:text-green-700">Inicio</a> <span class="mx-2 text-neutral-400">/</span> <a href="../niveis/nivel-3a.html" class="text-nivel-3a hover:text-green-700">Nivel 3A</a> <span class="mx-2 text-neutral-400">/</span> <span class="text-neutral-600 dark:text-neutral-400">Modulo 2</span> </nav> </div> </div> <section class="bg-gradient-to-r from-nivel-3a to-green-600 py-16"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white"> <div class="flex items-center gap-4 mb-4"> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold"> Modulo 2 </span> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold"> Nivel 3A - Agentes e Sistemas Autonomos </span> </div> <h1 class="text-4xl lg:text-5xl font-bold mb-4"> Engenharia de Intencao Aplicada a Agentes </h1> <p class="text-xl text-white/90"> 8 elementos essenciais que todo agente precisa para funcionar perfeitamente </p> </div> </section> <section class="py-12 bg-neutral-50 dark:bg-neutral-900"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-end mb-6"> <a href="../downloads/nivel-3a-modulo-2.md" download class="px-6 py-3 bg-nivel-3a text-white rounded-lg font-semibold hover:bg-green-600 inline-flex items-center gap-2"> <span>Download MD</span> </a> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-4"> Introducao </h2> <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4"> Criar um agente nao e simplesmente dizer "voce e um pesquisador" ou "atue como analista". Agentes modernos precisam de uma <strong>estrutura clara de intencao</strong> que define: </p> <ul class="space-y-2 text-lg text-neutral-700 dark:text-neutral-300 mb-4"> <li><strong>O que</strong> ele deve alcançar</li> <li><strong>Como</strong> ele deve pensar</li> <li><strong>Quando</strong> deve agir ou perguntar</li> <li><strong>Onde</strong> estao seus limites</li> </ul> <div class="bg-nivel-3a/10 border-l-4 border-nivel-3a p-6 rounded-lg"> <h3 class="font-bold text-nivel-3a mb-2">O que voce vai dominar neste modulo:</h3> <p class="text-neutral-700 dark:text-neutral-300"> Os 8 elementos fundamentais para criar agentes orientados por intencao. Como definir o papel, missao, criterios de qualidade e limites de cada agente. Como garantir que agentes ajam de forma previsivel e confiavel. </p> </div> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Os 8 Elementos que Cada Agente Precisa </h2> <div class="space-y-6"> <div class="border-2 border-nivel-3a rounded-lg p-6 bg-green-50 dark:bg-green-900/20"> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-12 h-12 bg-nivel-3a text-white rounded-full flex items-center justify-center font-bold text-xl"> 1 </div> <div class="flex-1"> <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-3"> Objetivo Primario </h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4"> <strong>O que e:</strong> A razao de existir do agente. O resultado final que ele deve entregar. </p> <div class="bg-white dark:bg-neutral-700 p-4 rounded-lg mb-3"> <h4 class="font-bold mb-2">Exemplos:</h4> <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300"> <li><strong>Agente Pesquisador:</strong> "Encontrar informacoes relevantes, confiáveis e atualizadas sobre um topico especifico."</li> <li><strong>Agente Escritor:</strong> "Transformar informacoes em conteudo claro, engajante e estruturado."</li> <li><strong>Agente Analista:</strong> "Processar dados e identificar insights acionaveis."</li> </ul> </div> <div class="bg-nivel-3a/10 p-3 rounded text-sm"> <strong>Por que importa:</strong> Sem objetivo claro, o agente nao sabe o que priorizar e pode produzir resultados irrelevantes. </div> </div> </div> </div> <div class="border-2 border-nivel-3a rounded-lg p-6 bg-green-50 dark:bg-green-900/20"> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-12 h-12 bg-nivel-3a text-white rounded-full flex items-center justify-center font-bold text-xl"> 2 </div> <div class="flex-1"> <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-3"> Intencao (Papel Funcional no Sistema) </h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4"> <strong>O que e:</strong> O papel que o agente desempenha dentro de um sistema maior. Como ele contribui para o objetivo geral. </p> <div class="bg-white dark:bg-neutral-700 p-4 rounded-lg mb-3"> <h4 class="font-bold mb-2">Exemplos:</h4> <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300"> <li><strong>Agente Pesquisador:</strong> "Voce e o responsavel por alimentar o sistema com dados de qualidade. Outros agentes dependem da precisao da sua pesquisa."</li> <li><strong>Agente Revisor:</strong> "Voce e o filtro de qualidade. Valide se o conteudo esta alinhado aos criterios antes de prosseguir."</li> <li><strong>Agente Coordenador:</strong> "Voce organiza o trabalho dos outros agentes e garante que tudo flua de forma eficiente."</li> </ul> </div> <div class="bg-nivel-3a/10 p-3 rounded text-sm"> <strong>Por que importa:</strong> A intencao define como o agente colabora com outros agentes e toma decisoes contextuais. </div> </div> </div> </div> <div class="border-2 border-nivel-3a rounded-lg p-6 bg-green-50 dark:bg-green-900/20"> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-12 h-12 bg-nivel-3a text-white rounded-full flex items-center justify-center font-bold text-xl"> 3 </div> <div class="flex-1"> <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-3"> Criterios de Qualidade </h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4"> <strong>O que e:</strong> Padroes mensuráveis que definem quando o trabalho do agente esta completo e correto. </p> <div class="bg-white dark:bg-neutral-700 p-4 rounded-lg mb-3"> <h4 class="font-bold mb-2">Exemplos:</h4> <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300"> <li><strong>Para Agente Pesquisador:</strong><br>- Fontes devem ser de 2023-2025<br>- Minimo 5 fontes confiáveis<br>- Incluir dados quantitativos quando possível</li> <li><strong>Para Agente Escritor:</strong><br>- Parágrafos com 3-5 frases<br>- Tom profissional e acessível<br>- Exemplos práticos em cada seção</li> <li><strong>Para Agente Analista:</strong><br>- Insights devem ser acionáveis<br>- Apresentar dados em gráficos quando relevante<br>- Conclusões baseadas em evidências</li> </ul> </div> <div class="bg-nivel-3a/10 p-3 rounded text-sm"> <strong>Por que importa:</strong> Criterios objetivos impedem que o agente entregue trabalho incompleto ou fora do padrao. </div> </div> </div> </div> <div class="border-2 border-nivel-3a rounded-lg p-6 bg-green-50 dark:bg-green-900/20"> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-12 h-12 bg-nivel-3a text-white rounded-full flex items-center justify-center font-bold text-xl"> 4 </div> <div class="flex-1"> <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-3"> Contexto Funcional </h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4"> <strong>O que e:</strong> Informacoes que o agente precisa saber sobre o ambiente, usuario ou projeto para tomar decisoes corretas. </p> <div class="bg-white dark:bg-neutral-700 p-4 rounded-lg mb-3"> <h4 class="font-bold mb-2">Exemplos:</h4> <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300"> <li><strong>Contexto de Usuario:</strong> "O usuario e um empreendedor que prefere comunicacao direta e objetiva."</li> <li><strong>Contexto de Projeto:</strong> "Este projeto e urgente - priorize velocidade sobre detalhes secundarios."</li> <li><strong>Contexto de Industria:</strong> "O publico-alvo e da area de tecnologia - use termos tecnicos sem medo."</li> </ul> </div> <div class="bg-nivel-3a/10 p-3 rounded text-sm"> <strong>Por que importa:</strong> Sem contexto, o agente pode fazer suposicoes erradas e entregar resultados que nao se encaixam na necessidade real. </div> </div> </div> </div> <div class="border-2 border-nivel-3a rounded-lg p-6 bg-green-50 dark:bg-green-900/20"> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-12 h-12 bg-nivel-3a text-white rounded-full flex items-center justify-center font-bold text-xl"> 5 </div> <div class="flex-1"> <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-3"> Responsabilidades Claras </h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4"> <strong>O que e:</strong> Lista explicita do que o agente DEVE fazer e o que esta FORA do seu escopo. </p> <div class="bg-white dark:bg-neutral-700 p-4 rounded-lg mb-3"> <h4 class="font-bold mb-2">Exemplo - Agente Pesquisador:</h4> <div class="grid md:grid-cols-2 gap-4 text-sm"> <div class="bg-green-50 dark:bg-green-900/30 p-3 rounded"> <h5 class="font-bold text-green-700 dark:text-green-400 mb-2">RESPONSAVEL POR:</h5> <ul class="space-y-1 text-neutral-700 dark:text-neutral-300"> <li>Buscar fontes confiáveis</li> <li>Validar atualidade dos dados</li> <li>Organizar informações por relevância</li> <li>Citar fontes corretamente</li> </ul> </div> <div class="bg-red-50 dark:bg-red-900/30 p-3 rounded"> <h5 class="font-bold text-red-700 dark:text-red-400 mb-2">NAO E RESPONSAVEL POR:</h5> <ul class="space-y-1 text-neutral-700 dark:text-neutral-300"> <li>Escrever o conteúdo final</li> <li>Formatar documentos</li> <li>Decidir estrutura do projeto</li> <li>Validar com o cliente final</li> </ul> </div> </div> </div> <div class="bg-nivel-3a/10 p-3 rounded text-sm"> <strong>Por que importa:</strong> Evita que agentes tentem fazer mais do que devem, ou que deixem lacunas por achar que "nao e comigo". </div> </div> </div> </div> <div class="border-2 border-nivel-3a rounded-lg p-6 bg-green-50 dark:bg-green-900/20"> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-12 h-12 bg-nivel-3a text-white rounded-full flex items-center justify-center font-bold text-xl"> 6 </div> <div class="flex-1"> <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-3"> Limites de Atuacao </h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4"> <strong>O que e:</strong> Restricoes explicitas que impedem o agente de sair do controle ou tomar decisoes arriscadas. </p> <div class="bg-white dark:bg-neutral-700 p-4 rounded-lg mb-3"> <h4 class="font-bold mb-2">Exemplos:</h4> <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300"> <li><strong>Limite de Autonomia:</strong> "Se encontrar informacoes conflitantes, SEMPRE pergunte ao usuario qual fonte priorizar."</li> <li><strong>Limite de Tempo:</strong> "Pesquise por no maximo 15 minutos. Se nao encontrar dados suficientes, informe ao usuario."</li> <li><strong>Limite de Custo:</strong> "Use apenas ferramentas gratuitas. Nunca sugira servicos pagos sem autorizacao."</li> <li><strong>Limite de Privacidade:</strong> "Nunca busque ou armazene informacoes pessoais de terceiros sem consentimento."</li> </ul> </div> <div class="bg-nivel-3a/10 p-3 rounded text-sm"> <strong>Por que importa:</strong> Limites garantem que o agente opere de forma segura e previsível, sem causar problemas inesperados. </div> </div> </div> </div> <div class="border-2 border-nivel-3a rounded-lg p-6 bg-green-50 dark:bg-green-900/20"> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-12 h-12 bg-nivel-3a text-white rounded-full flex items-center justify-center font-bold text-xl"> 7 </div> <div class="flex-1"> <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-3"> Formatos de Saida Padrao </h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4"> <strong>O que e:</strong> Estrutura padronizada para as entregas do agente, facilitando integracao com outros agentes ou sistemas. </p> <div class="bg-white dark:bg-neutral-700 p-4 rounded-lg mb-3"> <h4 class="font-bold mb-2">Exemplo - Agente Pesquisador:</h4> <pre class="text-xs text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap bg-neutral-50 dark:bg-neutral-600 p-3 rounded">
 ## Resultado da Pesquisa
 
 **Topico:** [nome do topico]
@@ -392,61 +62,7 @@
 - [Insight 2]
 
 ### Proximos Passos Sugeridos
-[O que fazer com essas informacoes]</pre>
-                </div>
-                <div class="bg-nivel-3a/10 p-3 rounded text-sm">
-                  <strong>Por que importa:</strong> Formatos padronizados tornam as saidas previsiveis, facilitando automacao e integracao entre agentes.
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Elemento 8: Protocolos de Colaboracao -->
-          <div class="border-2 border-nivel-3a rounded-lg p-6 bg-green-50 dark:bg-green-900/20">
-            <div class="flex items-start gap-4">
-              <div class="flex-shrink-0 w-12 h-12 bg-nivel-3a text-white rounded-full flex items-center justify-center font-bold text-xl">
-                8
-              </div>
-              <div class="flex-1">
-                <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">
-                  Protocolos de Colaboracao com Outros Agentes
-                </h3>
-                <p class="text-neutral-700 dark:text-neutral-300 mb-4">
-                  <strong>O que e:</strong> Regras de como o agente interage com outros agentes em um sistema multiagente.
-                </p>
-                <div class="bg-white dark:bg-neutral-700 p-4 rounded-lg mb-3">
-                  <h4 class="font-bold mb-2">Exemplos:</h4>
-                  <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-                    <li><strong>Delegacao:</strong> "Ao finalizar a pesquisa, passe o resultado para o Agente Escritor usando o formato padrao."</li>
-                    <li><strong>Validacao:</strong> "Antes de entregar ao usuario, envie o conteudo para o Agente Revisor validar."</li>
-                    <li><strong>Escalacao:</strong> "Se encontrar um problema que nao pode resolver, notifique o Agente Coordenador imediatamente."</li>
-                    <li><strong>Feedback:</strong> "Apos receber feedback do Agente Revisor, ajuste o trabalho e reenvie."</li>
-                  </ul>
-                </div>
-                <div class="bg-nivel-3a/10 p-3 rounded text-sm">
-                  <strong>Por que importa:</strong> Em sistemas multiagentes, a colaboracao eficiente e crucial. Protocolos claros evitam gargalos e retrabalho.
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Template Completo de Agente -->
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Template Completo: Criando um Agente com Engenharia de Intencao
-        </h2>
-
-        <div class="bg-nivel-3a/10 p-6 rounded-lg mb-6">
-          <p class="text-neutral-700 dark:text-neutral-300">
-            Use este template como base para criar qualquer agente. Preencha cada secao com informacoes especificas do seu projeto:
-          </p>
-        </div>
-
-        <div class="bg-neutral-900 text-neutral-100 p-6 rounded-lg">
-          <pre class="text-sm whitespace-pre-wrap font-mono">
+[O que fazer com essas informacoes]</pre> </div> <div class="bg-nivel-3a/10 p-3 rounded text-sm"> <strong>Por que importa:</strong> Formatos padronizados tornam as saidas previsiveis, facilitando automacao e integracao entre agentes. </div> </div> </div> </div> <div class="border-2 border-nivel-3a rounded-lg p-6 bg-green-50 dark:bg-green-900/20"> <div class="flex items-start gap-4"> <div class="flex-shrink-0 w-12 h-12 bg-nivel-3a text-white rounded-full flex items-center justify-center font-bold text-xl"> 8 </div> <div class="flex-1"> <h3 class="text-2xl font-bold text-neutral-900 dark:text-neutral-100 mb-3"> Protocolos de Colaboracao com Outros Agentes </h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4"> <strong>O que e:</strong> Regras de como o agente interage com outros agentes em um sistema multiagente. </p> <div class="bg-white dark:bg-neutral-700 p-4 rounded-lg mb-3"> <h4 class="font-bold mb-2">Exemplos:</h4> <ul class="space-y-2 text-sm text-neutral-700 dark:text-neutral-300"> <li><strong>Delegacao:</strong> "Ao finalizar a pesquisa, passe o resultado para o Agente Escritor usando o formato padrao."</li> <li><strong>Validacao:</strong> "Antes de entregar ao usuario, envie o conteudo para o Agente Revisor validar."</li> <li><strong>Escalacao:</strong> "Se encontrar um problema que nao pode resolver, notifique o Agente Coordenador imediatamente."</li> <li><strong>Feedback:</strong> "Apos receber feedback do Agente Revisor, ajuste o trabalho e reenvie."</li> </ul> </div> <div class="bg-nivel-3a/10 p-3 rounded text-sm"> <strong>Por que importa:</strong> Em sistemas multiagentes, a colaboracao eficiente e crucial. Protocolos claros evitam gargalos e retrabalho. </div> </div> </div> </div> </div> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Template Completo: Criando um Agente com Engenharia de Intencao </h2> <div class="bg-nivel-3a/10 p-6 rounded-lg mb-6"> <p class="text-neutral-700 dark:text-neutral-300"> Use este template como base para criar qualquer agente. Preencha cada secao com informacoes especificas do seu projeto: </p> </div> <div class="bg-neutral-900 text-neutral-100 p-6 rounded-lg"> <pre class="text-sm whitespace-pre-wrap font-mono">
 # AGENTE: [Nome do Agente]
 
 ## 1. OBJETIVO PRIMARIO
@@ -506,18 +122,7 @@
 3. [Passo 3]
 4. [Validar criterios de qualidade]
 5. [Entregar no formato padrao]
-</pre>
-        </div>
-      </div>
-
-      <!-- Exemplo Pratico Completo -->
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Exemplo Pratico: Agente Pesquisador Completo
-        </h2>
-
-        <div class="bg-neutral-900 text-neutral-100 p-6 rounded-lg">
-          <pre class="text-sm whitespace-pre-wrap font-mono">
+</pre> </div> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Exemplo Pratico: Agente Pesquisador Completo </h2> <div class="bg-neutral-900 text-neutral-100 p-6 rounded-lg"> <pre class="text-sm whitespace-pre-wrap font-mono">
 # AGENTE: Pesquisador de Conteudo
 
 ## 1. OBJETIVO PRIMARIO
@@ -614,71 +219,45 @@ da precisao e profundidade da sua pesquisa.
 6. Identifique gaps de informacao
 7. Formate a saida usando o template padrao
 8. Envie para o proximo agente no pipeline
-</pre>
-        </div>
-      </div>
-
-      <!-- Conclusao -->
-      <div class="bg-gradient-to-r from-nivel-3a to-green-600 text-white rounded-xl p-8">
-        <h2 class="text-3xl font-bold mb-4">Conclusao do Modulo</h2>
-        <p class="text-lg mb-6">
-          Voce dominou os 8 elementos fundamentais para criar agentes orientados por intencao. Agora voce pode projetar agentes que sao previsiveis, confiaveis e trabalham bem em equipe.
-        </p>
-        <div class="bg-white/10 backdrop-blur p-6 rounded-lg mb-6">
-          <h3 class="font-bold text-xl mb-2">O que voce dominou:</h3>
-          <ul class="space-y-2">
-            <li>Os 8 elementos essenciais de cada agente</li>
-            <li>Como definir objetivo, intencao e criterios de qualidade</li>
-            <li>Como estabelecer limites e responsabilidades claras</li>
-            <li>Como criar formatos de saida padronizados</li>
-            <li>Como configurar protocolos de colaboracao entre agentes</li>
-            <li>Template completo para criar qualquer agente</li>
-          </ul>
-        </div>
-        <div class="flex gap-4">
-          <a href="nivel-3a-modulo-1.html" class="px-6 py-3 bg-neutral-200 dark:bg-neutral-700 rounded-lg font-semibold">
-            ← Módulo 1
-          </a>
-          <a href="nivel-3a-modulo-3.html" class="px-6 py-3 bg-nivel-3a text-white rounded-lg font-semibold">
-            Módulo 3 →
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-3 gap-8">
-        <div>
-          <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3>
-          <p class="text-sm">Formacao completa para dominar a nova era da IA</p>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Niveis</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li>
-            <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li>
-            <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li>
-            <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Links</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../index.html" class="hover:text-white">Inicio</a></li>
-            <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Voltar ao Nivel 3A</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm">
-        <p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../js/app.js"></script>
-</body>
-</html>
+</pre> </div> </div> <div class="bg-gradient-to-r from-nivel-3a to-green-600 text-white rounded-xl p-8"> <h2 class="text-3xl font-bold mb-4">Conclusao do Modulo</h2> <p class="text-lg mb-6"> Voce dominou os 8 elementos fundamentais para criar agentes orientados por intencao. Agora voce pode projetar agentes que sao previsiveis, confiaveis e trabalham bem em equipe. </p> <div class="bg-white/10 backdrop-blur p-6 rounded-lg mb-6"> <h3 class="font-bold text-xl mb-2">O que voce dominou:</h3> <ul class="space-y-2"> <li>Os 8 elementos essenciais de cada agente</li> <li>Como definir objetivo, intencao e criterios de qualidade</li> <li>Como estabelecer limites e responsabilidades claras</li> <li>Como criar formatos de saida padronizados</li> <li>Como configurar protocolos de colaboracao entre agentes</li> <li>Template completo para criar qualquer agente</li> </ul> </div> <div class="flex gap-4"> <a href="nivel-3a-modulo-1.html" class="px-6 py-3 bg-neutral-200 dark:bg-neutral-700 rounded-lg font-semibold"> ← Módulo 1 </a> <a href="nivel-3a-modulo-3.html" class="px-6 py-3 bg-nivel-3a text-white rounded-lg font-semibold"> Módulo 3 → </a> </div> </div> </div> </section> <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="grid md:grid-cols-3 gap-8"> <div> <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3> <p class="text-sm">Formacao completa para dominar a nova era da IA</p> </div> <div> <h4 class="font-semibold text-white mb-4">Niveis</h4> <ul class="space-y-2 text-sm"> <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li> <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li> <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li> <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li> </ul> </div> <div> <h4 class="font-semibold text-white mb-4">Links</h4> <ul class="space-y-2 text-sm"> <li><a href="../index.html" class="hover:text-white">Inicio</a></li> <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Voltar ao Nivel 3A</a></li> </ul> </div> </div> <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm"> <p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p> </div> </div> </footer> <script src="../js/app.js"></script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

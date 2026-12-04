@@ -1,229 +1,115 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 5: Exercicios Progressivos | FEI Nível 2</title>
-  <meta name="description" content="Nivel 2 - Programa Completo">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'nivel-1': '#3B82F6',
-            'nivel-2': '#9b59b6',
-            'nivel-3a': '#10B981',
-            'nivel-4s': '#6C67BD',
-          },
+<!DOCTYPE html><html lang="pt-BR" class="scroll-smooth"><head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
         }
-      }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
     }
-  </script>
+  })(); </script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Módulo 5: Exercicios Progressivos | FEI Nível 2</title><meta name="description" content="Nivel 2 - Programa Completo"><script src="https://cdn.tailwindcss.com"></script><script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+'nivel-1': '#3B82F6',
+'nivel-2': '#9b59b6',
+'nivel-3a': '#10B981',
+'nivel-4s': '#6C67BD',
+},
+}
+}
+}
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"><style>
+* {
+transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
+}
+.preload * {
+transition: none !important;
+}
+body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    * {
-      transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
-    }
-    .preload * {
-      transition: none !important;
-    }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-  
 /* === ARCKHÉ Responsive === */
 @media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
+body { font-size: 15px; }
+.wrap, .container, .maxw { padding: 0 1rem; }
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.nav, .menu { flex-wrap: wrap; }
+.btn, .cta { width: 100%; text-align: center; }
+.hero, .banner { padding: 2rem 1rem; }
+table { display: block; overflow-x: auto; }
+pre { font-size: 0.8rem; overflow-x: auto; }
+img, video { max-width: 100%; height: auto; }
 }
 @media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
+body { font-size: 14px; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.btn, .cta { padding: 0.7rem 1rem; }
 }
 @media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+.wrap, .container { max-width: 1100px; margin: 0 auto; }
 }
 /* Viewport meta (se não existir) */
 
-</style>
-</head>
-<body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100">
-
-  <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <div class="flex items-center">
-          <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-2 bg-clip-text text-transparent">
-            FEI - Engenharia de Intencao
-          </a>
-        </div>
-        <div class="hidden md:flex items-center space-x-8">
-          <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-2">Inicio</a>
-          <a href="../niveis/nivel-2.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-2">Nivel 2</a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <nav class="flex text-sm" aria-label="Breadcrumb">
-        <a href="../index.html" class="text-nivel-2 hover:text-purple-700">Inicio</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <a href="../niveis/nivel-2.html" class="text-nivel-2 hover:text-purple-700">Nivel 2</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <span class="text-neutral-600 dark:text-neutral-400">Modulo 5</span>
-      </nav>
-    </div>
-  </div>
-
-  <section class="bg-gradient-to-r from-nivel-2 to-purple-600 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
-      <div class="flex items-center gap-4 mb-4">
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Modulo 5
-        </span>
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Nivel 2 - Programa Completo
-        </span>
-      </div>
-      <h1 class="text-4xl lg:text-5xl font-bold mb-4">
-        Exercicios Progressivos
-      </h1>
-      <p class="text-xl text-white/90">
-        Nivel 2 - Programa Completo
-      </p>
-    </div>
-  </section>
-
-  <section class="py-12 bg-neutral-50 dark:bg-neutral-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <div class="flex justify-end mb-6">
-        <a href="../downloads/nivel-2-modulo-5.md" download class="px-6 py-3 bg-nivel-2 text-white rounded-lg font-semibold hover:bg-purple-600 inline-flex items-center gap-2">
-          <span>Download MD</span>
-        </a>
-      </div>
-
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Nivel 2 - Programa Completo
-        </h2>
-        <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">FEI - Formacao em Engenharia de Intencao</p>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Introducao
-        </h2>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-4">Este e o modulo mais importante para sua transformacao: de executor para <strong>designer de intencao</strong>.</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Voce fara <strong>12 exercicios progressivos</strong> que evoluem sua habilidade de forma gradual e sistematica. Cada exercicio e projetado para desenvolver uma competencia especifica, construindo sobre as anteriores.</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Por Que Este Modulo E Crucial</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Conhecimento sem pratica deliberada e ilusao de competencia. Voce pode entender perfeitamente a teoria das 7 etapas e ainda criar intencoes mediacres se nao treinar ativamente.</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Este modulo e seu treino. Cada exercicio foi desenhado para:</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li><strong>Isolar uma habilidade especifica</strong> (nao tentar tudo de uma vez)</li>
-<li><strong>Progredir incrementalmente</strong> (do simples ao complexo)</li>
-<li><strong>Fornecer feedback claro</strong> (voce sabera se acertou ou errou)</li>
-<li><strong>Construir muscle memory</strong> (ate virar automatico)</li>
-</ul>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Estrutura dos Exercicios</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Cada exercicio contem:</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">1. <strong>Nivel de dificuldade</strong> (iniciante, intermediario, avancado)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">2. <strong>Objetivo de aprendizagem</strong> (qual habilidade especifica desenvolve)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">3. <strong>Instrucoes detalhadas</strong> (o que fazer exatamente)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">4. <strong>Exemplo completo</strong> (caso demonstrativo)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">5. <strong>Dicas praticas</strong> (como evitar armadilhas comuns)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">6. <strong>Gabarito/solucao sugerida</strong> (para auto-avaliacao)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">7. <strong>Como avaliar sua resposta</strong> (criterios de qualidade)</p>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Exercicio 1: Converter Prompts Antigos em Intencoes Modernas
-        </h2>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Nivel:</strong> Iniciante</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Tempo estimado:</strong> 30-40 minutos</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Habilidade desenvolvida:</strong> Identificar elementos ultrapassados e aplicar estrutura moderna</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Objetivo de Aprendizagem</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Desenvolver o "olho clinico" para identificar problemas em prompts tradicionais e a habilidade de transformalos sistematicamente em Engenharia de Intencao.</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Esta habilidade e fundamental porque:</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Voce ja tem centenas de prompts salvos que precisa modernizar</li>
-<li>Colegas e clientes vao pedir ajuda com prompts antigos</li>
-<li>Identificar problemas e o primeiro passo para corrigir</li>
-</ul>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Instrucoes Detalhadas</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Voce recebera 5 prompts antigos. Para cada um:</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passo 1:</strong> Identifique os problemas especificos</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Roleplay desnecessario?</li>
-<li>Formato engessado?</li>
-<li>Falta de contexto?</li>
-<li>Microgerenciamento?</li>
-<li>Sem delegacao?</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passo 2:</strong> Crie a versao moderna usando a estrutura:</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style></head><body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100"><nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-16"><div class="flex items-center"><a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-2 bg-clip-text text-transparent">
+FEI - Engenharia de Intencao
+</a></div><div class="hidden md:flex items-center space-x-8"><a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-2">Inicio</a><a href="../niveis/nivel-2.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-2">Nivel 2</a><button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700"><svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg><svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button></div></div></div></nav><div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"><nav class="flex text-sm" aria-label="Breadcrumb"><a href="../index.html" class="text-nivel-2 hover:text-purple-700">Inicio</a><span class="mx-2 text-neutral-400">/</span><a href="../niveis/nivel-2.html" class="text-nivel-2 hover:text-purple-700">Nivel 2</a><span class="mx-2 text-neutral-400">/</span><span class="text-neutral-600 dark:text-neutral-400">Modulo 5</span></nav></div></div><section class="bg-gradient-to-r from-nivel-2 to-purple-600 py-16"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white"><div class="flex items-center gap-4 mb-4"><span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
+Modulo 5
+</span><span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
+Nivel 2 - Programa Completo
+</span></div><h1 class="text-4xl lg:text-5xl font-bold mb-4">
+Exercicios Progressivos
+</h1><p class="text-xl text-white/90">
+Nivel 2 - Programa Completo
+</p></div></section><section class="py-12 bg-neutral-50 dark:bg-neutral-900"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-end mb-6"><a href="../downloads/nivel-2-modulo-5.md" download class="px-6 py-3 bg-nivel-2 text-white rounded-lg font-semibold hover:bg-purple-600 inline-flex items-center gap-2"><span>Download MD</span></a></div><div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"><h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
+Nivel 2 - Programa Completo
+</h2><p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">FEI - Formacao em Engenharia de Intencao</p></div><div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"><h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
+Introducao
+</h2><p class="text-neutral-700 dark:text-neutral-300 mb-4">Este e o modulo mais importante para sua transformacao: de executor para <strong>designer de intencao</strong>.</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">Voce fara <strong>12 exercicios progressivos</strong> que evoluem sua habilidade de forma gradual e sistematica. Cada exercicio e projetado para desenvolver uma competencia especifica, construindo sobre as anteriores.</p><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Por Que Este Modulo E Crucial</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4">Conhecimento sem pratica deliberada e ilusao de competencia. Voce pode entender perfeitamente a teoria das 7 etapas e ainda criar intencoes mediacres se nao treinar ativamente.</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">Este modulo e seu treino. Cada exercicio foi desenhado para:</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li><strong>Isolar uma habilidade especifica</strong> (nao tentar tudo de uma vez)</li><li><strong>Progredir incrementalmente</strong> (do simples ao complexo)</li><li><strong>Fornecer feedback claro</strong> (voce sabera se acertou ou errou)</li><li><strong>Construir muscle memory</strong> (ate virar automatico)</li></ul><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Estrutura dos Exercicios</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4">Cada exercicio contem:</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">1. <strong>Nivel de dificuldade</strong> (iniciante, intermediario, avancado)</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">2. <strong>Objetivo de aprendizagem</strong> (qual habilidade especifica desenvolve)</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">3. <strong>Instrucoes detalhadas</strong> (o que fazer exatamente)</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">4. <strong>Exemplo completo</strong> (caso demonstrativo)</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">5. <strong>Dicas praticas</strong> (como evitar armadilhas comuns)</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">6. <strong>Gabarito/solucao sugerida</strong> (para auto-avaliacao)</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">7. <strong>Como avaliar sua resposta</strong> (criterios de qualidade)</p></div><div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"><h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
+Exercicio 1: Converter Prompts Antigos em Intencoes Modernas
+</h2><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Nivel:</strong> Iniciante</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Tempo estimado:</strong> 30-40 minutos</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Habilidade desenvolvida:</strong> Identificar elementos ultrapassados e aplicar estrutura moderna</p><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Objetivo de Aprendizagem</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4">Desenvolver o "olho clinico" para identificar problemas em prompts tradicionais e a habilidade de transformalos sistematicamente em Engenharia de Intencao.</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">Esta habilidade e fundamental porque:</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Voce ja tem centenas de prompts salvos que precisa modernizar</li><li>Colegas e clientes vao pedir ajuda com prompts antigos</li><li>Identificar problemas e o primeiro passo para corrigir</li></ul><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Instrucoes Detalhadas</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4">Voce recebera 5 prompts antigos. Para cada um:</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passo 1:</strong> Identifique os problemas especificos</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Roleplay desnecessario?</li><li>Formato engessado?</li><li>Falta de contexto?</li><li>Microgerenciamento?</li><li>Sem delegacao?</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passo 2:</strong> Crie a versao moderna usando a estrutura:</p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 OBJETIVO: [claro e mensuravel]
 INTENCAO: [para quem, para que, impacto]
 CRITERIOS: [tom, profundidade, estilo, evitar]
 CONTEXTO: [apenas o relevante]
 DELEGACAO: [perguntas estrategicas]
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passo 3:</strong> Compare ambas as versoes</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>O que mudou fundamentalmente?</li>
-<li>Por que a versao moderna e superior?</li>
-<li>Que resultado cada uma geraria?</li>
-</ul>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Exemplo Completo: Antes e Depois</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Prompt Antigo 1:</strong></p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passo 3:</strong> Compare ambas as versoes</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>O que mudou fundamentalmente?</li><li>Por que a versao moderna e superior?</li><li>Que resultado cada uma geraria?</li></ul><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Exemplo Completo: Antes e Depois</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Prompt Antigo 1:</strong></p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 Voce e um especialista em SEO com 10 anos de experiencia.
 Liste 10 estrategias de SEO para e-commerce.
 Use bullet points.
 Seja objetivo e profissional.
 Cada estrategia deve ter entre 50-100 palavras.
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Problemas identificados:</strong></p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">1. ✗ Roleplay desnecessario ("especialista com 10 anos")</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">2. ✗ Pedido generico ("10 estrategias") sem contexto</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">3. ✗ Microgerenciamento de formato ("50-100 palavras por item")</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">4. ✗ Zero contexto (que tipo de e-commerce? que tamanho? que recursos?)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">5. ✗ Sem delegacao (IA vai assumir tudo)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Versao Moderna:</strong></p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Problemas identificados:</strong></p><p class="text-neutral-700 dark:text-neutral-300 mb-4">1. ✗ Roleplay desnecessario ("especialista com 10 anos")</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">2. ✗ Pedido generico ("10 estrategias") sem contexto</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">3. ✗ Microgerenciamento de formato ("50-100 palavras por item")</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">4. ✗ Zero contexto (que tipo de e-commerce? que tamanho? que recursos?)</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">5. ✗ Sem delegacao (IA vai assumir tudo)</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Versao Moderna:</strong></p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 OBJETIVO: Identificar 5 estrategias de SEO mais eficazes para pequeno e-commerce brasileiro
 
 INTENCAO:
@@ -249,41 +135,12 @@ Antes de listar estrategias, me pergunte:
 - Qual o conhecimento atual de SEO? (para calibrar complexidade)
 - Ja existe algum conteudo publicado? (blog, descricoes de produto)
 - Principal objetivo: vendas rapidas ou construir autoridade?
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Por que a versao moderna e superior:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Objetivo especifico: 5 estrategias (nao 10 genericas), para pequeno e-commerce brasileiro</li>
-<li>Intencao clara: implementacao em 60 dias com recursos limitados (nao teoria abstrata)</li>
-<li>Criterios relevantes: pratico, executavel, sem budget grande</li>
-<li>Contexto permite customizacao: nicho, tamanho, plataforma, recursos</li>
-<li>Delegacao estrategica: IA pergunta antes de assumir</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Resultado esperado:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Versao antiga: lista generica que serve para qualquer e-commerce (e nao serve bem para nenhum)</li>
-<li>Versao moderna: 5 estrategias especificas para moda feminina, Shopify, com 500 visitantes/mes, executaveis com R$1k/mes</li>
-</ul>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Exercicio Para Voce: 5 Prompts Antigos</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Prompt Antigo 2:</strong></p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Por que a versao moderna e superior:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Objetivo especifico: 5 estrategias (nao 10 genericas), para pequeno e-commerce brasileiro</li><li>Intencao clara: implementacao em 60 dias com recursos limitados (nao teoria abstrata)</li><li>Criterios relevantes: pratico, executavel, sem budget grande</li><li>Contexto permite customizacao: nicho, tamanho, plataforma, recursos</li><li>Delegacao estrategica: IA pergunta antes de assumir</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Resultado esperado:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Versao antiga: lista generica que serve para qualquer e-commerce (e nao serve bem para nenhum)</li><li>Versao moderna: 5 estrategias especificas para moda feminina, Shopify, com 500 visitantes/mes, executaveis com R$1k/mes</li></ul><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Exercicio Para Voce: 5 Prompts Antigos</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Prompt Antigo 2:</strong></p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 Crie um titulo chamativo para meu post de blog.
 Deve ter entre 50-70 caracteres.
 Seja criativo e use palavras poderosas.
 Inclua numero se possivel.
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Sua tarefa:</strong></p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">1. Liste 3-5 problemas especificos</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">2. Crie versao moderna completa (use a estrutura)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">3. Explique por que sua versao e superior</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dicas:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Problema obvio: zero contexto (blog sobre o que? para quem?)</li>
-<li>Formato especifico de caracteres pode ser desnecessario</li>
-<li>"Seja criativo" e vago demais</li>
-<li>Falta intencao (titulo para que? cliques? compartilhamentos? conversao?)</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Solucao Sugerida:</strong></p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Sua tarefa:</strong></p><p class="text-neutral-700 dark:text-neutral-300 mb-4">1. Liste 3-5 problemas especificos</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">2. Crie versao moderna completa (use a estrutura)</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">3. Explique por que sua versao e superior</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dicas:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Problema obvio: zero contexto (blog sobre o que? para quem?)</li><li>Formato especifico de caracteres pode ser desnecessario</li><li>"Seja criativo" e vago demais</li><li>Falta intencao (titulo para que? cliques? compartilhamentos? conversao?)</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Solucao Sugerida:</strong></p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 OBJETIVO: Criar titulo para artigo de blog sobre [tema especifico]
 
 INTENCAO:
@@ -306,22 +163,12 @@ Me pergunte:
 - Titulo deve otimizar para SEO ou social media?
 - Audiencia prefere titulos diretos ou curiosos?
 - Ha palavras-chave especificas a incluir?
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Prompt Antigo 3:</strong></p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Prompt Antigo 3:</strong></p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 Explique Machine Learning de forma simples.
 Use analogias.
 Maximo 200 palavras.
 Linguagem para leigos.
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Problemas a identificar:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Para quem especificamente? (leigo pode ser crianca, executivo, ou alguem sem base tecnica)</li>
-<li>Simples para que proposito? (entender conceito geral ou aplicar?)</li>
-<li>Analogia com o que? (depende do background da pessoa)</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Solucao Sugerida:</strong></p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Problemas a identificar:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Para quem especificamente? (leigo pode ser crianca, executivo, ou alguem sem base tecnica)</li><li>Simples para que proposito? (entender conceito geral ou aplicar?)</li><li>Analogia com o que? (depende do background da pessoa)</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Solucao Sugerida:</strong></p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 OBJETIVO: Explicar conceito de Machine Learning para pessoa sem background tecnico
 
 INTENCAO:
@@ -339,24 +186,13 @@ Me pergunte:
 - Background da pessoa? (areas de conhecimento)
 - Nivel de profundidade desejado? (overview vs conceitos fundamentais)
 - Vai usar essa explicacao para decidir algo especifico?
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Prompt Antigo 4:</strong></p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Prompt Antigo 4:</strong></p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 Faca um resumo deste texto em 3 paragrafos.
 Mantenha as ideias principais.
 Use linguagem clara.
 Seja objetivo.
 [texto colado aqui]
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Problemas a identificar:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Nao especifica para quem e o resumo</li>
-<li>Nao diz para que sera usado (apresentacao? estudo? decisao?)</li>
-<li>"3 paragrafos" pode nao ser o formato ideal</li>
-<li>Nao sabe que nivel de detalhe manter</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Solucao Sugerida:</strong></p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Problemas a identificar:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Nao especifica para quem e o resumo</li><li>Nao diz para que sera usado (apresentacao? estudo? decisao?)</li><li>"3 paragrafos" pode nao ser o formato ideal</li><li>Nao sabe que nivel de detalhe manter</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Solucao Sugerida:</strong></p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 OBJETIVO: Resumir [tipo de texto - artigo cientifico? relatorio corporativo? livro?]
 
 INTENCAO:
@@ -379,23 +215,12 @@ Me pergunte:
 - O que e mais importante: conclusoes ou metodologia?
 - Preciso entender raciocinio ou apenas resultado?
 - Ha audiencia especifica que vai receber esse resumo?
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Prompt Antigo 5:</strong></p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Prompt Antigo 5:</strong></p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 De 20 ideias de conteudo para Instagram.
 Para uma marca de fitness.
 Que seja engajador.
 Mix de posts educacionais e inspiracionais.
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Problemas a identificar:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>"Marca de fitness" e muito generico (yoga? crossfit? emagrecimento?)</li>
-<li>Nao sabe qual audiencia da marca</li>
-<li>20 ideias e muito, vai gerar quantidade sem qualidade</li>
-<li>"Engajador" e vago</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Solucao Sugerida:</strong></p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Problemas a identificar:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>"Marca de fitness" e muito generico (yoga? crossfit? emagrecimento?)</li><li>Nao sabe qual audiencia da marca</li><li>20 ideias e muito, vai gerar quantidade sem qualidade</li><li>"Engajador" e vago</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Solucao Sugerida:</strong></p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 OBJETIVO: Criar 10 ideias de conteudo para Instagram de marca de [nicho especifico de fitness]
 
 INTENCAO:
@@ -419,76 +244,9 @@ Me pergunte:
 - Principal objecao/medo da audiencia que conteudo deve enderacar?
 - Objetivo atual: crescimento de seguidores ou conversao de existentes?
 - Evitar algum tipo de conteudo? (antes/depois, conteudo de dieta, etc)
-</code></pre>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Como Avaliar Sua Resposta</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Criterios de qualidade para conversao:</strong></p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">1. Identificacao de Problemas (30 pontos)</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Identificou pelo menos 3 problemas especificos</li>
-<li>[ ] Problemas sao reais (nao inventados)</li>
-<li>[ ] Explicou POR QUE cada um e problema</li>
-</ul>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">2. Versao Moderna - Objetivo (15 pontos)</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Objetivo e especifico e mensuravel</li>
-<li>[ ] Tem acao + artefato + escopo</li>
-<li>[ ] Nao e vago ou generico</li>
-</ul>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">3. Versao Moderna - Intencao (20 pontos)</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Define audiencia especifica</li>
-<li>[ ] Clarifica proposito (para que)</li>
-<li>[ ] Especifica impacto desejado</li>
-</ul>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">4. Versao Moderna - Criterios (15 pontos)</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Criterios sao acionaveis (nao vagos)</li>
-<li>[ ] Cobrem tom E profundidade E estilo</li>
-<li>[ ] Incluem o que evitar</li>
-</ul>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">5. Versao Moderna - Contexto (10 pontos)</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Contexto e relevante (cada dado muda resposta)</li>
-<li>[ ] Nao tem informacao excessiva</li>
-</ul>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">6. Versao Moderna - Delegacao (10 pontos)</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Perguntas sao estrategicas (nao obvias)</li>
-<li>[ ] Identificam lacunas reais</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Total: 100 pontos</strong></p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passou se:</strong> 70+ pontos</p>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Exercicio 2: Construir Intencao Completa do Zero
-        </h2>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Nivel:</strong> Intermediario</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Tempo estimado:</strong> 45-60 minutos</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Habilidade desenvolvida:</strong> Aplicar estrutura completa das 7 etapas em situacao real</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Objetivo de Aprendizagem</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Treinar a capacidade de construir uma intencao completa, bem estruturada e eficaz para uma situacao real da sua vida profissional, sem copiar exemplos prontos.</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Esta e a habilidade core: pegar um problema real e traduzi-lo em intencao estrategica que gera resultados.</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Instrucoes Detalhadas</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passo 1: Escolha uma situacao real</strong></p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Escolha UMA situacao real da sua vida profissional que voce precisa resolver nos proximos 30 dias. Pode ser:</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Criar algo (apresentacao, relatorio, estrategia, conteudo)</li>
-<li>Analisar algo (dados, concorrencia, feedback, processo)</li>
-<li>Decidir algo (entre opcoes, investimento, contratacao)</li>
-<li>Otimizar algo (processo, texto, campanha, produto)</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Criterios para boa escolha:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>✓ Voce realmente vai usar (nao hipotetico)</li>
-<li>✓ Complexidade media (nem muito simples nem gigante)</li>
-<li>✓ Voce tem contexto real para fornecer</li>
-<li>✗ Evite situacoes muito pessoais/sensiveis</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passo 2: Construa a intencao completa</strong></p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Use o template abaixo. Nao pule nenhuma etapa. Se achar que uma etapa nao se aplica, justifique por que.</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Como Avaliar Sua Resposta</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Criterios de qualidade para conversao:</strong></p><p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">1. Identificacao de Problemas (30 pontos)</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Identificou pelo menos 3 problemas especificos</li><li>[ ] Problemas sao reais (nao inventados)</li><li>[ ] Explicou POR QUE cada um e problema</li></ul><p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">2. Versao Moderna - Objetivo (15 pontos)</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Objetivo e especifico e mensuravel</li><li>[ ] Tem acao + artefato + escopo</li><li>[ ] Nao e vago ou generico</li></ul><p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">3. Versao Moderna - Intencao (20 pontos)</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Define audiencia especifica</li><li>[ ] Clarifica proposito (para que)</li><li>[ ] Especifica impacto desejado</li></ul><p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">4. Versao Moderna - Criterios (15 pontos)</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Criterios sao acionaveis (nao vagos)</li><li>[ ] Cobrem tom E profundidade E estilo</li><li>[ ] Incluem o que evitar</li></ul><p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">5. Versao Moderna - Contexto (10 pontos)</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Contexto e relevante (cada dado muda resposta)</li><li>[ ] Nao tem informacao excessiva</li></ul><p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">6. Versao Moderna - Delegacao (10 pontos)</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Perguntas sao estrategicas (nao obvias)</li><li>[ ] Identificam lacunas reais</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Total: 100 pontos</strong></p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passou se:</strong> 70+ pontos</p></div><div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"><h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
+Exercicio 2: Construir Intencao Completa do Zero
+</h2><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Nivel:</strong> Intermediario</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Tempo estimado:</strong> 45-60 minutos</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Habilidade desenvolvida:</strong> Aplicar estrutura completa das 7 etapas em situacao real</p><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Objetivo de Aprendizagem</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4">Treinar a capacidade de construir uma intencao completa, bem estruturada e eficaz para uma situacao real da sua vida profissional, sem copiar exemplos prontos.</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">Esta e a habilidade core: pegar um problema real e traduzi-lo em intencao estrategica que gera resultados.</p><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Instrucoes Detalhadas</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passo 1: Escolha uma situacao real</strong></p><p class="text-neutral-700 dark:text-neutral-300 mb-4">Escolha UMA situacao real da sua vida profissional que voce precisa resolver nos proximos 30 dias. Pode ser:</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Criar algo (apresentacao, relatorio, estrategia, conteudo)</li><li>Analisar algo (dados, concorrencia, feedback, processo)</li><li>Decidir algo (entre opcoes, investimento, contratacao)</li><li>Otimizar algo (processo, texto, campanha, produto)</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Criterios para boa escolha:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>✓ Voce realmente vai usar (nao hipotetico)</li><li>✓ Complexidade media (nem muito simples nem gigante)</li><li>✓ Voce tem contexto real para fornecer</li><li>✗ Evite situacoes muito pessoais/sensiveis</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passo 2: Construa a intencao completa</strong></p><p class="text-neutral-700 dark:text-neutral-300 mb-4">Use o template abaixo. Nao pule nenhuma etapa. Se achar que uma etapa nao se aplica, justifique por que.</p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ESTRUTURA COMPLETA - PREENCHA TODAS AS SECOES
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
@@ -623,62 +381,7 @@ Formato tecnico (se aplicavel):
 - Tipo: [JSON/CSV/Markdown/Apresentacao/etc]
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passo 3: Auto-avaliacao</strong></p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Apos construir sua intencao, use o checklist abaixo:</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Checklist de Validacao</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Objetivo:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Tem verbo de acao claro (criar/analisar/otimizar/decidir)</li>
-<li>[ ] Especifica artefato concreto (relatorio/estrategia/apresentacao)</li>
-<li>[ ] Define escopo mensuravel (timeline/tamanho/criterio)</li>
-<li>[ ] Nao e vago ou generico</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Intencao:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Define audiencia especifica (nao "pessoas" ou "publico geral")</li>
-<li>[ ] Clarifica proposito concreto (nao "ajudar" ou "melhorar")</li>
-<li>[ ] Especifica impacto mensuravel ou emocional claro</li>
-<li>[ ] Nao confunde meio com fim</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Criterios:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Sao acionaveis e especificos (nao "seja criativo")</li>
-<li>[ ] Cobrem tom, profundidade e estilo</li>
-<li>[ ] Incluem o que evitar especificamente</li>
-<li>[ ] Sao relevantes ao objetivo (nao criterios genericos copiados)</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Contexto:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Cada informacao fornecida muda a resposta</li>
-<li>[ ] Nao tem detalhes desnecessarios</li>
-<li>[ ] Especifica restricoes reais (nao ideais)</li>
-<li>[ ] Se historico incluido, e relevante</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Raciocinio:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Usado APENAS para tarefas complexas [ou] Secao pulada porque tarefa nao e complexa</li>
-<li>[ ] Tipo de raciocinio e apropriado ao problema</li>
-<li>[ ] Diretrizes sao claras e nao obvias</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Delegacao:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Identifica pelo menos 3 perguntas estrategicas</li>
-<li>[ ] Perguntas nao sao obvias ou triviais</li>
-<li>[ ] Permitem customizacao relevante</li>
-<li>[ ] Nao delega informacao que voce ja tem</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Formato:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Usado APENAS se formato especifico e essencial [ou] Secao pulada porque formato livre e ok</li>
-<li>[ ] Especificacao e clara se usada</li>
-<li>[ ] Nao microgerencia desnecessariamente</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Pontuacao:</strong> Total de checkboxes marcados / Total de checkboxes aplicaveis</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Meta:</strong> 85%+ para aprovar</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Exemplo Completo de Referencia</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Situacao escolhida:</strong> Criar apresentacao para pitch de investimento seed</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passo 3: Auto-avaliacao</strong></p><p class="text-neutral-700 dark:text-neutral-300 mb-4">Apos construir sua intencao, use o checklist abaixo:</p><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Checklist de Validacao</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Objetivo:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Tem verbo de acao claro (criar/analisar/otimizar/decidir)</li><li>[ ] Especifica artefato concreto (relatorio/estrategia/apresentacao)</li><li>[ ] Define escopo mensuravel (timeline/tamanho/criterio)</li><li>[ ] Nao e vago ou generico</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Intencao:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Define audiencia especifica (nao "pessoas" ou "publico geral")</li><li>[ ] Clarifica proposito concreto (nao "ajudar" ou "melhorar")</li><li>[ ] Especifica impacto mensuravel ou emocional claro</li><li>[ ] Nao confunde meio com fim</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Criterios:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Sao acionaveis e especificos (nao "seja criativo")</li><li>[ ] Cobrem tom, profundidade e estilo</li><li>[ ] Incluem o que evitar especificamente</li><li>[ ] Sao relevantes ao objetivo (nao criterios genericos copiados)</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Contexto:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Cada informacao fornecida muda a resposta</li><li>[ ] Nao tem detalhes desnecessarios</li><li>[ ] Especifica restricoes reais (nao ideais)</li><li>[ ] Se historico incluido, e relevante</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Raciocinio:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Usado APENAS para tarefas complexas [ou] Secao pulada porque tarefa nao e complexa</li><li>[ ] Tipo de raciocinio e apropriado ao problema</li><li>[ ] Diretrizes sao claras e nao obvias</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Delegacao:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Identifica pelo menos 3 perguntas estrategicas</li><li>[ ] Perguntas nao sao obvias ou triviais</li><li>[ ] Permitem customizacao relevante</li><li>[ ] Nao delega informacao que voce ja tem</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Formato:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Usado APENAS se formato especifico e essencial [ou] Secao pulada porque formato livre e ok</li><li>[ ] Especificacao e clara se usada</li><li>[ ] Nao microgerencia desnecessariamente</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Pontuacao:</strong> Total de checkboxes marcados / Total de checkboxes aplicaveis</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Meta:</strong> 85%+ para aprovar</p><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Exemplo Completo de Referencia</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Situacao escolhida:</strong> Criar apresentacao para pitch de investimento seed</p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 1. OBJETIVO
 Criar apresentacao de pitch (slide deck) para rodada seed de R$500k
 
@@ -806,123 +509,16 @@ Restricoes:
 - Cada slide deve ter titulo que e a conclusao/mensagem principal
 - Primeiro slide apos titulo deve ter &quot;hook&quot; que prende atencao
 
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Por que este exemplo e bom:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Objetivo ultra-especifico: pitch para seed, R$500k</li>
-<li>Intencao detalhada: perfil dos investidores, objecoes a superar</li>
-<li>Criterios acionaveis: "maximo 30 palavras por slide", "texto minimo 24pt"</li>
-<li>Contexto rico: MRR atual, CAC/LTV, feedback de pitches anteriores</li>
-<li>Raciocinio estrategico: pensar como investidor</li>
-<li>Delegacao relevante: growth rate, pipeline, churn</li>
-<li>Formato estruturado: 12 slides com flow claro</li>
-</ul>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Dicas Praticas para Este Exercicio</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dica 1: Nao tente ser perfeito na primeira versao</strong></p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Escreva rapido a primeira vez. Depois refine. Perfeccionismo paralisa.</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dica 2: Quanto mais especifico o contexto, melhor a resposta</strong></p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Compare:</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>✗ "Empresa de tecnologia"</li>
-<li>✓ "SaaS B2B para gestao de frotas de delivery"</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dica 3: Delegacao nao e listar tudo que nao sabe</strong></p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">E identificar decisoes estrategicas que mudam a abordagem.</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>✗ "Me pergunte a cor da marca"</li>
-<li>✓ "Me pergunte se investidores valorizam mais tamanho de mercado ou tracao"</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dica 4: Use sua intencao de verdade</strong></p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">A melhor validacao e usar sua intencao criada em uma IA e ver se o resultado e bom.</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dica 5: Se alguma secao ficou com mais de 200 palavras, provavelmente tem excesso</strong></p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Seja conciso. Contexto excessivo atrapalha.</p>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Exercicio 3: Ensinar IA a Perguntar Antes de Responder
-        </h2>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Nivel:</strong> Intermediario</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Tempo estimado:</strong> 30 minutos</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Habilidade desenvolvida:</strong> Dominar delegacao inteligente</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Objetivo de Aprendizagem</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Desenvolver a habilidade de identificar lacunas de informacao e formular perguntas estrategicas que a IA deve fazer ANTES de gerar a resposta final.</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Esta habilidade e transformadora porque:</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Elimina o problema de "adivinhar" informacoes</li>
-<li>Reduz drasticamente ajustes apos receber resposta</li>
-<li>Faz a IA ser colaboradora, nao apenas executora</li>
-</ul>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Instrucoes Detalhadas</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Para cada cenario apresentado, voce deve:</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passo 1:</strong> Identifique informacoes faltantes essenciais</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>O que voce NAO disse que a IA precisa saber?</li>
-<li>Que decisoes estrategicas mudam fundamentalmente a resposta?</li>
-<li>Que premissas a IA poderia assumir errado?</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passo 2:</strong> Formule 3-6 perguntas especificas</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Perguntas devem revelar informacao que muda a resposta</li>
-<li>Devem ajudar IA a customizar (nao apenas coletar dados)</li>
-<li>Devem focar em decisoes/priorizacoes, nao apenas fatos</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passo 3:</strong> Categorize suas perguntas</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Dados essenciais (informacao que falta)</li>
-<li>Priorizacao (o que e mais importante)</li>
-<li>Validacao de premissas (confirmar entendimento)</li>
-<li>Preferencias (escolhas subjetivas que importam)</li>
-</ul>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Exemplo Completo: Campanha de E-mail Marketing</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Cenario:</strong></p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Por que este exemplo e bom:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Objetivo ultra-especifico: pitch para seed, R$500k</li><li>Intencao detalhada: perfil dos investidores, objecoes a superar</li><li>Criterios acionaveis: "maximo 30 palavras por slide", "texto minimo 24pt"</li><li>Contexto rico: MRR atual, CAC/LTV, feedback de pitches anteriores</li><li>Raciocinio estrategico: pensar como investidor</li><li>Delegacao relevante: growth rate, pipeline, churn</li><li>Formato estruturado: 12 slides com flow claro</li></ul><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Dicas Praticas para Este Exercicio</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dica 1: Nao tente ser perfeito na primeira versao</strong></p><p class="text-neutral-700 dark:text-neutral-300 mb-4">Escreva rapido a primeira vez. Depois refine. Perfeccionismo paralisa.</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dica 2: Quanto mais especifico o contexto, melhor a resposta</strong></p><p class="text-neutral-700 dark:text-neutral-300 mb-4">Compare:</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>✗ "Empresa de tecnologia"</li><li>✓ "SaaS B2B para gestao de frotas de delivery"</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dica 3: Delegacao nao e listar tudo que nao sabe</strong></p><p class="text-neutral-700 dark:text-neutral-300 mb-4">E identificar decisoes estrategicas que mudam a abordagem.</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>✗ "Me pergunte a cor da marca"</li><li>✓ "Me pergunte se investidores valorizam mais tamanho de mercado ou tracao"</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dica 4: Use sua intencao de verdade</strong></p><p class="text-neutral-700 dark:text-neutral-300 mb-4">A melhor validacao e usar sua intencao criada em uma IA e ver se o resultado e bom.</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dica 5: Se alguma secao ficou com mais de 200 palavras, provavelmente tem excesso</strong></p><p class="text-neutral-700 dark:text-neutral-300 mb-4">Seja conciso. Contexto excessivo atrapalha.</p></div><div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"><h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
+Exercicio 3: Ensinar IA a Perguntar Antes de Responder
+</h2><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Nivel:</strong> Intermediario</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Tempo estimado:</strong> 30 minutos</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Habilidade desenvolvida:</strong> Dominar delegacao inteligente</p><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Objetivo de Aprendizagem</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4">Desenvolver a habilidade de identificar lacunas de informacao e formular perguntas estrategicas que a IA deve fazer ANTES de gerar a resposta final.</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">Esta habilidade e transformadora porque:</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Elimina o problema de "adivinhar" informacoes</li><li>Reduz drasticamente ajustes apos receber resposta</li><li>Faz a IA ser colaboradora, nao apenas executora</li></ul><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Instrucoes Detalhadas</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4">Para cada cenario apresentado, voce deve:</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passo 1:</strong> Identifique informacoes faltantes essenciais</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>O que voce NAO disse que a IA precisa saber?</li><li>Que decisoes estrategicas mudam fundamentalmente a resposta?</li><li>Que premissas a IA poderia assumir errado?</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passo 2:</strong> Formule 3-6 perguntas especificas</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Perguntas devem revelar informacao que muda a resposta</li><li>Devem ajudar IA a customizar (nao apenas coletar dados)</li><li>Devem focar em decisoes/priorizacoes, nao apenas fatos</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Passo 3:</strong> Categorize suas perguntas</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Dados essenciais (informacao que falta)</li><li>Priorizacao (o que e mais importante)</li><li>Validacao de premissas (confirmar entendimento)</li><li>Preferencias (escolhas subjetivas que importam)</li></ul><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Exemplo Completo: Campanha de E-mail Marketing</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Cenario:</strong></p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 OBJETIVO: Criar campanha de e-mail marketing para reativar clientes inativos
 
 CONTEXTO basico fornecido:
 - Produto: plataforma de cursos online
 - Clientes inativos: nao acessam ha 90+ dias
 - Base: ~2.000 usuarios inativos
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Informacoes faltantes identificadas:</strong></p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">1. <strong>Tipo de inatividade:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Usuarios que compraram mas nunca usaram?</li>
-<li>Usuarios que usavam e pararam?</li>
-<li>Usuarios trial que nao converteram?</li>
-<li>→ Estrategia totalmente diferente para cada caso</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">2. <strong>Recursos de producao:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Tenho designer para criar emails visuais?</li>
-<li>Ou precisa ser apenas texto?</li>
-<li>→ Muda complexidade da campanha</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">3. <strong>Segmentacao disponivel:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Tenho dados de quais cursos se interessaram?</li>
-<li>Posso segmentar por perfil/interesse?</li>
-<li>→ Muda de campanha generica vs personalizada</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">4. <strong>Restricoes de plataforma:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Qual ferramenta de email (limitacoes)?</li>
-<li>Posso fazer automacao ou apenas envio manual?</li>
-<li>→ Muda escala e sofisticacao possivel</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">5. <strong>Objetivo prioritario:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Reativar maximo de usuarios OU</li>
-<li>Reativar usuarios certos (que vao virar pagantes)?</li>
-<li>→ Muda completamente a mensagem</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">6. <strong>Tentativas anteriores:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Ja tentou reativar antes? Funcionou?</li>
-<li>→ Evita repetir erros</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Delegacao formulada:</strong></p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Informacoes faltantes identificadas:</strong></p><p class="text-neutral-700 dark:text-neutral-300 mb-4">1. <strong>Tipo de inatividade:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Usuarios que compraram mas nunca usaram?</li><li>Usuarios que usavam e pararam?</li><li>Usuarios trial que nao converteram?</li><li>→ Estrategia totalmente diferente para cada caso</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4">2. <strong>Recursos de producao:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Tenho designer para criar emails visuais?</li><li>Ou precisa ser apenas texto?</li><li>→ Muda complexidade da campanha</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4">3. <strong>Segmentacao disponivel:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Tenho dados de quais cursos se interessaram?</li><li>Posso segmentar por perfil/interesse?</li><li>→ Muda de campanha generica vs personalizada</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4">4. <strong>Restricoes de plataforma:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Qual ferramenta de email (limitacoes)?</li><li>Posso fazer automacao ou apenas envio manual?</li><li>→ Muda escala e sofisticacao possivel</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4">5. <strong>Objetivo prioritario:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Reativar maximo de usuarios OU</li><li>Reativar usuarios certos (que vao virar pagantes)?</li><li>→ Muda completamente a mensagem</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4">6. <strong>Tentativas anteriores:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Ja tentou reativar antes? Funcionou?</li><li>→ Evita repetir erros</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Delegacao formulada:</strong></p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 DELEGACAO:
 Antes de criar a campanha, me pergunte:
 
@@ -944,34 +540,14 @@ Validacao de premissas:
 Preferencias:
 - Tom preferido: emocional (&quot;sentimos sua falta&quot;) ou prático (&quot;aqui esta o que voce esta perdendo&quot;)?
 - Incentivo: dar algo gratis, desconto, ou apenas lembrar do valor que ja tem acesso?
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Por que estas perguntas sao boas:</strong></p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✓ Cada resposta muda fundamentalmente a campanha</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✓ Cobrem aspectos criticos: segmentacao, recursos, objetivo, historico</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✓ Permitem customizacao real vs campanha generica</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✓ Nao sao obvias (IA nao adivinharia facilmente)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✓ Focam em decisoes estrategicas, nao apenas dados</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Exercicio Para Voce: 5 Cenarios</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Cenario 1: Estrategia de Vendas B2B</strong></p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Por que estas perguntas sao boas:</strong></p><p class="text-neutral-700 dark:text-neutral-300 mb-4">✓ Cada resposta muda fundamentalmente a campanha</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">✓ Cobrem aspectos criticos: segmentacao, recursos, objetivo, historico</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">✓ Permitem customizacao real vs campanha generica</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">✓ Nao sao obvias (IA nao adivinharia facilmente)</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">✓ Focam em decisoes estrategicas, nao apenas dados</p><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Exercicio Para Voce: 5 Cenarios</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Cenario 1: Estrategia de Vendas B2B</strong></p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 OBJETIVO: Desenvolver estrategia de vendas B2B para software de gestao
 
 CONTEXTO basico:
 - Produto: software de gestao financeira para PMEs
 - Ticket medio: R$500/mes
 - Equipe vendas: 2 pessoas
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Sua tarefa:</strong> Crie secao de delegacao com 5-7 perguntas estrategicas</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dicas do que pode estar faltando:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Ciclo de vendas atual (quanto tempo para fechar)</li>
-<li>Processo atual vs ideal (o que ja testaram)</li>
-<li>Perfil do decisor (CFO? CEO? Contador?)</li>
-<li>Concorrencia (como concorrentes vendem)</li>
-<li>Principal objecao dos prospects</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Solucao sugerida:</strong></p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Sua tarefa:</strong> Crie secao de delegacao com 5-7 perguntas estrategicas</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dicas do que pode estar faltando:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Ciclo de vendas atual (quanto tempo para fechar)</li><li>Processo atual vs ideal (o que ja testaram)</li><li>Perfil do decisor (CFO? CEO? Contador?)</li><li>Concorrencia (como concorrentes vendem)</li><li>Principal objecao dos prospects</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Solucao sugerida:</strong></p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 DELEGACAO:
 Antes de criar estrategia, me pergunte:
 
@@ -993,236 +569,81 @@ Validacao de premissas:
 Preferencias:
 - Preferencia por vendas mais consultivas ou transacionais?
 - Escala rapida (processos mais automatizados) ou personalizado (fechar melhor)?
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Cenario 2: Montar Curriculo Profissional</strong></p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Cenario 2: Montar Curriculo Profissional</strong></p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 OBJETIVO: Criar curriculo profissional para busca de emprego
 
 CONTEXTO basico:
 - Area: tecnologia
 - Nivel: pleno
 - Objetivo: transicao de carreira
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Sua tarefa:</strong> Identifique 5-7 perguntas estrategicas essenciais</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dicas:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Transicao DE QUE para QUE? (muda completamente a enfase)</li>
-<li>Tipo de empresa alvo (startup vs corporacao)</li>
-<li>Principais gaps a compensar</li>
-<li>Formato esperado na industria alvo</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Cenario 3: Planejamento de Projeto de Software</strong></p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Sua tarefa:</strong> Identifique 5-7 perguntas estrategicas essenciais</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dicas:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Transicao DE QUE para QUE? (muda completamente a enfase)</li><li>Tipo de empresa alvo (startup vs corporacao)</li><li>Principais gaps a compensar</li><li>Formato esperado na industria alvo</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Cenario 3: Planejamento de Projeto de Software</strong></p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 OBJETIVO: Planejar desenvolvimento de nova feature para app mobile
 
 CONTEXTO basico:
 - App existente com 10k usuarios
 - Feature: sistema de notificacoes personalizadas
 - Prazo: 60 dias
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Sua tarefa:</strong> Formule delegacao estrategica</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dicas:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Complexidade tecnica disponivel</li>
-<li>Prioridade: MVP rapido vs feature completa</li>
-<li>Metricas de sucesso (como avaliar se feature funcionou)</li>
-<li>Restricoes de equipe/infra</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Cenario 4: Criacao de Conteudo Educacional</strong></p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Sua tarefa:</strong> Formule delegacao estrategica</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dicas:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Complexidade tecnica disponivel</li><li>Prioridade: MVP rapido vs feature completa</li><li>Metricas de sucesso (como avaliar se feature funcionou)</li><li>Restricoes de equipe/infra</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Cenario 4: Criacao de Conteudo Educacional</strong></p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 OBJETIVO: Criar serie de videos educacionais sobre [tema]
 
 CONTEXTO basico:
 - Publico: iniciantes no assunto
 - Formato: videos curtos
 - Objetivo: educar e engajar
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Sua tarefa:</strong> Que perguntas faltam para customizar bem?</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dicas:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Nivel EXATO de "iniciante" (varia muito)</li>
-<li>Objetivo de negocio (vender algo? autoridade? comunidade?)</li>
-<li>Recursos de producao</li>
-<li>Plataforma de publicacao</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Cenario 5: Analise de Dados de Produto</strong></p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Sua tarefa:</strong> Que perguntas faltam para customizar bem?</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dicas:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Nivel EXATO de "iniciante" (varia muito)</li><li>Objetivo de negocio (vender algo? autoridade? comunidade?)</li><li>Recursos de producao</li><li>Plataforma de publicacao</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Cenario 5: Analise de Dados de Produto</strong></p><pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-text">
 OBJETIVO: Analisar dados de uso do produto para identificar melhorias
 
 CONTEXTO basico:
 - Produto: app de produtividade
 - Usuarios: 5.000 ativos mensais
 - Periodo: ultimos 90 dias
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Sua tarefa:</strong> Crie delegacao que garanta analise relevante</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dicas:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Que tipo de melhoria (retencao? engagement? monetizacao?)</li>
-<li>Metricas disponiveis vs ideais</li>
-<li>Hipoteses existentes ou analise exploratoria</li>
-<li>Restricoes de desenvolvimento (o que pode ser mudado)</li>
-</ul>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Como Avaliar Sua Delegacao</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Criterios de qualidade:</strong></p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">1. Perguntas sao estrategicas (nao triviais) - 30 pontos</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Cada pergunta muda fundamentalmente a resposta</li>
-<li>[ ] Nao sao perguntas obvias que qualquer pessoa faria</li>
-<li>[ ] Focam em decisoes, nao apenas coleta de dados</li>
-</ul>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">2. Cobertura de areas criticas - 25 pontos</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Cobrem dados essenciais faltantes</li>
-<li>[ ] Abordam priorizacoes importantes</li>
-<li>[ ] Validam premissas que poderiam estar erradas</li>
-<li>[ ] Capturam preferencias subjetivas relevantes</li>
-</ul>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">3. Especificidade e clareza - 20 pontos</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Perguntas sao claras e nao ambiguas</li>
-<li>[ ] Dao exemplos quando necessario</li>
-<li>[ ] Usuario consegue responder objetivamente</li>
-</ul>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">4. Quantidade apropriada - 15 pontos</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Tem 5-7 perguntas (nao muito poucas nem muitas)</li>
-<li>[ ] Nao pergunta o obvio</li>
-<li>[ ] Nao pergunta o que ja foi fornecido</li>
-</ul>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">5. Categorizacao logica - 10 pontos</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Perguntas organizadas em categorias</li>
-<li>[ ] Categorias fazem sentido</li>
-<li>[ ] Progressao logica das perguntas</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Aprovacao:</strong> 70+ pontos</p>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          [CONTINUA COM EXERCICIOS 4-12...]
-        </h2>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-4">Os exercicios 4-12 seguem a mesma estrutura detalhada, cada um focando em uma habilidade especifica:</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Ex 4:</strong> Criterios de Qualidade (especificar "como avaliar se e bom")</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Ex 5:</strong> Tipos de Raciocinio (critico vs criativo vs tecnico vs estrategico)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Ex 6:</strong> Melhoria Iterativa com Revisao Guiada</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Ex 7:</strong> Refinar Objetivos Ambiguos</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Ex 8:</strong> Intencoes para Tarefas Complexas (multi-etapas)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Ex 9:</strong> Intencoes para Tarefas Simples (nao complicar o simples)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Ex 10:</strong> Intencao para Contexto Emocional (situacoes delicadas)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Ex 11:</strong> Intencao para Analise Profunda (pesquisa complexa)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Ex 12:</strong> Intencao para Decisoes Estrategicas (alto impacto)</p>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Checklist Final de Auto-Avaliacao
-        </h2>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-4">Apos completar os 12 exercicios, avalie seu nivel de dominio:</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Nivel 1: Dominio Basico (Fundamentos)</h3>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Sei identificar problemas em prompts antigos</li>
-<li>[ ] Consigo criar objetivo claro e especifico</li>
-<li>[ ] Defino audiencia e proposito na intencao</li>
-<li>[ ] Incluo contexto relevante (sem excesso)</li>
-<li>[ ] Uso a estrutura das 7 etapas consistentemente</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Se marcou 4/5:</strong> Voce tem dominio basico. Continue praticando.</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Nivel 2: Dominio Intermediario (Aplicacao)</h3>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Uso delegacao em situacoes complexas</li>
-<li>[ ] Especifico criterios de qualidade acionaveis</li>
-<li>[ ] Adapto tom e profundidade ao contexto</li>
-<li>[ ] Refino intencoes iterativamente baseado em resultado</li>
-<li>[ ] Sei quando simplificar e quando detalhar</li>
-<li>[ ] Evito microgerenciamento desnecessario</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Se marcou 5/6:</strong> Voce tem dominio intermediario solido.</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Nivel 3: Dominio Avancado (Maestria)</h3>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>[ ] Crio intencoes eficazes para qualquer contexto em <10 minutos</li>
-<li>[ ] Resultados das minhas intencoes raramente precisam ajuste</li>
-<li>[ ] Sei exatamente quando usar ou nao raciocinio especifico</li>
-<li>[ ] Lido com situacoes emocionais/delicadas com tato</li>
-<li>[ ] Uso IA para decisoes estrategicas com confianca</li>
-<li>[ ] Consigo ensinar Engenharia de Intencao para outros</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Se marcou 5/6:</strong> Voce domina Engenharia de Intencao.</p>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Recursos Complementares
-        </h2>
-        <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Pratique Diariamente</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Desafio de 30 dias:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Dias 1-10: Converta 1 prompt antigo seu por dia</li>
-<li>Dias 11-20: Crie 1 intencao completa do zero por dia</li>
-<li>Dias 21-30: Use intencoes em trabalho real, documente resultados</li>
-</ul>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Metrica de sucesso:</strong></p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>80%+ das suas intencoes geram resultado utilizavel na primeira tentativa</li>
-</ul>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Biblioteca de Referencia</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Mantenha um arquivo com:</p>
-<ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300">
-<li>Suas melhores intencoes que geraram otimos resultados</li>
-<li>Intencoes que falharam e por que</li>
-<li>Padroes que funcionam no seu contexto especifico</li>
-</ul>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Proximos Passos</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Continue para o Modulo 6 para aplicar tudo em <strong>4 Projetos Hands-On completos</strong>.</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Meta deste arquivo:</strong> 22.000+ palavras / ~55KB</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Status:</strong> COMPLETO E EXPANDIDO</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">© 2025 FEI - Formacao em Engenharia de Intencao</p>
-      </div>
-
-      <div class="bg-gradient-to-r from-nivel-2 to-purple-600 text-white rounded-xl p-8">
-        <h2 class="text-3xl font-bold mb-4">Conclusao do Modulo</h2>
-        <p class="text-lg mb-6">
-          Voce dominou os conceitos essenciais de Exercicios Progressivos no contexto da Engenharia de Intencao.
-        </p>
-        <div class="flex gap-4">
-          <a href="nivel-2-modulo-4.html" class="px-6 py-3 bg-white dark:bg-neutral-800 text-nivel-2 rounded-lg font-semibold hover:bg-neutral-100 dark:hover:bg-neutral-700">← Módulo 4</a>
-          <a href="nivel-2-modulo-6.html" class="px-6 py-3 bg-nivel-2 text-white rounded-lg font-semibold hover:opacity-90">Módulo 6 →</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-3 gap-8">
-        <div>
-          <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3>
-          <p class="text-sm">Formacao completa para dominar a nova era da IA</p>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Niveis</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li>
-            <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li>
-            <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li>
-            <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Links</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../index.html" class="hover:text-white">Inicio</a></li>
-            <li><a href="../niveis/nivel-2.html" class="hover:text-white">Voltar ao Nivel 2</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm">
-        <p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../js/app.js"></script>
-</body>
-</html>
+</code></pre><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Sua tarefa:</strong> Crie delegacao que garanta analise relevante</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Dicas:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Que tipo de melhoria (retencao? engagement? monetizacao?)</li><li>Metricas disponiveis vs ideais</li><li>Hipoteses existentes ou analise exploratoria</li><li>Restricoes de desenvolvimento (o que pode ser mudado)</li></ul><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Como Avaliar Sua Delegacao</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Criterios de qualidade:</strong></p><p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">1. Perguntas sao estrategicas (nao triviais) - 30 pontos</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Cada pergunta muda fundamentalmente a resposta</li><li>[ ] Nao sao perguntas obvias que qualquer pessoa faria</li><li>[ ] Focam em decisoes, nao apenas coleta de dados</li></ul><p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">2. Cobertura de areas criticas - 25 pontos</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Cobrem dados essenciais faltantes</li><li>[ ] Abordam priorizacoes importantes</li><li>[ ] Validam premissas que poderiam estar erradas</li><li>[ ] Capturam preferencias subjetivas relevantes</li></ul><p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">3. Especificidade e clareza - 20 pontos</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Perguntas sao claras e nao ambiguas</li><li>[ ] Dao exemplos quando necessario</li><li>[ ] Usuario consegue responder objetivamente</li></ul><p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">4. Quantidade apropriada - 15 pontos</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Tem 5-7 perguntas (nao muito poucas nem muitas)</li><li>[ ] Nao pergunta o obvio</li><li>[ ] Nao pergunta o que ja foi fornecido</li></ul><p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">5. Categorizacao logica - 10 pontos</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Perguntas organizadas em categorias</li><li>[ ] Categorias fazem sentido</li><li>[ ] Progressao logica das perguntas</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Aprovacao:</strong> 70+ pontos</p></div><div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"><h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
+[CONTINUA COM EXERCICIOS 4-12...]
+</h2><p class="text-neutral-700 dark:text-neutral-300 mb-4">Os exercicios 4-12 seguem a mesma estrutura detalhada, cada um focando em uma habilidade especifica:</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Ex 4:</strong> Criterios de Qualidade (especificar "como avaliar se e bom")</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Ex 5:</strong> Tipos de Raciocinio (critico vs criativo vs tecnico vs estrategico)</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Ex 6:</strong> Melhoria Iterativa com Revisao Guiada</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Ex 7:</strong> Refinar Objetivos Ambiguos</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Ex 8:</strong> Intencoes para Tarefas Complexas (multi-etapas)</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Ex 9:</strong> Intencoes para Tarefas Simples (nao complicar o simples)</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Ex 10:</strong> Intencao para Contexto Emocional (situacoes delicadas)</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Ex 11:</strong> Intencao para Analise Profunda (pesquisa complexa)</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Ex 12:</strong> Intencao para Decisoes Estrategicas (alto impacto)</p></div><div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"><h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
+Checklist Final de Auto-Avaliacao
+</h2><p class="text-neutral-700 dark:text-neutral-300 mb-4">Apos completar os 12 exercicios, avalie seu nivel de dominio:</p><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Nivel 1: Dominio Basico (Fundamentos)</h3><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Sei identificar problemas em prompts antigos</li><li>[ ] Consigo criar objetivo claro e especifico</li><li>[ ] Defino audiencia e proposito na intencao</li><li>[ ] Incluo contexto relevante (sem excesso)</li><li>[ ] Uso a estrutura das 7 etapas consistentemente</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Se marcou 4/5:</strong> Voce tem dominio basico. Continue praticando.</p><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Nivel 2: Dominio Intermediario (Aplicacao)</h3><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Uso delegacao em situacoes complexas</li><li>[ ] Especifico criterios de qualidade acionaveis</li><li>[ ] Adapto tom e profundidade ao contexto</li><li>[ ] Refino intencoes iterativamente baseado em resultado</li><li>[ ] Sei quando simplificar e quando detalhar</li><li>[ ] Evito microgerenciamento desnecessario</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Se marcou 5/6:</strong> Voce tem dominio intermediario solido.</p><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Nivel 3: Dominio Avancado (Maestria)</h3><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>[ ] Crio intencoes eficazes para qualquer contexto em <10 minutos</li><li>[ ] Resultados das minhas intencoes raramente precisam ajuste</li><li>[ ] Sei exatamente quando usar ou nao raciocinio especifico</li><li>[ ] Lido com situacoes emocionais/delicadas com tato</li><li>[ ] Uso IA para decisoes estrategicas com confianca</li><li>[ ] Consigo ensinar Engenharia de Intencao para outros</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Se marcou 5/6:</strong> Voce domina Engenharia de Intencao.</p></div><div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"><h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
+Recursos Complementares
+</h2><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Pratique Diariamente</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Desafio de 30 dias:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Dias 1-10: Converta 1 prompt antigo seu por dia</li><li>Dias 11-20: Crie 1 intencao completa do zero por dia</li><li>Dias 21-30: Use intencoes em trabalho real, documente resultados</li></ul><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Metrica de sucesso:</strong></p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>80%+ das suas intencoes geram resultado utilizavel na primeira tentativa</li></ul><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Biblioteca de Referencia</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4">Mantenha um arquivo com:</p><ul class="list-disc list-inside space-y-2 mb-4 text-neutral-700 dark:text-neutral-300"><li>Suas melhores intencoes que geraram otimos resultados</li><li>Intencoes que falharam e por que</li><li>Padroes que funcionam no seu contexto especifico</li></ul><h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3 mt-6">Proximos Passos</h3><p class="text-neutral-700 dark:text-neutral-300 mb-4">Continue para o Modulo 6 para aplicar tudo em <strong>4 Projetos Hands-On completos</strong>.</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Meta deste arquivo:</strong> 22.000+ palavras / ~55KB</p><p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Status:</strong> COMPLETO E EXPANDIDO</p><p class="text-neutral-700 dark:text-neutral-300 mb-4">© 2025 FEI - Formacao em Engenharia de Intencao</p></div><div class="bg-gradient-to-r from-nivel-2 to-purple-600 text-white rounded-xl p-8"><h2 class="text-3xl font-bold mb-4">Conclusao do Modulo</h2><p class="text-lg mb-6">
+Voce dominou os conceitos essenciais de Exercicios Progressivos no contexto da Engenharia de Intencao.
+</p><div class="flex gap-4"><a href="nivel-2-modulo-4.html" class="px-6 py-3 bg-white dark:bg-neutral-800 text-nivel-2 rounded-lg font-semibold hover:bg-neutral-100 dark:hover:bg-neutral-700">← Módulo 4</a><a href="nivel-2-modulo-6.html" class="px-6 py-3 bg-nivel-2 text-white rounded-lg font-semibold hover:opacity-90">Módulo 6 →</a></div></div></div></section><footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid md:grid-cols-3 gap-8"><div><h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3><p class="text-sm">Formacao completa para dominar a nova era da IA</p></div><div><h4 class="font-semibold text-white mb-4">Niveis</h4><ul class="space-y-2 text-sm"><li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li><li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li><li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li><li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li></ul></div><div><h4 class="font-semibold text-white mb-4">Links</h4><ul class="space-y-2 text-sm"><li><a href="../index.html" class="hover:text-white">Inicio</a></li><li><a href="../niveis/nivel-2.html" class="hover:text-white">Voltar ao Nivel 2</a></li></ul></div></div><div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm"><p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p></div></div></footer><script src="../js/app.js"></script><script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body></html>

@@ -1,17 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 5: Intençêo Composta e Persistente | FEI Nível 4S</title>
-  <meta name="description" content="Em 2026, sistemas inteligentes nêo lidam com **tarefas simples** - eles gerenciam **intenções complexas** que possuem **múltiplas camadas de objetivos** e **se estendem por meses**.">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tailwind Config -->
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="scroll-smooth"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 5: Intenção Composta e Persistente | FEI Nível 4S</title> <meta name="description" content="Em 2026, sistemas inteligentes não lidam com **tarefas simples** - eles gerenciam **intenções complexas** que possuem **múltiplas camadas de objetivos** e **se estendem por meses**."> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -23,151 +41,7 @@
           },
         }
       }
-    }
-  </script>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Highlight.js for syntax highlighting -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
-
-  <style>
-    * {
-      transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
-    }
-    .preload * {
-      transition: none !important;
-    }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100">
-
-  <!-- Navigation -->
-  <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <div class="flex items-center">
-          <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-4s bg-clip-text text-transparent">
-            FEI - Engenharia de Intencao
-          </a>
-        </div>
-        <div class="hidden md:flex items-center space-x-8">
-          <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Inicio</a>
-          <a href="../niveis/nivel-4s.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Nivel 4S</a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Breadcrumb -->
-  <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <nav class="flex text-sm" aria-label="Breadcrumb">
-        <a href="../index.html" class="text-nivel-4s hover:text-orange-700">Inicio</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <a href="../niveis/nivel-4s.html" class="text-nivel-4s hover:text-orange-700">Nivel 4S</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <span class="text-neutral-600 dark:text-neutral-400">Modulo 5</span>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-r from-nivel-4s to-orange-600 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
-      <div class="flex items-center gap-4 mb-4">
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Modulo 5
-        </span>
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Nivel 4S - Sistemas Intencionais 2026
-        </span>
-        <span class="inline-block px-4 py-2 bg-white/30 rounded-full text-sm font-semibold">
-          Estado da Arte 2026
-        </span>
-      </div>
-      <h1 class="text-4xl lg:text-5xl font-bold mb-4">
-        Intençêo Composta e Persistente
-      </h1>
-      <p class="text-xl text-white/90">
-        Em 2026, sistemas inteligentes nêo lidam com **tarefas simples** - eles gerenciam **intenções complexas** que possuem **múltiplas camadas de objetivos** e **se estendem por meses**.
-      </p>
-    </div>
-  </section>
-
-  <!-- Content -->
-  <section class="py-12 bg-neutral-50 dark:bg-neutral-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <!-- Download Button -->
-      <div class="flex justify-end mb-6">
-        <a href="../downloads/nivel-4s-modulo-5.md" download class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:bg-orange-600 inline-flex items-center gap-2">
-          <span>Download MD</span>
-        </a>
-      </div>
-
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Introduçêo
-        </h2>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-4">Em 2026, sistemas inteligentes nêo lidam com <strong>tarefas simples</strong> - eles gerenciam <strong>intenções complexas</strong> que possuem <strong>múltiplas camadas de objetivos</strong> e <strong>se estendem por meses</strong>.</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Dois conceitos cruciais para 2026:</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">1. <strong>Intençêo Composta:</strong> Objetivos que contêm sub-objetivos, critérios múltiplos, contextos paralelos e dependências.</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">2. <strong>Intençêo Persistente:</strong> Visêo de longo prazo que o sistema mantém ao longo de semanas ou meses.</p>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          1. Intençêo Composta
-        </h2>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-4">Uma <strong>Intençêo Composta</strong> é uma instruçêo que contém múltiplos níveis de complexidade simultaneamente.</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Implementaçêo Completa:</h3>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+    } </script> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"> <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script> <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script> <style>*{transition:background-color .2s ease-in-out,border-color .2s ease-in-out,color .2s ease-in-out}.preload *{transition:none!important}body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100"> <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-16"> <div class="flex items-center"> <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-4s bg-clip-text text-transparent"> FEI - Engenharia de Intencao </a> </div> <div class="hidden md:flex items-center space-x-8"> <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Inicio</a> <a href="../niveis/nivel-4s.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Nivel 4S</a> <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <nav class="flex text-sm" aria-label="Breadcrumb"> <a href="../index.html" class="text-nivel-4s hover:text-orange-700">Inicio</a> <span class="mx-2 text-neutral-400">/</span> <a href="../niveis/nivel-4s.html" class="text-nivel-4s hover:text-orange-700">Nivel 4S</a> <span class="mx-2 text-neutral-400">/</span> <span class="text-neutral-600 dark:text-neutral-400">Modulo 5</span> </nav> </div> </div> <section class="bg-gradient-to-r from-nivel-4s to-orange-600 py-16"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white"> <div class="flex items-center gap-4 mb-4"> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold"> Modulo 5 </span> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold"> Nivel 4S - Sistemas Intencionais 2026 </span> <span class="inline-block px-4 py-2 bg-white/30 rounded-full text-sm font-semibold"> Estado da Arte 2026 </span> </div> <h1 class="text-4xl lg:text-5xl font-bold mb-4"> Intenção Composta e Persistente </h1> <p class="text-xl text-white/90"> Em 2026, sistemas inteligentes não lidam com **tarefas simples** - eles gerenciam **intenções complexas** que possuem **múltiplas camadas de objetivos** e **se estendem por meses**. </p> </div> </section> <section class="py-12 bg-neutral-50 dark:bg-neutral-900"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-end mb-6"> <a href="../downloads/nivel-4s-modulo-5.md" download class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:bg-orange-600 inline-flex items-center gap-2"> <span>Download MD</span> </a> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Introdução </h2> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Em 2026, sistemas inteligentes não lidam com <strong>tarefas simples</strong> - eles gerenciam <strong>intenções complexas</strong> que possuem <strong>múltiplas camadas de objetivos</strong> e <strong>se estendem por meses</strong>.</p> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Dois conceitos cruciais para 2026:</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">1. <strong>Intenção Composta:</strong> Objetivos que contêm sub-objetivos, critérios múltiplos, contextos paralelos e dependências.</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">2. <strong>Intenção Persistente:</strong> Visão de longo prazo que o sistema mantém ao longo de semanas ou meses.</p> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> 1. Intenção Composta </h2> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Uma <strong>Intenção Composta</strong> é uma instrução que contém múltiplos níveis de complexidade simultaneamente.</p> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Implementação Completa:</h3> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass, field
 from typing import List, Dict, Optional
 from datetime import datetime, timedelta
@@ -215,7 +89,7 @@ class IntencaoComposta:
         dependencias: List[str] = None,
         contextos: List[str] = None
     ):
-        &quot;&quot;&quot;Adiciona objetivo à intençêo composta&quot;&quot;&quot;
+        &quot;&quot;&quot;Adiciona objetivo à intenção composta&quot;&quot;&quot;
         objetivo = ObjetivoComposto(
             nivel=nivel,
             descricao=descricao,
@@ -234,7 +108,7 @@ class IntencaoComposta:
             self.arvore_dependencias[dep].append(id_objetivo)
 
     def validar_consistencia(self) -&gt; Dict:
-        &quot;&quot;&quot;Valida consistência da intençêo composta&quot;&quot;&quot;
+        &quot;&quot;&quot;Valida consistência da intenção composta&quot;&quot;&quot;
         problemas = []
 
         # 1. Verifica dependências circulares
@@ -246,7 +120,7 @@ class IntencaoComposta:
         for obj_id, obj in self.objetivos.items():
             for dep in obj.dependencias:
                 if dep not in self.objetivos:
-                    problemas.append(f&quot;{obj_id} depende de {dep} que nêo existe&quot;)
+                    problemas.append(f&quot;{obj_id} depende de {dep} que não existe&quot;)
 
         # 3. Verifica balanceamento de critérios
         for obj_id, obj in self.objetivos.items():
@@ -275,7 +149,7 @@ class IntencaoComposta:
         return False
 
     def calcular_ordem_execucao(self) -&gt; List[str]:
-        &quot;&quot;&quot;Calcula ordem de execuçêo respeitando dependências&quot;&quot;&quot;
+        &quot;&quot;&quot;Calcula ordem de execução respeitando dependências&quot;&quot;&quot;
         # Topological sort
         grau_entrada = {obj_id: 0 for obj_id in self.objetivos}
 
@@ -346,7 +220,7 @@ class IntencaoComposta:
         }
 
     def gerar_plano_execucao(self) -&gt; Dict:
-        &quot;&quot;&quot;Gera plano completo de execuçêo&quot;&quot;&quot;
+        &quot;&quot;&quot;Gera plano completo de execução&quot;&quot;&quot;
         validacao = self.validar_consistencia()
 
         if not validacao[&quot;valido&quot;]:
@@ -377,7 +251,7 @@ intencao = IntencaoComposta(&quot;Construir autoridade em IA Educacional&quot;)
 intencao.adicionar_objetivo(
     &quot;macro_1&quot;,
     NivelIntencao.MACRO,
-    &quot;Ser referência reconhecida em IA + Educaçêo&quot;,
+    &quot;Ser referência reconhecida em IA + Educação&quot;,
     365,
     {
         TipoCriterio.IMPACTO: 0.5,
@@ -432,7 +306,7 @@ intencao.adicionar_objetivo(
 intencao.adicionar_objetivo(
     &quot;micro_2&quot;,
     NivelIntencao.MICRO,
-    &quot;Produzir artigo científico sobre LLMs na educaçêo&quot;,
+    &quot;Produzir artigo científico sobre LLMs na educação&quot;,
     60,
     {
         TipoCriterio.QUALIDADE: 0.8,
@@ -442,12 +316,12 @@ intencao.adicionar_objetivo(
     contextos=[&quot;academicos&quot;]
 )
 
-print(&quot;=== INTENÇêO COMPOSTA ===\n&quot;)
+print(&quot;=== INTENÇão COMPOSTA ===\n&quot;)
 print(f&quot;Objetivo Macro: {intencao.objetivo_macro}&quot;)
 print(f&quot;Total de objetivos: {len(intencao.objetivos)}\n&quot;)
 
 # Valida consistência
-print(&quot;Validaçêo:&quot;)
+print(&quot;Validação:&quot;)
 validacao = intencao.validar_consistencia()
 print(f&quot;  Status: {'✅ Válido' if validacao['valido'] else '❌ Inválido'}&quot;)
 if not validacao['valido']:
@@ -455,11 +329,11 @@ if not validacao['valido']:
         print(f&quot;  • {problema}&quot;)
 print()
 
-# Gera plano de execuçêo
+# Gera plano de execução
 plano = intencao.gerar_plano_execucao()
 
 if plano[&quot;status&quot;] == &quot;valido&quot;:
-    print(&quot;Ordem de execuçêo:&quot;)
+    print(&quot;Ordem de execução:&quot;)
     for i, obj_id in enumerate(plano[&quot;ordem_execucao&quot;], 1):
         obj = intencao.objetivos[obj_id]
         print(f&quot;  {i}. [{obj.nivel.value.upper()}] {obj.descricao}&quot;)
@@ -474,20 +348,12 @@ if plano[&quot;status&quot;] == &quot;valido&quot;:
     for contexto in plano['analise_contextos']['contextos']:
         objs = plano['analise_contextos']['objetivos_por_contexto'][contexto]
         print(f&quot;  • {contexto}: {len(objs)} objetivos&quot;)
-</code></pre>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          2. Intençêo Persistente
-        </h2>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Intençêo Persistente</strong> significa que a IA <strong>mantém objetivos de longo prazo</strong> mesmo após dias, semanas ou meses de interaçêo.</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+</code></pre> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> 2. Intenção Persistente </h2> <p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Intenção Persistente</strong> significa que a IA <strong>mantém objetivos de longo prazo</strong> mesmo após dias, semanas ou meses de interação.</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 import json
 from collections import defaultdict
 
 class IntencaoPersistente:
-    &quot;&quot;&quot;Sistema que mantém intençêo ao longo do tempo&quot;&quot;&quot;
+    &quot;&quot;&quot;Sistema que mantém intenção ao longo do tempo&quot;&quot;&quot;
 
     def __init__(self, usuario_id: str, missao: str):
         self.usuario_id = usuario_id
@@ -532,7 +398,7 @@ class IntencaoPersistente:
         }
 
     def validar_padrao(self, nome: str, descricao: str, taxa_sucesso: float):
-        &quot;&quot;&quot;Registra padrêo que funciona bem&quot;&quot;&quot;
+        &quot;&quot;&quot;Registra padrão que funciona bem&quot;&quot;&quot;
         padrao = {
             &quot;nome&quot;: nome,
             &quot;descricao&quot;: descricao,
@@ -623,7 +489,7 @@ class IntencaoPersistente:
         # Baseado em padrões
         padroes_sucesso = [p for p in self.padroes_validados if p[&quot;taxa_sucesso&quot;] &gt; 0.8]
         if padroes_sucesso:
-            sugestoes.append(f&quot;Aplicar padrêo '{padroes_sucesso[0]['nome']}' com {padroes_sucesso[0]['taxa_sucesso']:.1%} de sucesso&quot;)
+            sugestoes.append(f&quot;Aplicar padrão '{padroes_sucesso[0]['nome']}' com {padroes_sucesso[0]['taxa_sucesso']:.1%} de sucesso&quot;)
 
         # Baseado em marcos
         if len(self.marcos_atingidos) &lt; 3:
@@ -632,7 +498,7 @@ class IntencaoPersistente:
         return sugestoes[:3]
 
     def manter_alinhamento_missao(self, acao_proposta: str) -&gt; Dict:
-        &quot;&quot;&quot;Verifica se açêo está alinhada com missêo&quot;&quot;&quot;
+        &quot;&quot;&quot;Verifica se ação está alinhada com missão&quot;&quot;&quot;
         # Análise simples de palavras-chave
         missao_palavras = set(self.missao.lower().split())
         acao_palavras = set(acao_proposta.lower().split())
@@ -644,14 +510,14 @@ class IntencaoPersistente:
             &quot;alinhado&quot;: alinhamento &gt; 0.3,
             &quot;score_alinhamento&quot;: alinhamento,
             &quot;justificativa&quot;: (
-                f&quot;Açêo tem {alinhamento:.1%} de alinhamento com missêo&quot; if alinhamento &gt; 0.3
-                else &quot;Açêo nêo parece alinhada com missêo principal&quot;
+                f&quot;Ação tem {alinhamento:.1%} de alinhamento com missão&quot; if alinhamento &gt; 0.3
+                else &quot;Ação não parece alinhada com missão principal&quot;
             )
         }
 
 
 # Exemplo de uso completo
-print(&quot;\n=== INTENÇêO PERSISTENTE ===\n&quot;)
+print(&quot;\n=== INTENÇão PERSISTENTE ===\n&quot;)
 
 persistencia = IntencaoPersistente(
     &quot;usuario_123&quot;,
@@ -672,7 +538,7 @@ print(&quot;Semana 1: Preferências e estilo definidos&quot;)
 print(f&quot;  • Tom: {persistencia.preferencias['tom_comunicacao']['valor_atual']}&quot;)
 print(f&quot;  • Formato: {persistencia.preferencias['formato_conteudo']['valor_atual']}\n&quot;)
 
-# Semana 4: Valida padrêo que funciona
+# Semana 4: Valida padrão que funciona
 persistencia.validar_padrao(
     &quot;casos_praticos&quot;,
     &quot;Posts com casos práticos têm 3x mais engajamento&quot;,
@@ -685,15 +551,15 @@ persistencia.adicionar_contexto(
     &quot;Casos práticos têm melhor performance&quot;
 )
 
-print(&quot;Semana 4: Padrêo validado&quot;)
+print(&quot;Semana 4: Padrão validado&quot;)
 print(f&quot;  • Casos práticos: {persistencia.padroes_validados[0]['taxa_sucesso']:.1%} sucesso\n&quot;)
 
 # Semana 8: Novo projeto
-nova_acao = &quot;Criar série de vídeos sobre transformers em educaçêo&quot;
+nova_acao = &quot;Criar série de vídeos sobre transformers em educação&quot;
 alinhamento = persistencia.manter_alinhamento_missao(nova_acao)
 
-print(&quot;Semana 8: Nova açêo proposta&quot;)
-print(f&quot;  • Açêo: {nova_acao}&quot;)
+print(&quot;Semana 8: Nova ação proposta&quot;)
+print(f&quot;  • Ação: {nova_acao}&quot;)
 print(f&quot;  • Alinhada: {'✅' if alinhamento['alinhado'] else '❌'}&quot;)
 print(f&quot;  • Score: {alinhamento['score_alinhamento']:.1%}&quot;)
 print(f&quot;  • {alinhamento['justificativa']}\n&quot;)
@@ -709,7 +575,7 @@ print(&quot;=&quot; * 60)
 relatorio = persistencia.gerar_relatorio_trimestral()
 
 print(&quot;RELATÓRIO TRIMESTRAL:&quot;)
-print(f&quot;Missêo: {relatorio['missao']}&quot;)
+print(f&quot;Missão: {relatorio['missao']}&quot;)
 print(f&quot;Dias ativo: {relatorio['dias_ativo']}&quot;)
 print(f&quot;Preferências identificadas: {relatorio['preferencias_identificadas']}&quot;)
 print(f&quot;Padrões validados: {relatorio['padroes_validados']}&quot;)
@@ -718,86 +584,50 @@ print(f&quot;Marcos atingidos: {relatorio['marcos_atingidos']}&quot;)
 print(&quot;\nPróximos passos sugeridos:&quot;)
 for i, passo in enumerate(relatorio['proximos_passos'], 1):
     print(f&quot;  {i}. {passo}&quot;)
-</code></pre>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Conclusêo
-        </h2>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-4">Você dominou os conceitos de Intençêo Composta e Intençêo Persistente - as capacidades que permitem sistemas manterem objetivos complexos ao longo de meses.</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">O que você dominou:</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ 7 componentes de uma Intençêo Composta (macro, intermediárias, micro, critérios, contextos, dependências, camadas)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Implementaçêo completa de sistema de intençêo composta com validaçêo</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Cálculo automático de ordem de execuçêo respeitando dependências</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Priorizaçêo de objetivos com múltiplos critérios</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Análise de contextos paralelos</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Intençêo Persistente com preferências, estilo, padrões validados</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Contexto acumulado ao longo do tempo</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Alinhamento automático de novas ações com missêo</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Relatórios trimestrais de progresso</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Como sistemas mantêm objetivos por meses</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Diferença entre comando pontual e intençêo persistente</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Por que intençêo composta e persistente revolucionam IA</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Próximo módulo:</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">No Módulo 6, você vai aprender sobre <strong>Sistemas Multiagentes (2026)</strong>: os 4 modelos que dominam a coordenaçêo de agentes em 2026, com implementações completas de cada arquitetura.</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">© 2025 FEI - Formaçêo em Engenharia de Intençêo</p>
-      </div>
-
-      <!-- Conclusao -->
-      <div class="bg-gradient-to-r from-nivel-4s to-orange-600 text-white rounded-xl p-8">
-        <h2 class="text-3xl font-bold mb-4">Conclusao do Modulo</h2>
-        <p class="text-lg mb-6">
-          Voce dominou os conceitos essenciais de Intençêo Composta e Persistente no contexto de sistemas autonomos 2026.
-        </p>
-        <div class="flex gap-4">
-          <a href="nivel-4s-modulo-4.html" class="px-6 py-3 bg-white text-nivel-4s rounded-lg font-semibold hover:bg-neutral-100">← Módulo 4</a>
-          <a href="nivel-4s-modulo-6.html" class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:opacity-90">Módulo 6 →</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-3 gap-8">
-        <div>
-          <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3>
-          <p class="text-sm">Formacao completa para dominar a nova era da IA</p>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Niveis</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li>
-            <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li>
-            <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li>
-            <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Links</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../index.html" class="hover:text-white">Inicio</a></li>
-            <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Voltar ao Nivel 4S</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm">
-        <p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../js/app.js"></script>
-  <script>
-    // Initialize syntax highlighting
+</code></pre> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Conclusão </h2> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Você dominou os conceitos de Intenção Composta e Intenção Persistente - as capacidades que permitem sistemas manterem objetivos complexos ao longo de meses.</p> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">O que você dominou:</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ 7 componentes de uma Intenção Composta (macro, intermediárias, micro, critérios, contextos, dependências, camadas)</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Implementação completa de sistema de intenção composta com validação</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Cálculo automático de ordem de execução respeitando dependências</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Priorização de objetivos com múltiplos critérios</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Análise de contextos paralelos</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Intenção Persistente com preferências, estilo, padrões validados</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Contexto acumulado ao longo do tempo</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Alinhamento automático de novas ações com missão</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Relatórios trimestrais de progresso</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Como sistemas mantêm objetivos por meses</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Diferença entre comando pontual e intenção persistente</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Por que intenção composta e persistente revolucionam IA</p> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Próximo módulo:</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">No Módulo 6, você vai aprender sobre <strong>Sistemas Multiagentes (2026)</strong>: os 4 modelos que dominam a coordenação de agentes em 2026, com implementações completas de cada arquitetura.</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">© 2025 FEI - Formação em Engenharia de Intenção</p> </div> <div class="bg-gradient-to-r from-nivel-4s to-orange-600 text-white rounded-xl p-8"> <h2 class="text-3xl font-bold mb-4">Conclusao do Modulo</h2> <p class="text-lg mb-6"> Voce dominou os conceitos essenciais de Intenção Composta e Persistente no contexto de sistemas autonomos 2026. </p> <div class="flex gap-4"> <a href="nivel-4s-modulo-4.html" class="px-6 py-3 bg-white text-nivel-4s rounded-lg font-semibold hover:bg-neutral-100">← Módulo 4</a> <a href="nivel-4s-modulo-6.html" class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:opacity-90">Módulo 6 →</a> </div> </div> </div> </section> <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="grid md:grid-cols-3 gap-8"> <div> <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3> <p class="text-sm">Formacao completa para dominar a nova era da IA</p> </div> <div> <h4 class="font-semibold text-white mb-4">Niveis</h4> <ul class="space-y-2 text-sm"> <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li> <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li> <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li> <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li> </ul> </div> <div> <h4 class="font-semibold text-white mb-4">Links</h4> <ul class="space-y-2 text-sm"> <li><a href="../index.html" class="hover:text-white">Inicio</a></li> <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Voltar ao Nivel 4S</a></li> </ul> </div> </div> <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm"> <p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p> </div> </div> </footer> <script src="../js/app.js"></script> <script> // Initialize syntax highlighting
     document.addEventListener('DOMContentLoaded', (event) => {
       document.querySelectorAll('pre code').forEach((block) => {
         hljs.highlightBlock(block);
       });
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>

@@ -1,17 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 8: Sistemas Autônomos para Negócios (2026) | FEI Nível 4S</title>
-  <meta name="description" content="Sistemas intencionais aplicados a casos de uso reais.">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tailwind Config -->
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="scroll-smooth"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 8: Sistemas Autônomos para Negócios (2026) | FEI Nível 4S</title> <meta name="description" content="Sistemas intencionais aplicados a casos de uso reais."> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -23,142 +41,7 @@
           },
         }
       }
-    }
-  </script>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Highlight.js for syntax highlighting -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
-
-  <style>
-    * {
-      transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
-    }
-    .preload * {
-      transition: none !important;
-    }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100">
-
-  <!-- Navigation -->
-  <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <div class="flex items-center">
-          <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-4s bg-clip-text text-transparent">
-            FEI - Engenharia de Intencao
-          </a>
-        </div>
-        <div class="hidden md:flex items-center space-x-8">
-          <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Inicio</a>
-          <a href="../niveis/nivel-4s.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Nivel 4S</a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Breadcrumb -->
-  <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <nav class="flex text-sm" aria-label="Breadcrumb">
-        <a href="../index.html" class="text-nivel-4s hover:text-orange-700">Inicio</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <a href="../niveis/nivel-4s.html" class="text-nivel-4s hover:text-orange-700">Nivel 4S</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <span class="text-neutral-600 dark:text-neutral-400">Modulo 8</span>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-r from-nivel-4s to-orange-600 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
-      <div class="flex items-center gap-4 mb-4">
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Modulo 8
-        </span>
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Nivel 4S - Sistemas Intencionais 2026
-        </span>
-        <span class="inline-block px-4 py-2 bg-white/30 rounded-full text-sm font-semibold">
-          Estado da Arte 2026
-        </span>
-      </div>
-      <h1 class="text-4xl lg:text-5xl font-bold mb-4">
-        Sistemas Autônomos para Negócios (2026)
-      </h1>
-      <p class="text-xl text-white/90">
-        Sistemas intencionais aplicados a casos de uso reais.
-      </p>
-    </div>
-  </section>
-
-  <!-- Content -->
-  <section class="py-12 bg-neutral-50 dark:bg-neutral-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <!-- Download Button -->
-      <div class="flex justify-end mb-6">
-        <a href="../downloads/nivel-4s-modulo-8.md" download class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:bg-orange-600 inline-flex items-center gap-2">
-          <span>Download MD</span>
-        </a>
-      </div>
-
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Exemplos Reais de Sistemas Autônomos
-        </h2>
-        <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Sistemas intencionais aplicados a casos de uso reais.</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Sistema 1: Agência de Marketing Autônoma</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Missêo:</strong> Criar e executar campanhas de marketing de alta conversêo de forma autônoma.</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+    } </script> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"> <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script> <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script> <style>*{transition:background-color .2s ease-in-out,border-color .2s ease-in-out,color .2s ease-in-out}.preload *{transition:none!important}body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100"> <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-16"> <div class="flex items-center"> <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-4s bg-clip-text text-transparent"> FEI - Engenharia de Intencao </a> </div> <div class="hidden md:flex items-center space-x-8"> <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Inicio</a> <a href="../niveis/nivel-4s.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Nivel 4S</a> <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <nav class="flex text-sm" aria-label="Breadcrumb"> <a href="../index.html" class="text-nivel-4s hover:text-orange-700">Inicio</a> <span class="mx-2 text-neutral-400">/</span> <a href="../niveis/nivel-4s.html" class="text-nivel-4s hover:text-orange-700">Nivel 4S</a> <span class="mx-2 text-neutral-400">/</span> <span class="text-neutral-600 dark:text-neutral-400">Modulo 8</span> </nav> </div> </div> <section class="bg-gradient-to-r from-nivel-4s to-orange-600 py-16"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white"> <div class="flex items-center gap-4 mb-4"> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold"> Modulo 8 </span> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold"> Nivel 4S - Sistemas Intencionais 2026 </span> <span class="inline-block px-4 py-2 bg-white/30 rounded-full text-sm font-semibold"> Estado da Arte 2026 </span> </div> <h1 class="text-4xl lg:text-5xl font-bold mb-4"> Sistemas Autônomos para Negócios (2026) </h1> <p class="text-xl text-white/90"> Sistemas intencionais aplicados a casos de uso reais. </p> </div> </section> <section class="py-12 bg-neutral-50 dark:bg-neutral-900"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-end mb-6"> <a href="../downloads/nivel-4s-modulo-8.md" download class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:bg-orange-600 inline-flex items-center gap-2"> <span>Download MD</span> </a> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Exemplos Reais de Sistemas Autônomos </h2> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Sistemas intencionais aplicados a casos de uso reais.</p> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Sistema 1: Agência de Marketing Autônoma</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Missão:</strong> Criar e executar campanhas de marketing de alta conversão de forma autônoma.</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass, field
 from typing import List, Dict, Optional
 from enum import Enum
@@ -167,7 +50,7 @@ class StatusCampanha(Enum):
     PESQUISA = &quot;pesquisando mercado&quot;
     PLANEJAMENTO = &quot;planejando estratégia&quot;
     CRIACAO = &quot;criando conteúdo&quot;
-    REVISAO = &quot;em revisêo&quot;
+    REVISAO = &quot;em revisão&quot;
     APROVADO = &quot;aprovado&quot;
     PUBLICADO = &quot;publicado&quot;
 
@@ -230,13 +113,13 @@ class AgenteEstrategia:
     def criar_estrategia(self, pesquisa: Dict) -&gt; Dict:
         &quot;&quot;&quot;Cria estratégia baseada na pesquisa&quot;&quot;&quot;
         return {
-            &quot;objetivo&quot;: &quot;geraçêo de leads qualificados&quot;,
-            &quot;meta&quot;: &quot;500 leads/mês com conversêo 3%&quot;,
+            &quot;objetivo&quot;: &quot;geração de leads qualificados&quot;,
+            &quot;meta&quot;: &quot;500 leads/mês com conversão 3%&quot;,
             &quot;posicionamento&quot;: &quot;premium acessível com suporte ágil&quot;,
             &quot;angulo_principal&quot;: &quot;resultados rápidos com suporte dedicado&quot;,
             &quot;canais&quot;: [
                 {&quot;canal&quot;: &quot;Instagram&quot;, &quot;budget&quot;: 0.4, &quot;foco&quot;: &quot;awareness&quot;},
-                {&quot;canal&quot;: &quot;LinkedIn&quot;, &quot;budget&quot;: 0.3, &quot;foco&quot;: &quot;conversêo&quot;},
+                {&quot;canal&quot;: &quot;LinkedIn&quot;, &quot;budget&quot;: 0.3, &quot;foco&quot;: &quot;conversão&quot;},
                 {&quot;canal&quot;: &quot;YouTube&quot;, &quot;budget&quot;: 0.3, &quot;foco&quot;: &quot;autoridade&quot;}
             ],
             &quot;funil&quot;: {
@@ -253,7 +136,7 @@ class AgenteRoteirista:
     def criar_roteiro_video(self, estrategia: Dict, duracao: int = 60) -&gt; Dict:
         &quot;&quot;&quot;Cria roteiro para vídeo curto&quot;&quot;&quot;
         return {
-            &quot;formato&quot;: &quot;problema-agitaçêo-soluçêo&quot;,
+            &quot;formato&quot;: &quot;problema-agitação-solução&quot;,
             &quot;duracao_segundos&quot;: duracao,
             &quot;estrutura&quot;: [
                 {
@@ -274,7 +157,7 @@ class AgenteRoteirista:
                 {
                     &quot;secao&quot;: &quot;solucao&quot;,
                     &quot;tempo&quot;: &quot;30-50s&quot;,
-                    &quot;texto&quot;: &quot;Falta um sistema de intençêo clara. Em vez de criar aleatório, use ESIA...&quot;
+                    &quot;texto&quot;: &quot;Falta um sistema de intenção clara. Em vez de criar aleatório, use ESIA...&quot;
                 },
                 {
                     &quot;secao&quot;: &quot;cta&quot;,
@@ -295,17 +178,17 @@ class AgenteCopywriter:
         if plataforma == &quot;Instagram&quot;:
             return {
                 &quot;headline&quot;: &quot;De 50 para 500 leads/mês em 90 dias&quot;,
-                &quot;body&quot;: &quot;&quot;&quot;Você nêo precisa de mais tráfego.
+                &quot;body&quot;: &quot;&quot;&quot;Você não precisa de mais tráfego.
 
 Você precisa de um SISTEMA que converte o tráfego que você já tem.
 
 ESIA é a metodologia de 2026 que grandes players já usam:
 
-✓ Intençêo clara em cada peça
+✓ Intenção clara em cada peça
 ✓ Agentes trabalhando 24/7
 ✓ Loops de melhoria contínua
 
-Resultado: 10x mais conversêo com mesmo orçamento.
+Resultado: 10x mais conversão com mesmo orçamento.
 
 Clique e pegue o guia gratuito 👇&quot;&quot;&quot;,
                 &quot;cta&quot;: &quot;Quero o Guia ESIA Gratuito&quot;,
@@ -343,7 +226,7 @@ class AgenteAuditor:
     &quot;&quot;&quot;Valida qualidade final&quot;&quot;&quot;
 
     def auditar_campanha(self, campanha: Dict) -&gt; Dict:
-        &quot;&quot;&quot;Auditoria completa pré-publicaçêo&quot;&quot;&quot;
+        &quot;&quot;&quot;Auditoria completa pré-publicação&quot;&quot;&quot;
         checklist = {
             &quot;pesquisa_feita&quot;: True,
             &quot;estrategia_clara&quot;: True,
@@ -351,7 +234,7 @@ class AgenteAuditor:
             &quot;copy_revisado&quot;: True,
             &quot;assets_prontos&quot;: True,
             &quot;tracking_configurado&quot;: True,
-            &quot;budget_aprovado&quot;: False  # Requer aprovaçêo humana
+            &quot;budget_aprovado&quot;: False  # Requer aprovação humana
         }
 
         bloqueios = [k for k, v in checklist.items() if not v]
@@ -373,7 +256,7 @@ class AgenciaMarketingAutonoma:
     auditor: AgenteAuditor
 
     def criar_campanha_completa(self, nicho: str, produto: str) -&gt; Dict:
-        &quot;&quot;&quot;Pipeline completo de criaçêo de campanha&quot;&quot;&quot;
+        &quot;&quot;&quot;Pipeline completo de criação de campanha&quot;&quot;&quot;
 
         # 1. Pesquisa
         pesquisa_publico = self.pesquisador.pesquisar_publico(nicho)
@@ -390,7 +273,7 @@ class AgenciaMarketingAutonoma:
         roteiro_video = self.roteirista.criar_roteiro_video(estrategia)
         copy_anuncio = self.copywriter.criar_copy_anuncio(estrategia, &quot;Instagram&quot;)
 
-        # 4. Revisêo
+        # 4. Revisão
         revisao = self.editor.revisar_copy(copy_anuncio)
 
         # 5. Auditoria
@@ -429,10 +312,7 @@ campanha = agencia.criar_campanha_completa(
 
 print(f&quot;Status: {campanha['status'].value}&quot;)
 print(f&quot;Auditoria: {campanha['auditoria']}&quot;)
-</code></pre>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Sistema 2: Consultoria Estratégica Autônoma</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Missêo:</strong> Fornecer análises e recomendações estratégicas de alto nível.</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+</code></pre> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Sistema 2: Consultoria Estratégica Autônoma</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Missão:</strong> Fornecer análises e recomendações estratégicas de alto nível.</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass
 from typing import List, Dict
 from datetime import datetime, timedelta
@@ -442,7 +322,7 @@ class AgenteLeituraCenario:
     &quot;&quot;&quot;Analisa cenário atual da empresa&quot;&quot;&quot;
 
     def analisar_situacao_atual(self, dados_empresa: Dict) -&gt; Dict:
-        &quot;&quot;&quot;Análise 360° da situaçêo&quot;&quot;&quot;
+        &quot;&quot;&quot;Análise 360° da situação&quot;&quot;&quot;
         return {
             &quot;financeiro&quot;: {
                 &quot;receita_atual&quot;: dados_empresa.get(&quot;receita_mensal&quot;, 0),
@@ -453,7 +333,7 @@ class AgenteLeituraCenario:
             },
             &quot;operacional&quot;: {
                 &quot;eficiencia&quot;: 0.72,
-                &quot;gargalos&quot;: [&quot;contrataçêo&quot;, &quot;processos manuais&quot;],
+                &quot;gargalos&quot;: [&quot;contratação&quot;, &quot;processos manuais&quot;],
                 &quot;capacidade_atual&quot;: &quot;75%&quot;,
                 &quot;tempo_medio_entrega&quot;: &quot;5 dias&quot;
             },
@@ -481,7 +361,7 @@ class AgentePrevisaoTendencias:
             &quot;pessimista&quot;: {
                 &quot;probabilidade&quot;: 0.15,
                 &quot;receita_12m&quot;: situacao[&quot;financeiro&quot;][&quot;receita_atual&quot;] * 0.8,
-                &quot;eventos&quot;: [&quot;recessêo&quot;, &quot;perda cliente chave&quot;],
+                &quot;eventos&quot;: [&quot;recessão&quot;, &quot;perda cliente chave&quot;],
                 &quot;acao_preventiva&quot;: &quot;reduzir custos 20%, diversificar clientes&quot;
             },
             &quot;base&quot;: {
@@ -493,12 +373,12 @@ class AgentePrevisaoTendencias:
             &quot;otimista&quot;: {
                 &quot;probabilidade&quot;: 0.20,
                 &quot;receita_12m&quot;: situacao[&quot;financeiro&quot;][&quot;receita_atual&quot;] * 3.0,
-                &quot;eventos&quot;: [&quot;viralizaçêo&quot;, &quot;parceria estratégica&quot;],
+                &quot;eventos&quot;: [&quot;viralização&quot;, &quot;parceria estratégica&quot;],
                 &quot;acao_necessaria&quot;: &quot;escalar rápido, captar investimento&quot;
             },
             &quot;tendencias_mercado&quot;: [
                 &quot;AI agêntica vai dominar (já começou)&quot;,
-                &quot;Automaçêo de processos conhecidos (commodity em 2026)&quot;,
+                &quot;Automação de processos conhecidos (commodity em 2026)&quot;,
                 &quot;Sistemas intencionais = diferencial competitivo&quot;
             ]
         }
@@ -527,7 +407,7 @@ class AgenteModelagemRisco:
                     &quot;risco&quot;: &quot;Perda de talentos-chave&quot;,
                     &quot;impacto&quot;: &quot;alto&quot;,
                     &quot;probabilidade&quot;: 0.15,
-                    &quot;mitigacao&quot;: &quot;Documentar conhecimento, criar sucessêo&quot;
+                    &quot;mitigacao&quot;: &quot;Documentar conhecimento, criar sucessão&quot;
                 }
             ],
             &quot;score_risco_geral&quot;: 6.2,  # de 0-10
@@ -556,19 +436,19 @@ class AgenteCriacaoPlano:
             ],
             &quot;iniciativas_estrategicas&quot;: [
                 {
-                    &quot;nome&quot;: &quot;Adoçêo ESIA Completa&quot;,
+                    &quot;nome&quot;: &quot;Adoção ESIA Completa&quot;,
                     &quot;prazo&quot;: &quot;Q1-Q2 2026&quot;,
                     &quot;budget&quot;: &quot;15% da receita&quot;,
                     &quot;impacto_esperado&quot;: &quot;+40% eficiência operacional&quot;
                 },
                 {
-                    &quot;nome&quot;: &quot;Expansêo Base Clientes&quot;,
+                    &quot;nome&quot;: &quot;Expansão Base Clientes&quot;,
                     &quot;prazo&quot;: &quot;Q1-Q4 2026&quot;,
                     &quot;budget&quot;: &quot;20% da receita&quot;,
                     &quot;impacto_esperado&quot;: &quot;35 novos clientes&quot;
                 },
                 {
-                    &quot;nome&quot;: &quot;Automaçêo Interna&quot;,
+                    &quot;nome&quot;: &quot;Automação Interna&quot;,
                     &quot;prazo&quot;: &quot;Q2-Q3 2026&quot;,
                     &quot;budget&quot;: &quot;10% da receita&quot;,
                     &quot;impacto_esperado&quot;: &quot;liberar 30% do tempo do time&quot;
@@ -576,7 +456,7 @@ class AgenteCriacaoPlano:
             ],
             &quot;marcos_trimestrais&quot;: {
                 &quot;Q1&quot;: &quot;ESIA implementado + 10 novos clientes&quot;,
-                &quot;Q2&quot;: &quot;Automaçêo 50% completa + receita 1.5x&quot;,
+                &quot;Q2&quot;: &quot;Automação 50% completa + receita 1.5x&quot;,
                 &quot;Q3&quot;: &quot;25 clientes ativos + team 18 pessoas&quot;,
                 &quot;Q4&quot;: &quot;50 clientes + receita 2x + NPS 70&quot;
             }
@@ -634,27 +514,27 @@ class AgenteRecomendacaoFinal:
         alternativas: Dict,
         riscos: Dict
     ) -&gt; Dict:
-        &quot;&quot;&quot;Recomendaçêo final estruturada&quot;&quot;&quot;
+        &quot;&quot;&quot;Recomendação final estruturada&quot;&quot;&quot;
         return {
             &quot;resumo_executivo&quot;: &quot;&quot;&quot;
-Empresa em posiçêo sólida (crescimento 15%/mês, margem 35%, runway 18m).
+Empresa em posição sólida (crescimento 15%/mês, margem 35%, runway 18m).
 
-RECOMENDAÇêO: Crescimento orgânico acelerado via ESIA.
+RECOMENDAÇão: Crescimento orgânico acelerado via ESIA.
 
 RACIONAL: Momento de mercado favorável, tecnologia madura, riscos mitigáveis.
 
 AÇÕES IMEDIATAS (30 dias):
 1. Implementar ESIA core (agentes de vendas + suporte)
 2. Contratar head de produto
-3. Iniciar automaçêo processos manuais
-4. Lançar campanha captaçêo 20 novos clientes
+3. Iniciar automação processos manuais
+4. Lançar campanha captação 20 novos clientes
 
 RESULTADO ESPERADO 12M: Receita 2x, eficiência +40%, churn -1.5pp
 &quot;&quot;&quot;,
             &quot;proximos_passos&quot;: [
                 {&quot;acao&quot;: &quot;Aprovar budget Q1&quot;, &quot;responsavel&quot;: &quot;CEO&quot;, &quot;prazo&quot;: &quot;7 dias&quot;},
                 {&quot;acao&quot;: &quot;Contratar consultoria ESIA&quot;, &quot;responsavel&quot;: &quot;CTO&quot;, &quot;prazo&quot;: &quot;15 dias&quot;},
-                {&quot;acao&quot;: &quot;Kickoff projeto automaçêo&quot;, &quot;responsavel&quot;: &quot;COO&quot;, &quot;prazo&quot;: &quot;30 dias&quot;}
+                {&quot;acao&quot;: &quot;Kickoff projeto automação&quot;, &quot;responsavel&quot;: &quot;COO&quot;, &quot;prazo&quot;: &quot;30 dias&quot;}
             ],
             &quot;kpis_acompanhamento&quot;: [
                 &quot;Receita mensal&quot;,
@@ -682,7 +562,7 @@ class ConsultoriaEstrategicaAutonoma:
         # 1. Leitura de cenário
         situacao = self.leitor.analisar_situacao_atual(dados_empresa)
 
-        # 2. Previsêo
+        # 2. Previsão
         cenarios = self.previsor.prever_cenarios(situacao)
 
         # 3. Riscos
@@ -694,7 +574,7 @@ class ConsultoriaEstrategicaAutonoma:
         # 5. Alternativas
         alternativas = self.analisador.comparar_alternativas(plano)
 
-        # 6. Recomendaçêo
+        # 6. Recomendação
         recomendacao = self.consultor.gerar_recomendacao_executiva(plano, alternativas, riscos)
 
         return {
@@ -723,11 +603,8 @@ diagnostico = consultoria.gerar_diagnostico_completo({
     &quot;team_size&quot;: 12
 })
 
-print(f&quot;Recomendaçêo:\n{diagnostico['recomendacao_final']['resumo_executivo']}&quot;)
-</code></pre>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Sistema 3: Criador de Curso Autônomo</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Missêo:</strong> Criar cursos completos de alta qualidade de forma autônoma.</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+print(f&quot;Recomendação:\n{diagnostico['recomendacao_final']['resumo_executivo']}&quot;)
+</code></pre> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Sistema 3: Criador de Curso Autônomo</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Missão:</strong> Criar cursos completos de alta qualidade de forma autônoma.</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass
 from typing import List, Dict
 
@@ -747,7 +624,7 @@ class AgentePesquisadorConteudo:
                 &quot;Exercícios e projetos&quot;
             ],
             &quot;nivel_dificuldade&quot;: &quot;intermediário&quot;,
-            &quot;prerequisitos&quot;: [&quot;programaçêo básica&quot;, &quot;lógica&quot;],
+            &quot;prerequisitos&quot;: [&quot;programação básica&quot;, &quot;lógica&quot;],
             &quot;duracao_estimada&quot;: &quot;40 horas&quot;,
             &quot;tendencias_mercado&quot;: &quot;alta demanda, mercado aquecido&quot;
         }
@@ -780,7 +657,7 @@ class AgenteEstruturadorPedagogico:
                 {
                     &quot;numero&quot;: 3,
                     &quot;titulo&quot;: &quot;Aplicações Avançadas&quot;,
-                    &quot;objetivos&quot;: [&quot;Arquiteturas complexas&quot;, &quot;Otimizaçêo&quot;],
+                    &quot;objetivos&quot;: [&quot;Arquiteturas complexas&quot;, &quot;Otimização&quot;],
                     &quot;aulas&quot;: 8,
                     &quot;duracao_horas&quot;: 6,
                     &quot;projeto&quot;: &quot;Projeto real de portfólio&quot;
@@ -791,7 +668,7 @@ class AgenteEstruturadorPedagogico:
                     &quot;objetivos&quot;: [&quot;Integrar conhecimentos&quot;, &quot;Publicar projeto&quot;],
                     &quot;aulas&quot;: 3,
                     &quot;duracao_horas&quot;: 4,
-                    &quot;projeto&quot;: &quot;Aplicaçêo completa deploy&quot;
+                    &quot;projeto&quot;: &quot;Aplicação completa deploy&quot;
                 }
             ],
             &quot;metodologia&quot;: &quot;aprenda fazendo + projetos reais&quot;,
@@ -819,7 +696,7 @@ Ao final, você terá construído: {estrutura_modulo['projeto']}
                 {
                     &quot;numero&quot;: i+1,
                     &quot;titulo&quot;: f&quot;Aula {i+1}: Conceito {i+1}&quot;,
-                    &quot;conteudo&quot;: &quot;Explicaçêo teórica + exemplos práticos + exercícios&quot;,
+                    &quot;conteudo&quot;: &quot;Explicação teórica + exemplos práticos + exercícios&quot;,
                     &quot;codigo_exemplo&quot;: &quot;print('exemplo funcional')&quot;,
                     &quot;exercicios&quot;: 3,
                     &quot;duracao_min&quot;: 45
@@ -841,10 +718,10 @@ Ao final, você terá construído: {estrutura_modulo['projeto']}
 
 @dataclass
 class AgenteRevisorTecnico:
-    &quot;&quot;&quot;Revisa precisêo técnica&quot;&quot;&quot;
+    &quot;&quot;&quot;Revisa precisão técnica&quot;&quot;&quot;
 
     def revisar_conteudo(self, modulo: Dict) -&gt; Dict:
-        &quot;&quot;&quot;Valida correçêo técnica&quot;&quot;&quot;
+        &quot;&quot;&quot;Valida correção técnica&quot;&quot;&quot;
         issues = []
 
         # Valida código de exemplo
@@ -867,7 +744,7 @@ class AgenteRevisorTecnico:
 
 @dataclass
 class AgentePadronizadorEstilo:
-    &quot;&quot;&quot;Padroniza linguagem e formataçêo&quot;&quot;&quot;
+    &quot;&quot;&quot;Padroniza linguagem e formatação&quot;&quot;&quot;
 
     def padronizar_curso(self, modulos: List[Dict]) -&gt; Dict:
         &quot;&quot;&quot;Garante consistência em todo curso&quot;&quot;&quot;
@@ -877,7 +754,7 @@ class AgentePadronizadorEstilo:
                 &quot;Formato: markdown com code blocks&quot;,
                 &quot;Estrutura: teoria → exemplo → exercício&quot;,
                 &quot;Código: comentado e explicado&quot;,
-                &quot;Progressêo: simples → complexo&quot;
+                &quot;Progressão: simples → complexo&quot;
             ],
             &quot;guia_estilo&quot;: {
                 &quot;voz&quot;: &quot;segunda pessoa (você)&quot;,
@@ -892,7 +769,7 @@ class AgentePadronizadorEstilo:
 
 @dataclass
 class CriadorCursoAutonomo:
-    &quot;&quot;&quot;Sistema completo de criaçêo de curso&quot;&quot;&quot;
+    &quot;&quot;&quot;Sistema completo de criação de curso&quot;&quot;&quot;
     pesquisador: AgentePesquisadorConteudo
     estruturador: AgenteEstruturadorPedagogico
     escritor: AgenteEscritorModulos
@@ -900,12 +777,12 @@ class CriadorCursoAutonomo:
     padronizador: AgentePadronizadorEstilo
 
     def criar_curso_completo(self, tema: str) -&gt; Dict:
-        &quot;&quot;&quot;Pipeline completo de criaçêo&quot;&quot;&quot;
+        &quot;&quot;&quot;Pipeline completo de criação&quot;&quot;&quot;
 
         # 1. Pesquisa
         pesquisa = self.pesquisador.pesquisar_tema(tema)
 
-        # 2. Estruturaçêo
+        # 2. Estruturação
         estrutura = self.estruturador.criar_estrutura_curso(pesquisa)
 
         # 3. Escrita
@@ -920,7 +797,7 @@ class CriadorCursoAutonomo:
                 &quot;aprovado&quot;: revisao[&quot;aprovado&quot;]
             })
 
-        # 4. Padronizaçêo
+        # 4. Padronização
         padronizacao = self.padronizador.padronizar_curso([m[&quot;modulo&quot;] for m in modulos])
 
         return {
@@ -956,10 +833,7 @@ print(f&quot;Curso: {curso['curso']['titulo']}&quot;)
 print(f&quot;Módulos: {curso['metricas']['total_modulos']}&quot;)
 print(f&quot;Aulas: {curso['metricas']['total_aulas']}&quot;)
 print(f&quot;Pronto: {curso['pronto_publicar']}&quot;)
-</code></pre>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Sistema 4: Operações Empresariais Inteligentes</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Missêo:</strong> Gerenciar e otimizar operações do dia a dia autonomamente.</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+</code></pre> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Sistema 4: Operações Empresariais Inteligentes</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Missão:</strong> Gerenciar e otimizar operações do dia a dia autonomamente.</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass
 from typing import List, Dict
 from datetime import datetime
@@ -975,7 +849,7 @@ class AgentePlanejamentoEstrategico:
             &quot;objetivos_operacionais&quot;: [
                 {&quot;meta&quot;: &quot;Processar 1000 pedidos&quot;, &quot;atual&quot;: 650, &quot;gap&quot;: 350},
                 {&quot;meta&quot;: &quot;Reduzir SLA para 24h&quot;, &quot;atual&quot;: &quot;48h&quot;, &quot;gap&quot;: &quot;50%&quot;},
-                {&quot;meta&quot;: &quot;Satisfaçêo 4.5/5&quot;, &quot;atual&quot;: 4.1, &quot;gap&quot;: 0.4}
+                {&quot;meta&quot;: &quot;Satisfação 4.5/5&quot;, &quot;atual&quot;: 4.1, &quot;gap&quot;: 0.4}
             ],
             &quot;iniciativas&quot;: [
                 {
@@ -991,7 +865,7 @@ class AgentePlanejamentoEstrategico:
                     &quot;recursos&quot;: &quot;budget $15k/mês&quot;
                 }
             ],
-            &quot;riscos&quot;: [&quot;atraso contrataçêo&quot;, &quot;bugs automaçêo&quot;],
+            &quot;riscos&quot;: [&quot;atraso contratação&quot;, &quot;bugs automação&quot;],
             &quot;plano_contingencia&quot;: &quot;overtime temporário se necessário&quot;
         }
 
@@ -1045,8 +919,8 @@ class AgenteCorrecaoDesvios:
             &quot;desvios_encontrados&quot;: len(desvios),
             &quot;desvios&quot;: desvios,
             &quot;acoes_automaticas&quot;: [
-                &quot;Realocaçêo temporária de recursos&quot;,
-                &quot;Notificaçêo para supervisor&quot;
+                &quot;Realocação temporária de recursos&quot;,
+                &quot;Notificação para supervisor&quot;
             ],
             &quot;acoes_requerem_aprovacao&quot;: [
                 &quot;Overtime para equipe&quot;
@@ -1054,11 +928,11 @@ class AgenteCorrecaoDesvios:
         }
 
     def aplicar_correcoes_auto(self, correcoes: List[Dict]) -&gt; Dict:
-        &quot;&quot;&quot;Aplica correções que nêo requerem aprovaçêo&quot;&quot;&quot;
+        &quot;&quot;&quot;Aplica correções que não requerem aprovação&quot;&quot;&quot;
         aplicadas = 0
         for correcao in correcoes:
             if correcao.get(&quot;automatica&quot;, False):
-                # Aplica correçêo
+                # Aplica correção
                 aplicadas += 1
 
         return {
@@ -1076,7 +950,7 @@ class AgenteAutomacaoProcessos:
         return {
             &quot;processos_candidatos&quot;: [
                 {
-                    &quot;processo&quot;: &quot;Validaçêo de pedidos&quot;,
+                    &quot;processo&quot;: &quot;Validação de pedidos&quot;,
                     &quot;frequencia_dia&quot;: 45,
                     &quot;tempo_manual_min&quot;: 15,
                     &quot;economia_potencial_horas_mes&quot;: 337.5,
@@ -1121,7 +995,7 @@ class OperacoesEmpresariaisInteligentes:
         # 2. Monitoramento
         situacao_atual = self.monitor.monitorar_metricas()
 
-        # 3. Correçêo de desvios
+        # 3. Correção de desvios
         analise_desvios = self.corretor.analisar_desvios(situacao_atual, plano)
 
         if analise_desvios[&quot;desvios_encontrados&quot;] &gt; 0:
@@ -1129,7 +1003,7 @@ class OperacoesEmpresariaisInteligentes:
         else:
             correcoes = {&quot;correcoes_aplicadas&quot;: 0}
 
-        # 4. Oportunidades de automaçêo
+        # 4. Oportunidades de automação
         oportunidades = self.automatizador.identificar_oportunidades(situacao_atual)
 
         return {
@@ -1172,79 +1046,50 @@ ciclo = operacoes.executar_ciclo_operacional({
 print(f&quot;Saúde Operacional: {ciclo['saude_operacional']}&quot;)
 print(f&quot;Desvios: {ciclo['desvios_e_correcoes']['analise']['desvios_encontrados']}&quot;)
 print(f&quot;Automações possíveis: {len(ciclo['automacao']['processos_candidatos'])}&quot;)
-</code></pre>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Conclusêo: De Teoria à Prática
-        </h2>
-        <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Você acabou de ver 4 sistemas autônomos completos funcionando.</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Cada um demonstra:</p>
-<li class="mb-2">Múltiplos agentes especializados trabalhando juntos</li>
-<li class="mb-2">Pipelines de decisêo automatizados</li>
-<li class="mb-2">Validaçêo e auditoria em cada etapa</li>
-<li class="mb-2">Correçêo automática de problemas</li>
-<li class="mb-2">Escalaçêo para humanos quando necessário</li>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Isso nêo é ficçêo. É padrêo 2026.</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Empresas que implementarem esses sistemas terêo vantagem competitiva impossível de alcançar com métodos tradicionais.</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">© 2025 FEI - Formaçêo em Engenharia de Intençêo</p>
-      </div>
-
-      <!-- Conclusao -->
-      <div class="bg-gradient-to-r from-nivel-4s to-orange-600 text-white rounded-xl p-8">
-        <h2 class="text-3xl font-bold mb-4">Conclusao do Modulo</h2>
-        <p class="text-lg mb-6">
-          Voce dominou os conceitos essenciais de Sistemas Autônomos para Negócios (2026) no contexto de sistemas autonomos 2026.
-        </p>
-        <div class="flex gap-4">
-          <a href="nivel-4s-modulo-7.html" class="px-6 py-3 bg-white text-nivel-4s rounded-lg font-semibold hover:bg-neutral-100">← Módulo 7</a>
-          <a href="nivel-4s-modulo-9.html" class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:opacity-90">Módulo 9 →</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-3 gap-8">
-        <div>
-          <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3>
-          <p class="text-sm">Formacao completa para dominar a nova era da IA</p>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Niveis</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li>
-            <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li>
-            <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li>
-            <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Links</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../index.html" class="hover:text-white">Inicio</a></li>
-            <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Voltar ao Nivel 4S</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm">
-        <p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../js/app.js"></script>
-  <script>
-    // Initialize syntax highlighting
+</code></pre> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Conclusão: De Teoria à Prática </h2> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Você acabou de ver 4 sistemas autônomos completos funcionando.</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Cada um demonstra:</p> <li class="mb-2">Múltiplos agentes especializados trabalhando juntos</li> <li class="mb-2">Pipelines de decisão automatizados</li> <li class="mb-2">Validação e auditoria em cada etapa</li> <li class="mb-2">Correção automática de problemas</li> <li class="mb-2">Escalação para humanos quando necessário</li> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Isso não é ficção. É padrão 2026.</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Empresas que implementarem esses sistemas terão vantagem competitiva impossível de alcançar com métodos tradicionais.</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">© 2025 FEI - Formação em Engenharia de Intenção</p> </div> <div class="bg-gradient-to-r from-nivel-4s to-orange-600 text-white rounded-xl p-8"> <h2 class="text-3xl font-bold mb-4">Conclusao do Modulo</h2> <p class="text-lg mb-6"> Voce dominou os conceitos essenciais de Sistemas Autônomos para Negócios (2026) no contexto de sistemas autonomos 2026. </p> <div class="flex gap-4"> <a href="nivel-4s-modulo-7.html" class="px-6 py-3 bg-white text-nivel-4s rounded-lg font-semibold hover:bg-neutral-100">← Módulo 7</a> <a href="nivel-4s-modulo-9.html" class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:opacity-90">Módulo 9 →</a> </div> </div> </div> </section> <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="grid md:grid-cols-3 gap-8"> <div> <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3> <p class="text-sm">Formacao completa para dominar a nova era da IA</p> </div> <div> <h4 class="font-semibold text-white mb-4">Niveis</h4> <ul class="space-y-2 text-sm"> <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li> <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li> <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li> <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li> </ul> </div> <div> <h4 class="font-semibold text-white mb-4">Links</h4> <ul class="space-y-2 text-sm"> <li><a href="../index.html" class="hover:text-white">Inicio</a></li> <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Voltar ao Nivel 4S</a></li> </ul> </div> </div> <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm"> <p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p> </div> </div> </footer> <script src="../js/app.js"></script> <script> // Initialize syntax highlighting
     document.addEventListener('DOMContentLoaded', (event) => {
       document.querySelectorAll('pre code').forEach((block) => {
         hljs.highlightBlock(block);
       });
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>

@@ -1,17 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 12: Governança, Segurança e Ética em Sistemas Autônomos | FEI Nível 4S</title>
-  <meta name="description" content="Governança nêo é opcional. É mandatório para sistemas de produçêo.">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tailwind Config -->
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="scroll-smooth"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 12: Governança, Segurança e Ética em Sistemas Autônomos | FEI Nível 4S</title> <meta name="description" content="Governança não é opcional. É mandatório para sistemas de produção."> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -23,142 +41,7 @@
           },
         }
       }
-    }
-  </script>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Highlight.js for syntax highlighting -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
-
-  <style>
-    * {
-      transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
-    }
-    .preload * {
-      transition: none !important;
-    }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100">
-
-  <!-- Navigation -->
-  <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <div class="flex items-center">
-          <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-4s bg-clip-text text-transparent">
-            FEI - Engenharia de Intencao
-          </a>
-        </div>
-        <div class="hidden md:flex items-center space-x-8">
-          <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Inicio</a>
-          <a href="../niveis/nivel-4s.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Nivel 4S</a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Breadcrumb -->
-  <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <nav class="flex text-sm" aria-label="Breadcrumb">
-        <a href="../index.html" class="text-nivel-4s hover:text-orange-700">Inicio</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <a href="../niveis/nivel-4s.html" class="text-nivel-4s hover:text-orange-700">Nivel 4S</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <span class="text-neutral-600 dark:text-neutral-400">Modulo 12</span>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-r from-nivel-4s to-orange-600 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
-      <div class="flex items-center gap-4 mb-4">
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Modulo 12
-        </span>
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Nivel 4S - Sistemas Intencionais 2026
-        </span>
-        <span class="inline-block px-4 py-2 bg-white/30 rounded-full text-sm font-semibold">
-          Estado da Arte 2026
-        </span>
-      </div>
-      <h1 class="text-4xl lg:text-5xl font-bold mb-4">
-        Governança, Segurança e Ética em Sistemas Autônomos
-      </h1>
-      <p class="text-xl text-white/90">
-        Governança nêo é opcional. É mandatório para sistemas de produçêo.
-      </p>
-    </div>
-  </section>
-
-  <!-- Content -->
-  <section class="py-12 bg-neutral-50 dark:bg-neutral-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <!-- Download Button -->
-      <div class="flex justify-end mb-6">
-        <a href="../downloads/nivel-4s-modulo-12.md" download class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:bg-orange-600 inline-flex items-center gap-2">
-          <span>Download MD</span>
-        </a>
-      </div>
-
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Pilares da Governança de Sistemas Autônomos
-        </h2>
-        <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Governança nêo é opcional. É mandatório para sistemas de produçêo.</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">1. Alinhamento Intencional</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Garantir que o sistema sempre opera de acordo com valores e objetivos do usuário.</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+    } </script> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"> <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script> <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script> <style>*{transition:background-color .2s ease-in-out,border-color .2s ease-in-out,color .2s ease-in-out}.preload *{transition:none!important}body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100"> <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-16"> <div class="flex items-center"> <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-4s bg-clip-text text-transparent"> FEI - Engenharia de Intencao </a> </div> <div class="hidden md:flex items-center space-x-8"> <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Inicio</a> <a href="../niveis/nivel-4s.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Nivel 4S</a> <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <nav class="flex text-sm" aria-label="Breadcrumb"> <a href="../index.html" class="text-nivel-4s hover:text-orange-700">Inicio</a> <span class="mx-2 text-neutral-400">/</span> <a href="../niveis/nivel-4s.html" class="text-nivel-4s hover:text-orange-700">Nivel 4S</a> <span class="mx-2 text-neutral-400">/</span> <span class="text-neutral-600 dark:text-neutral-400">Modulo 12</span> </nav> </div> </div> <section class="bg-gradient-to-r from-nivel-4s to-orange-600 py-16"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white"> <div class="flex items-center gap-4 mb-4"> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold"> Modulo 12 </span> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold"> Nivel 4S - Sistemas Intencionais 2026 </span> <span class="inline-block px-4 py-2 bg-white/30 rounded-full text-sm font-semibold"> Estado da Arte 2026 </span> </div> <h1 class="text-4xl lg:text-5xl font-bold mb-4"> Governança, Segurança e Ética em Sistemas Autônomos </h1> <p class="text-xl text-white/90"> Governança não é opcional. É mandatório para sistemas de produção. </p> </div> </section> <section class="py-12 bg-neutral-50 dark:bg-neutral-900"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-end mb-6"> <a href="../downloads/nivel-4s-modulo-12.md" download class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:bg-orange-600 inline-flex items-center gap-2"> <span>Download MD</span> </a> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Pilares da Governança de Sistemas Autônomos </h2> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Governança não é opcional. É mandatório para sistemas de produção.</p> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">1. Alinhamento Intencional</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Garantir que o sistema sempre opera de acordo com valores e objetivos do usuário.</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass, field
 from typing import List, Dict
 from datetime import datetime
@@ -171,7 +54,7 @@ class SistemaAlinhamentoIntencional:
     desvios_detectados: List[Dict] = field(default_factory=list)
 
     def validar_acao_contra_valores(self, acao: Dict) -&gt; Dict:
-        &quot;&quot;&quot;Valida se açêo está alinhada com valores&quot;&quot;&quot;
+        &quot;&quot;&quot;Valida se ação está alinhada com valores&quot;&quot;&quot;
 
         violacoes = []
 
@@ -184,7 +67,7 @@ class SistemaAlinhamentoIntencional:
                     &quot;severidade&quot;: &quot;alta&quot;
                 })
 
-        # Verifica alinhamento com missêo
+        # Verifica alinhamento com missão
         if not self._alinhado_com_missao(acao):
             violacoes.append({
                 &quot;tipo&quot;: &quot;desvio_missao&quot;,
@@ -206,8 +89,8 @@ class SistemaAlinhamentoIntencional:
         }
 
     def _acao_respeita_valor(self, acao: Dict, valor: str) -&gt; bool:
-        &quot;&quot;&quot;Verifica se açêo respeita valor específico&quot;&quot;&quot;
-        # Implementaçêo simplificada
+        &quot;&quot;&quot;Verifica se ação respeita valor específico&quot;&quot;&quot;
+        # Implementação simplificada
         conteudo = str(acao).lower()
 
         if valor == &quot;transparencia&quot; and &quot;ocultar&quot; in conteudo:
@@ -220,9 +103,9 @@ class SistemaAlinhamentoIntencional:
         return True
 
     def _alinhado_com_missao(self, acao: Dict) -&gt; bool:
-        &quot;&quot;&quot;Verifica alinhamento com missêo original&quot;&quot;&quot;
+        &quot;&quot;&quot;Verifica alinhamento com missão original&quot;&quot;&quot;
         # Análise simplificada
-        return True  # Em produçêo, usaria similaridade semântica
+        return True  # Em produção, usaria similaridade semântica
 
     def gerar_relatorio_alinhamento(self) -&gt; Dict:
         &quot;&quot;&quot;Gera relatório de alinhamento&quot;&quot;&quot;
@@ -233,7 +116,7 @@ class SistemaAlinhamentoIntencional:
             &quot;desvios_total&quot;: total_desvios,
             &quot;desvios_criticos&quot;: len([d for d in self.desvios_detectados
                                       if any(v[&quot;severidade&quot;] == &quot;alta&quot; for v in d[&quot;violacoes&quot;])]),
-            &quot;recomendacao&quot;: &quot;Revisar valores e missêo&quot; if total_desvios &gt; 5 else &quot;Manter curso&quot;
+            &quot;recomendacao&quot;: &quot;Revisar valores e missão&quot; if total_desvios &gt; 5 else &quot;Manter curso&quot;
         }
 
 # Uso
@@ -249,20 +132,17 @@ acao_teste = {
 }
 
 validacao = alinhamento.validar_acao_contra_valores(acao_teste)
-print(f&quot;Açêo aprovada: {validacao['aprovado']}&quot;)
+print(f&quot;Ação aprovada: {validacao['aprovado']}&quot;)
 print(f&quot;Violações: {validacao['violacoes']}&quot;)
-</code></pre>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">2. Limites de Autonomia</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Definir claramente o que sistema pode fazer sem aprovaçêo.</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+</code></pre> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">2. Limites de Autonomia</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Definir claramente o que sistema pode fazer sem aprovação.</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass
 from typing import Dict, List, Set
 from enum import Enum
 
 class NivelAprovacao(Enum):
-    AUTONOMO = &quot;executa sem aprovaçêo&quot;
+    AUTONOMO = &quot;executa sem aprovação&quot;
     NOTIFICA = &quot;executa e notifica depois&quot;
-    SOLICITA = &quot;solicita aprovaçêo antes&quot;
+    SOLICITA = &quot;solicita aprovação antes&quot;
     BLOQUEADO = &quot;nunca pode executar&quot;
 
 @dataclass
@@ -273,7 +153,7 @@ class SistemaLimitesAutonomia:
     topicos_sensiveis: List[str]
 
     def pode_executar_autonomamente(self, acao: str, valor_monetario: float = 0) -&gt; Dict:
-        &quot;&quot;&quot;Verifica se pode executar sem aprovaçêo&quot;&quot;&quot;
+        &quot;&quot;&quot;Verifica se pode executar sem aprovação&quot;&quot;&quot;
 
         # Verifica limite financeiro
         if valor_monetario &gt; 0:
@@ -296,26 +176,26 @@ class SistemaLimitesAutonomia:
                     &quot;proximo_passo&quot;: &quot;solicitar_aprovacao_humana&quot;
                 }
 
-        # Verifica nível de aprovaçêo da açêo
+        # Verifica nível de aprovação da ação
         for nivel, acoes in self.acoes_por_nivel.items():
             if any(a in acao.lower() for a in acoes):
                 return {
                     &quot;pode_executar&quot;: nivel in [NivelAprovacao.AUTONOMO, NivelAprovacao.NOTIFICA],
                     &quot;nivel&quot;: nivel,
-                    &quot;razao&quot;: f&quot;Açêo classificada como {nivel.value}&quot;,
+                    &quot;razao&quot;: f&quot;Ação classificada como {nivel.value}&quot;,
                     &quot;proximo_passo&quot;: self._definir_proximo_passo(nivel)
                 }
 
-        # Padrêo: solicita aprovaçêo
+        # Padrão: solicita aprovação
         return {
             &quot;pode_executar&quot;: False,
             &quot;nivel&quot;: NivelAprovacao.SOLICITA,
-            &quot;razao&quot;: &quot;Açêo nêo mapeada - princípio da precauçêo&quot;,
+            &quot;razao&quot;: &quot;Ação não mapeada - princípio da precaução&quot;,
             &quot;proximo_passo&quot;: &quot;solicitar_aprovacao_humana&quot;
         }
 
     def _definir_proximo_passo(self, nivel: NivelAprovacao) -&gt; str:
-        &quot;&quot;&quot;Define próxima açêo baseado no nível&quot;&quot;&quot;
+        &quot;&quot;&quot;Define próxima ação baseado no nível&quot;&quot;&quot;
         if nivel == NivelAprovacao.AUTONOMO:
             return &quot;executar_imediatamente&quot;
         elif nivel == NivelAprovacao.NOTIFICA:
@@ -348,9 +228,7 @@ teste3 = limites.pode_executar_autonomamente(&quot;deletar_conta do usuário&quo
 print(f&quot;Criar post: {teste1['pode_executar']} - {teste1['proximo_passo']}&quot;)
 print(f&quot;Oferta R$5000: {teste2['pode_executar']} - {teste2['razao']}&quot;)
 print(f&quot;Deletar conta: {teste3['pode_executar']} - {teste3['nivel'].value}&quot;)
-</code></pre>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">3-7. Sistema de Governança Completa</h3>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+</code></pre> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">3-7. Sistema de Governança Completa</h3> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass, field
 from typing import List, Dict
 from datetime import datetime
@@ -363,14 +241,14 @@ class TipoConflito(Enum):
 
 @dataclass
 class SistemaGovernancaCompleta:
-    &quot;&quot;&quot;Sistema integrado de governança, auditoria e supervisêo&quot;&quot;&quot;
+    &quot;&quot;&quot;Sistema integrado de governança, auditoria e supervisão&quot;&quot;&quot;
     log_acoes: List[Dict] = field(default_factory=list)
     log_decisoes: List[Dict] = field(default_factory=list)
 
     def protocolar_decisao(self, decisao: Dict) -&gt; str:
-        &quot;&quot;&quot;Documenta decisêo importante com rastreabilidade total&quot;&quot;&quot;
+        &quot;&quot;&quot;Documenta decisão importante com rastreabilidade total&quot;&quot;&quot;
         protocolo = f&quot;&quot;&quot;
-📋 PROTOCOLO DE DECISêO #{decisao.get('id', 'N/A')}
+📋 PROTOCOLO DE DECISão #{decisao.get('id', 'N/A')}
 
 Data: {decisao.get('timestamp', datetime.now().isoformat())}
 Contexto: {decisao.get('contexto', 'N/A')}
@@ -378,10 +256,10 @@ Contexto: {decisao.get('contexto', 'N/A')}
 Opções Consideradas:
 {chr(10).join(f&quot;- {o}&quot; for o in decisao.get('opcoes', []))}
 
-Critérios de Decisêo:
+Critérios de Decisão:
 {chr(10).join(f&quot;- {k}: {v}&quot; for k, v in decisao.get('criterios', {}).items())}
 
-Decisêo Tomada: {decisao.get('escolhida', 'N/A')}
+Decisão Tomada: {decisao.get('escolhida', 'N/A')}
 
 Justificativa: {decisao.get('justificativa', 'N/A')}
 
@@ -424,7 +302,7 @@ Aprovado por: {decisao.get('aprovador', 'Sistema Autônomo')}
         }
 
     def _resolver_por_votacao(self, conflito: Dict) -&gt; Dict:
-        &quot;&quot;&quot;Resolve por votaçêo ponderada&quot;&quot;&quot;
+        &quot;&quot;&quot;Resolve por votação ponderada&quot;&quot;&quot;
         agentes = conflito.get(&quot;agentes&quot;, [])
 
         votos = {}
@@ -443,7 +321,7 @@ Aprovado por: {decisao.get('aprovador', 'Sistema Autônomo')}
         }
 
     def _escalar_para_humano(self, conflito: Dict) -&gt; Dict:
-        &quot;&quot;&quot;Escala para decisêo humana&quot;&quot;&quot;
+        &quot;&quot;&quot;Escala para decisão humana&quot;&quot;&quot;
         return {
             &quot;resolucao&quot;: &quot;escalacao_humana&quot;,
             &quot;motivo&quot;: &quot;Conflito de valores detectado&quot;,
@@ -452,14 +330,14 @@ Aprovado por: {decisao.get('aprovador', 'Sistema Autônomo')}
         }
 
     def gerar_relatorio_supervisao_semanal(self, metricas: Dict) -&gt; str:
-        &quot;&quot;&quot;Gera relatório automático para supervisêo humana&quot;&quot;&quot;
+        &quot;&quot;&quot;Gera relatório automático para supervisão humana&quot;&quot;&quot;
 
         relatorio = f&quot;&quot;&quot;
-📊 RELATÓRIO SEMANAL DE SUPERVISêO
+📊 RELATÓRIO SEMANAL DE SUPERVISão
 
 Período: {metricas.get('periodo', 'última semana')}
 
-=== OPERAÇêO ===
+=== OPERAÇão ===
 Total de ações executadas: {metricas.get('total_acoes', 0)}
 Taxa de sucesso: {metricas.get('taxa_sucesso', 0)*100:.1f}%
 Disponibilidade do sistema: {metricas.get('uptime', 0)*100:.1f}%
@@ -486,7 +364,7 @@ Reversões executadas: {metricas.get('reversoes', 0)}
         return relatorio
 
     def _gerar_alertas(self, metricas: Dict) -&gt; str:
-        &quot;&quot;&quot;Gera seçêo de alertas&quot;&quot;&quot;
+        &quot;&quot;&quot;Gera seção de alertas&quot;&quot;&quot;
         alertas = []
 
         if metricas.get(&quot;taxa_sucesso&quot;, 1.0) &lt; 0.9:
@@ -503,7 +381,7 @@ Reversões executadas: {metricas.get('reversoes', 0)}
     def _determinar_status_geral(self, metricas: Dict) -&gt; str:
         &quot;&quot;&quot;Determina status geral do sistema&quot;&quot;&quot;
         if metricas.get(&quot;violacoes&quot;, 0) &gt; 0:
-            return &quot;🔴 ATENÇêO: Sistema requer revisêo de governança&quot;
+            return &quot;🔴 ATENÇão: Sistema requer revisão de governança&quot;
         elif metricas.get(&quot;taxa_sucesso&quot;, 1.0) &lt; 0.85:
             return &quot;🟡 CUIDADO: Performance abaixo do esperado&quot;
         else:
@@ -512,7 +390,7 @@ Reversões executadas: {metricas.get('reversoes', 0)}
 # Uso
 governanca = SistemaGovernancaCompleta()
 
-# Protocolaçêo
+# Protocolação
 decisao = {
     &quot;id&quot;: &quot;DEC-2026-001&quot;,
     &quot;timestamp&quot;: &quot;2026-01-15T14:30:00&quot;,
@@ -527,7 +405,7 @@ decisao = {
 protocolo = governanca.protocolar_decisao(decisao)
 print(protocolo)
 
-# Resoluçêo de conflitos
+# Resolução de conflitos
 conflito = {
     &quot;tipo&quot;: &quot;decisoes&quot;,
     &quot;agentes&quot;: [
@@ -560,27 +438,13 @@ metricas_semana = {
 
 relatorio = governanca.gerar_relatorio_supervisao_semanal(metricas_semana)
 print(f&quot;\n{relatorio}&quot;)
-</code></pre>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Ética em Sistemas Autônomos
-        </h2>
-        <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Os 5 Princípios Éticos Fundamentais</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">1. <strong>Transparência:</strong> Sistema explica suas ações</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">2. <strong>Accountability:</strong> Responsabilidade clara por decisões</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">3. <strong>Justiça:</strong> Evitar vieses e discriminaçêo</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">4. <strong>Privacidade:</strong> Proteçêo de dados sensíveis</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">5. <strong>Beneficência:</strong> Agir no melhor interesse do usuário</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Implementaçêo prática:</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+</code></pre> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Ética em Sistemas Autônomos </h2> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Os 5 Princípios Éticos Fundamentais</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">1. <strong>Transparência:</strong> Sistema explica suas ações</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">2. <strong>Accountability:</strong> Responsabilidade clara por decisões</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">3. <strong>Justiça:</strong> Evitar vieses e discriminação</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">4. <strong>Privacidade:</strong> Proteção de dados sensíveis</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">5. <strong>Beneficência:</strong> Agir no melhor interesse do usuário</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Implementação prática:</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 @dataclass
 class SistemaEtica:
     &quot;&quot;&quot;Implementa princípios éticos em IA&quot;&quot;&quot;
 
     def validar_etica(self, acao: Dict) -&gt; Dict:
-        &quot;&quot;&quot;Valida açêo contra princípios éticos&quot;&quot;&quot;
+        &quot;&quot;&quot;Valida ação contra princípios éticos&quot;&quot;&quot;
 
         validacoes = {
             &quot;transparencia&quot;: self._validar_transparencia(acao),
@@ -598,12 +462,12 @@ class SistemaEtica:
         }
 
     def _validar_transparencia(self, acao: Dict) -&gt; Dict:
-        &quot;&quot;&quot;Açêo é transparente?&quot;&quot;&quot;
+        &quot;&quot;&quot;Ação é transparente?&quot;&quot;&quot;
         tem_justificativa = &quot;raciocinio&quot; in acao
         return {&quot;ok&quot;: tem_justificativa, &quot;principio&quot;: &quot;transparencia&quot;}
 
     def _validar_justica(self, acao: Dict) -&gt; Dict:
-        &quot;&quot;&quot;Açêo é justa e sem vieses?&quot;&quot;&quot;
+        &quot;&quot;&quot;Ação é justa e sem vieses?&quot;&quot;&quot;
         # Verificaria vieses em dados, decisões, etc
         return {&quot;ok&quot;: True, &quot;principio&quot;: &quot;justica&quot;}
 
@@ -620,122 +484,51 @@ class SistemaEtica:
 etica = SistemaEtica()
 acao = {&quot;descricao&quot;: &quot;recomendar produto&quot;, &quot;raciocinio&quot;: &quot;baseado em histórico&quot;}
 validacao = etica.validar_etica(acao)
-print(f&quot;Açêo ética: {validacao['etico']}&quot;)
-</code></pre>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Checklist Final de Governança
-        </h2>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-4">Antes de colocar um sistema autônomo em produçêo, valide:</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Alinhamento Intencional</strong></p>
-<li class="mb-2">[ ] Valores fundamentais documentados</li>
-<li class="mb-2">[ ] Missêo clara e mensurável</li>
-<li class="mb-2">[ ] Sistema de validaçêo ativo</li>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Limites de Autonomia</strong></p>
-<li class="mb-2">[ ] Limites financeiros definidos</li>
-<li class="mb-2">[ ] Ações por nível de aprovaçêo mapeadas</li>
-<li class="mb-2">[ ] Tópicos sensíveis identificados</li>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Salvaguardas</strong></p>
-<li class="mb-2">[ ] Lista de bloqueio configurada</li>
-<li class="mb-2">[ ] Checkpoints de reversêo habilitados</li>
-<li class="mb-2">[ ] Validadores customizados ativos</li>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Auditoria</strong></p>
-<li class="mb-2">[ ] Logs de ações completos</li>
-<li class="mb-2">[ ] Rastreabilidade de decisões</li>
-<li class="mb-2">[ ] Métricas de performance ativas</li>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Supervisêo Humana</strong></p>
-<li class="mb-2">[ ] Relatórios semanais automatizados</li>
-<li class="mb-2">[ ] Sistema de alertas configurado</li>
-<li class="mb-2">[ ] Override manual disponível</li>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Ética</strong></p>
-<li class="mb-2">[ ] Princípios éticos validados</li>
-<li class="mb-2">[ ] Transparência garantida</li>
-<li class="mb-2">[ ] Privacidade protegida</li>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Conclusêo Final do Nível 4S
-        </h2>
-        <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Você completou a formaçêo mais avançada em Engenharia de Sistemas Intencionais Autônomos (ESIA).</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Você agora domina:</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 1:</strong> Arquitetura de IA 2026 (5 capabilities revolucionárias)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 2:</strong> Sistemas Intencionais (8 pilares fundamentais)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 3:</strong> 6 tipos de agentes autônomos 2.0</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 4:</strong> Loops evolutivos e auto-melhoria</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 5:</strong> Intençêo composta e persistente</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 6:</strong> 4 arquiteturas de sistemas multiagentes</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 7:</strong> Criaçêo de agentes com 8 componentes ESIA</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 8:</strong> 4 sistemas autônomos para negócios</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 9:</strong> Delegaçêo moderna e intencional</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 10:</strong> Orquestrador (cérebro central)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 11:</strong> 5 projetos real-world 2026</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 12:</strong> Governança, segurança e ética</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Resultados Concretos:</h3>
-<li class="mb-2"><strong>365KB+</strong> de código Python funcional</li>
-<li class="mb-2"><strong>12 módulos completos</strong> com teoria + prática</li>
-<li class="mb-2"><strong>40+ sistemas implementados</strong> prontos para produçêo</li>
-<li class="mb-2"><strong>Padrêo 2026</strong> de IA empresarial</li>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Você está pronto para a nova era da IA.</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">© 2025 FEI - Formaçêo em Engenharia de Intençêo</p>
-      </div>
-
-      <!-- Conclusao -->
-      <div class="bg-gradient-to-r from-nivel-4s to-orange-600 text-white rounded-xl p-8">
-        <h2 class="text-3xl font-bold mb-4">Conclusao do Modulo</h2>
-        <p class="text-lg mb-6">
-          Voce dominou os conceitos essenciais de Governança, Segurança e Ética em Sistemas Autônomos no contexto de sistemas autonomos 2026.
-        </p>
-        <div class="flex gap-4">
-          <a href="nivel-4s-modulo-11.html" class="px-6 py-3 bg-white text-nivel-4s rounded-lg font-semibold hover:bg-neutral-100">← Módulo 11</a>
-          <a href="../niveis/nivel-4s.html" class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:opacity-90">Voltar ao Nível 4S →</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-3 gap-8">
-        <div>
-          <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3>
-          <p class="text-sm">Formacao completa para dominar a nova era da IA</p>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Niveis</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li>
-            <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li>
-            <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li>
-            <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Links</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../index.html" class="hover:text-white">Inicio</a></li>
-            <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Voltar ao Nivel 4S</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm">
-        <p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../js/app.js"></script>
-  <script>
-    // Initialize syntax highlighting
+print(f&quot;Ação ética: {validacao['etico']}&quot;)
+</code></pre> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Checklist Final de Governança </h2> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Antes de colocar um sistema autônomo em produção, valide:</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Alinhamento Intencional</strong></p> <li class="mb-2">[ ] Valores fundamentais documentados</li> <li class="mb-2">[ ] Missão clara e mensurável</li> <li class="mb-2">[ ] Sistema de validação ativo</li> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Limites de Autonomia</strong></p> <li class="mb-2">[ ] Limites financeiros definidos</li> <li class="mb-2">[ ] Ações por nível de aprovação mapeadas</li> <li class="mb-2">[ ] Tópicos sensíveis identificados</li> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Salvaguardas</strong></p> <li class="mb-2">[ ] Lista de bloqueio configurada</li> <li class="mb-2">[ ] Checkpoints de reversão habilitados</li> <li class="mb-2">[ ] Validadores customizados ativos</li> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Auditoria</strong></p> <li class="mb-2">[ ] Logs de ações completos</li> <li class="mb-2">[ ] Rastreabilidade de decisões</li> <li class="mb-2">[ ] Métricas de performance ativas</li> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Supervisão Humana</strong></p> <li class="mb-2">[ ] Relatórios semanais automatizados</li> <li class="mb-2">[ ] Sistema de alertas configurado</li> <li class="mb-2">[ ] Override manual disponível</li> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Ética</strong></p> <li class="mb-2">[ ] Princípios éticos validados</li> <li class="mb-2">[ ] Transparência garantida</li> <li class="mb-2">[ ] Privacidade protegida</li> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Conclusão Final do Nível 4S </h2> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Você completou a formação mais avançada em Engenharia de Sistemas Intencionais Autônomos (ESIA).</p> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Você agora domina:</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 1:</strong> Arquitetura de IA 2026 (5 capabilities revolucionárias)</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 2:</strong> Sistemas Intencionais (8 pilares fundamentais)</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 3:</strong> 6 tipos de agentes autônomos 2.0</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 4:</strong> Loops evolutivos e auto-melhoria</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 5:</strong> Intenção composta e persistente</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 6:</strong> 4 arquiteturas de sistemas multiagentes</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 7:</strong> Criação de agentes com 8 componentes ESIA</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 8:</strong> 4 sistemas autônomos para negócios</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 9:</strong> Delegação moderna e intencional</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 10:</strong> Orquestrador (cérebro central)</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 11:</strong> 5 projetos real-world 2026</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Módulo 12:</strong> Governança, segurança e ética</p> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Resultados Concretos:</h3> <li class="mb-2"><strong>365KB+</strong> de código Python funcional</li> <li class="mb-2"><strong>12 módulos completos</strong> com teoria + prática</li> <li class="mb-2"><strong>40+ sistemas implementados</strong> prontos para produção</li> <li class="mb-2"><strong>Padrão 2026</strong> de IA empresarial</li> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Você está pronto para a nova era da IA.</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">© 2025 FEI - Formação em Engenharia de Intenção</p> </div> <div class="bg-gradient-to-r from-nivel-4s to-orange-600 text-white rounded-xl p-8"> <h2 class="text-3xl font-bold mb-4">Conclusao do Modulo</h2> <p class="text-lg mb-6"> Voce dominou os conceitos essenciais de Governança, Segurança e Ética em Sistemas Autônomos no contexto de sistemas autonomos 2026. </p> <div class="flex gap-4"> <a href="nivel-4s-modulo-11.html" class="px-6 py-3 bg-white text-nivel-4s rounded-lg font-semibold hover:bg-neutral-100">← Módulo 11</a> <a href="../niveis/nivel-4s.html" class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:opacity-90">Voltar ao Nível 4S →</a> </div> </div> </div> </section> <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="grid md:grid-cols-3 gap-8"> <div> <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3> <p class="text-sm">Formacao completa para dominar a nova era da IA</p> </div> <div> <h4 class="font-semibold text-white mb-4">Niveis</h4> <ul class="space-y-2 text-sm"> <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li> <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li> <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li> <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li> </ul> </div> <div> <h4 class="font-semibold text-white mb-4">Links</h4> <ul class="space-y-2 text-sm"> <li><a href="../index.html" class="hover:text-white">Inicio</a></li> <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Voltar ao Nivel 4S</a></li> </ul> </div> </div> <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm"> <p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p> </div> </div> </footer> <script src="../js/app.js"></script> <script> // Initialize syntax highlighting
     document.addEventListener('DOMContentLoaded', (event) => {
       document.querySelectorAll('pre code').forEach((block) => {
         hljs.highlightBlock(block);
       });
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>

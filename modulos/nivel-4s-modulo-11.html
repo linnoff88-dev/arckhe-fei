@@ -1,17 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 11: 5 Projetos Real-World 2026 | FEI Nível 4S</title>
-  <meta name="description" content="Cada projeto inclui código-base completo e funcional que você pode adaptar.">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tailwind Config -->
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="scroll-smooth"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 11: 5 Projetos Real-World 2026 | FEI Nível 4S</title> <meta name="description" content="Cada projeto inclui código-base completo e funcional que você pode adaptar."> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -23,142 +41,7 @@
           },
         }
       }
-    }
-  </script>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Highlight.js for syntax highlighting -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
-
-  <style>
-    * {
-      transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
-    }
-    .preload * {
-      transition: none !important;
-    }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100">
-
-  <!-- Navigation -->
-  <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <div class="flex items-center">
-          <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-4s bg-clip-text text-transparent">
-            FEI - Engenharia de Intencao
-          </a>
-        </div>
-        <div class="hidden md:flex items-center space-x-8">
-          <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Inicio</a>
-          <a href="../niveis/nivel-4s.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Nivel 4S</a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Breadcrumb -->
-  <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <nav class="flex text-sm" aria-label="Breadcrumb">
-        <a href="../index.html" class="text-nivel-4s hover:text-orange-700">Inicio</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <a href="../niveis/nivel-4s.html" class="text-nivel-4s hover:text-orange-700">Nivel 4S</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <span class="text-neutral-600 dark:text-neutral-400">Modulo 11</span>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-r from-nivel-4s to-orange-600 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
-      <div class="flex items-center gap-4 mb-4">
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Modulo 11
-        </span>
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Nivel 4S - Sistemas Intencionais 2026
-        </span>
-        <span class="inline-block px-4 py-2 bg-white/30 rounded-full text-sm font-semibold">
-          Estado da Arte 2026
-        </span>
-      </div>
-      <h1 class="text-4xl lg:text-5xl font-bold mb-4">
-        5 Projetos Real-World 2026
-      </h1>
-      <p class="text-xl text-white/90">
-        Cada projeto inclui código-base completo e funcional que você pode adaptar.
-      </p>
-    </div>
-  </section>
-
-  <!-- Content -->
-  <section class="py-12 bg-neutral-50 dark:bg-neutral-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <!-- Download Button -->
-      <div class="flex justify-end mb-6">
-        <a href="../downloads/nivel-4s-modulo-11.md" download class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:bg-orange-600 inline-flex items-center gap-2">
-          <span>Download MD</span>
-        </a>
-      </div>
-
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Projetos Práticos para Dominar ESIA
-        </h2>
-        <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Cada projeto inclui código-base completo e funcional que você pode adaptar.</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Projeto 1: Sistema Multiagente Completo para Criaçêo de Conteúdo</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Objetivo:</strong> Criar sistema com 5 agentes especializados que produz conteúdo de alta qualidade autonomamente.</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+    } </script> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"> <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script> <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script> <style>*{transition:background-color .2s ease-in-out,border-color .2s ease-in-out,color .2s ease-in-out}.preload *{transition:none!important}body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100"> <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-16"> <div class="flex items-center"> <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-4s bg-clip-text text-transparent"> FEI - Engenharia de Intencao </a> </div> <div class="hidden md:flex items-center space-x-8"> <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Inicio</a> <a href="../niveis/nivel-4s.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Nivel 4S</a> <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <nav class="flex text-sm" aria-label="Breadcrumb"> <a href="../index.html" class="text-nivel-4s hover:text-orange-700">Inicio</a> <span class="mx-2 text-neutral-400">/</span> <a href="../niveis/nivel-4s.html" class="text-nivel-4s hover:text-orange-700">Nivel 4S</a> <span class="mx-2 text-neutral-400">/</span> <span class="text-neutral-600 dark:text-neutral-400">Modulo 11</span> </nav> </div> </div> <section class="bg-gradient-to-r from-nivel-4s to-orange-600 py-16"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white"> <div class="flex items-center gap-4 mb-4"> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold"> Modulo 11 </span> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold"> Nivel 4S - Sistemas Intencionais 2026 </span> <span class="inline-block px-4 py-2 bg-white/30 rounded-full text-sm font-semibold"> Estado da Arte 2026 </span> </div> <h1 class="text-4xl lg:text-5xl font-bold mb-4"> 5 Projetos Real-World 2026 </h1> <p class="text-xl text-white/90"> Cada projeto inclui código-base completo e funcional que você pode adaptar. </p> </div> </section> <section class="py-12 bg-neutral-50 dark:bg-neutral-900"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-end mb-6"> <a href="../downloads/nivel-4s-modulo-11.md" download class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:bg-orange-600 inline-flex items-center gap-2"> <span>Download MD</span> </a> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Projetos Práticos para Dominar ESIA </h2> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Cada projeto inclui código-base completo e funcional que você pode adaptar.</p> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Projeto 1: Sistema Multiagente Completo para Criação de Conteúdo</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Objetivo:</strong> Criar sistema com 5 agentes especializados que produz conteúdo de alta qualidade autonomamente.</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass
 from typing import List, Dict
 from datetime import datetime
@@ -168,9 +51,9 @@ class SistemaConteudoAutonomo:
     &quot;&quot;&quot;Sistema completo com 5 agentes especializados&quot;&quot;&quot;
 
     def executar_pipeline_completo(self, tema: str, publico: str) -&gt; Dict:
-        &quot;&quot;&quot;Pipeline: Pesquisa → Estrutura → Escrita → Revisêo → SEO&quot;&quot;&quot;
+        &quot;&quot;&quot;Pipeline: Pesquisa → Estrutura → Escrita → Revisão → SEO&quot;&quot;&quot;
 
-        print(f&quot;🚀 Iniciando criaçêo de conteúdo sobre: {tema}&quot;)
+        print(f&quot;🚀 Iniciando criação de conteúdo sobre: {tema}&quot;)
 
         # Agente 1: Pesquisador
         pesquisa = self._agente_pesquisador(tema, publico)
@@ -186,7 +69,7 @@ class SistemaConteudoAutonomo:
 
         # Agente 4: Revisor
         revisao = self._agente_revisor(conteudo)
-        print(f&quot;✅ Revisêo completa: score {revisao['qualidade']:.2f}&quot;)
+        print(f&quot;✅ Revisão completa: score {revisao['qualidade']:.2f}&quot;)
 
         # Agente 5: Otimizador SEO
         final = self._agente_seo(revisao, tema)
@@ -229,9 +112,9 @@ class SistemaConteudoAutonomo:
         return {
             &quot;titulo&quot;: f&quot;Guia Completo: {pesquisa['tema']}&quot;,
             &quot;secoes&quot;: [
-                {&quot;ordem&quot;: 1, &quot;titulo&quot;: &quot;Introduçêo&quot;, &quot;objetivo&quot;: &quot;engajar leitor&quot;},
+                {&quot;ordem&quot;: 1, &quot;titulo&quot;: &quot;Introdução&quot;, &quot;objetivo&quot;: &quot;engajar leitor&quot;},
                 {&quot;ordem&quot;: 2, &quot;titulo&quot;: &quot;Fundamentos&quot;, &quot;objetivo&quot;: &quot;educar&quot;},
-                {&quot;ordem&quot;: 3, &quot;titulo&quot;: &quot;Aplicaçêo Prática&quot;, &quot;objetivo&quot;: &quot;demonstrar&quot;},
+                {&quot;ordem&quot;: 3, &quot;titulo&quot;: &quot;Aplicação Prática&quot;, &quot;objetivo&quot;: &quot;demonstrar&quot;},
                 {&quot;ordem&quot;: 4, &quot;titulo&quot;: &quot;Casos Reais&quot;, &quot;objetivo&quot;: &quot;inspirar&quot;},
                 {&quot;ordem&quot;: 5, &quot;titulo&quot;: &quot;Próximos Passos&quot;, &quot;objetivo&quot;: &quot;converter&quot;}
             ],
@@ -290,15 +173,7 @@ resultado = sistema.executar_pipeline_completo(
 
 print(f&quot;\n📄 Artigo criado: {resultado['artigo_final']['titulo']}&quot;)
 print(f&quot;📊 Métricas: {resultado['metricas']}&quot;)
-</code></pre>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Entrega esperada:</p>
-<li class="mb-2">[ ] Sistema com 5 agentes funcionando</li>
-<li class="mb-2">[ ] Pipeline completo end-to-end</li>
-<li class="mb-2">[ ] Demonstraçêo gerando 3 artigos diferentes</li>
-<li class="mb-2">[ ] Métricas de qualidade > 0.8</li>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Projeto 2: Agente Meta-IA que Melhora Outros Agentes</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Objetivo:</strong> Desenvolver agente que analisa performance de outros agentes e propõe melhorias.</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+</code></pre> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Entrega esperada:</p> <li class="mb-2">[ ] Sistema com 5 agentes funcionando</li> <li class="mb-2">[ ] Pipeline completo end-to-end</li> <li class="mb-2">[ ] Demonstração gerando 3 artigos diferentes</li> <li class="mb-2">[ ] Métricas de qualidade > 0.8</li> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Projeto 2: Agente Meta-IA que Melhora Outros Agentes</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Objetivo:</strong> Desenvolver agente que analisa performance de outros agentes e propõe melhorias.</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass, field
 from typing import List, Dict
 from statistics import mean, stdev
@@ -325,7 +200,7 @@ class AgenteMetaIA:
         # Propõe melhorias
         melhorias = self._propor_melhorias(problemas, metricas)
 
-        # Simula implementaçêo
+        # Simula implementação
         resultado_simulacao = self._simular_melhorias(metricas, melhorias)
 
         return {
@@ -362,12 +237,12 @@ class AgenteMetaIA:
         &quot;&quot;&quot;Identifica padrões no comportamento&quot;&quot;&quot;
         padroes = []
 
-        # Padrêo 1: Falhas em tarefas complexas
+        # Padrão 1: Falhas em tarefas complexas
         complexas = [t for t in tarefas if t.get(&quot;complexidade&quot;) == &quot;alta&quot;]
         if complexas and mean([t.get(&quot;sucesso&quot;, 0) for t in complexas]) &lt; 0.7:
             padroes.append(&quot;falha_tarefas_complexas&quot;)
 
-        # Padrêo 2: Degradaçêo ao longo do tempo
+        # Padrão 2: Degradação ao longo do tempo
         if len(tarefas) &gt;= 10:
             primeira_metade = tarefas[:len(tarefas)//2]
             segunda_metade = tarefas[len(tarefas)//2:]
@@ -378,7 +253,7 @@ class AgenteMetaIA:
             if qual_final &lt; qual_inicial * 0.9:
                 padroes.append(&quot;degradacao_performance&quot;)
 
-        # Padrêo 3: Inconsistência
+        # Padrão 3: Inconsistência
         qualidades = [t.get(&quot;qualidade&quot;, 0) for t in tarefas]
         if len(qualidades) &gt; 1 and stdev(qualidades) &gt; 0.2:
             padroes.append(&quot;alta_variabilidade&quot;)
@@ -409,7 +284,7 @@ class AgenteMetaIA:
             problemas.append({
                 &quot;tipo&quot;: &quot;degradacao_ao_longo_tempo&quot;,
                 &quot;severidade&quot;: &quot;alta&quot;,
-                &quot;acao&quot;: &quot;necessita manutençêo ou reset&quot;
+                &quot;acao&quot;: &quot;necessita manutenção ou reset&quot;
             })
 
         if &quot;alta_variabilidade&quot; in padroes:
@@ -429,7 +304,7 @@ class AgenteMetaIA:
             if problema[&quot;tipo&quot;] == &quot;taxa_sucesso_baixa&quot;:
                 melhorias.append({
                     &quot;problema&quot;: problema[&quot;tipo&quot;],
-                    &quot;melhoria&quot;: &quot;Adicionar validaçêo prévia de requisitos&quot;,
+                    &quot;melhoria&quot;: &quot;Adicionar validação prévia de requisitos&quot;,
                     &quot;implementacao&quot;: &quot;validar_antes_executar&quot;,
                     &quot;impacto_esperado&quot;: &quot;+15% taxa sucesso&quot;
                 })
@@ -443,7 +318,7 @@ class AgenteMetaIA:
             elif problema[&quot;tipo&quot;] == &quot;qualidade_insuficiente&quot;:
                 melhorias.append({
                     &quot;problema&quot;: problema[&quot;tipo&quot;],
-                    &quot;melhoria&quot;: &quot;Adicionar validaçêo de qualidade intermediária&quot;,
+                    &quot;melhoria&quot;: &quot;Adicionar validação de qualidade intermediária&quot;,
                     &quot;implementacao&quot;: &quot;checkpoint_qualidade_cada_etapa&quot;,
                     &quot;impacto_esperado&quot;: &quot;+0.10 qualidade média&quot;
                 })
@@ -459,7 +334,7 @@ class AgenteMetaIA:
             elif problema[&quot;tipo&quot;] == &quot;inconsistencia&quot;:
                 melhorias.append({
                     &quot;problema&quot;: problema[&quot;tipo&quot;],
-                    &quot;melhoria&quot;: &quot;Padronizar processo de execuçêo&quot;,
+                    &quot;melhoria&quot;: &quot;Padronizar processo de execução&quot;,
                     &quot;implementacao&quot;: &quot;template_execucao_obrigatorio&quot;,
                     &quot;impacto_esperado&quot;: &quot;-50% variabilidade&quot;
                 })
@@ -496,12 +371,12 @@ class AgenteMetaIA:
         }
 
     def _gerar_recomendacao(self, melhorias: List[Dict], simulacao: Dict) -&gt; str:
-        &quot;&quot;&quot;Gera recomendaçêo executiva&quot;&quot;&quot;
+        &quot;&quot;&quot;Gera recomendação executiva&quot;&quot;&quot;
         if not melhorias:
             return &quot;✅ Agente operando em performance ótima. Manter monitoramento.&quot;
 
         return f&quot;&quot;&quot;
-🎯 RECOMENDAÇêO META-IA:
+🎯 RECOMENDAÇão META-IA:
 
 Implementar {len(melhorias)} melhorias identificadas:
 {chr(10).join(f&quot;- {m['melhoria']}&quot; for m in melhorias[:3])}
@@ -509,7 +384,7 @@ Implementar {len(melhorias)} melhorias identificadas:
 Impacto esperado: {simulacao['ganho_estimado']}
 Viabilidade: {simulacao['viabilidade']}
 
-Açêo: {&quot;Implementar imediatamente&quot; if simulacao['viabilidade'] == 'alta' else &quot;Testar em ambiente controlado primeiro&quot;}
+Ação: {&quot;Implementar imediatamente&quot; if simulacao['viabilidade'] == 'alta' else &quot;Testar em ambiente controlado primeiro&quot;}
 &quot;&quot;&quot;
 
 # Exemplo de uso
@@ -532,15 +407,7 @@ analise = meta_ia.analisar_agente(&quot;AgenteConteudo&quot;, historico_agente_p
 print(f&quot;\n{analise['recomendacao']}&quot;)
 print(f&quot;\nProblemas detectados: {len(analise['analise']['problemas_detectados'])}&quot;)
 print(f&quot;Melhorias propostas: {len(analise['melhorias_propostas'])}&quot;)
-</code></pre>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Entrega esperada:</p>
-<li class="mb-2">[ ] Meta-IA funcionando e analisando outros agentes</li>
-<li class="mb-2">[ ] Sistema detecta >= 3 tipos de problemas</li>
-<li class="mb-2">[ ] Propõe melhorias com impacto quantificado</li>
-<li class="mb-2">[ ] Demonstraçêo com antes/depois</li>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Projeto 3: Sistema Autônomo Operando 7 Dias Contínuos</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Objetivo:</strong> Sistema que roda 24/7 por uma semana sem intervençêo humana.</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+</code></pre> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Entrega esperada:</p> <li class="mb-2">[ ] Meta-IA funcionando e analisando outros agentes</li> <li class="mb-2">[ ] Sistema detecta >= 3 tipos de problemas</li> <li class="mb-2">[ ] Propõe melhorias com impacto quantificado</li> <li class="mb-2">[ ] Demonstração com antes/depois</li> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Projeto 3: Sistema Autônomo Operando 7 Dias Contínuos</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Objetivo:</strong> Sistema que roda 24/7 por uma semana sem intervenção humana.</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass, field
 from typing import List, Dict
 from datetime import datetime, timedelta
@@ -560,20 +427,20 @@ class SistemaAutonomo7Dias:
         ciclo = 0
 
         print(f&quot;🚀 Sistema autônomo iniciado: {self.inicio_operacao}&quot;)
-        print(f&quot;⏰ Duraçêo programada: {duracao_dias} dias&quot;)
-        print(f&quot;🎯 Finalizaçêo prevista: {fim_operacao}\n&quot;)
+        print(f&quot;⏰ Duração programada: {duracao_dias} dias&quot;)
+        print(f&quot;🎯 Finalização prevista: {fim_operacao}\n&quot;)
 
         while datetime.now() &lt; fim_operacao and self.estado_sistema == &quot;operando&quot;:
             ciclo += 1
 
-            # Executa operaçêo do ciclo
+            # Executa operação do ciclo
             operacao = self._executar_operacao_ciclo(ciclo)
             self.operacoes_realizadas.append(operacao)
 
             # Monitora saúde
             saude = self._monitorar_saude_sistema()
 
-            # Auto-correçêo se necessário
+            # Auto-correção se necessário
             if saude[&quot;status&quot;] != &quot;saudavel&quot;:
                 self._auto_corrigir(saude)
 
@@ -581,14 +448,14 @@ class SistemaAutonomo7Dias:
             if ciclo % 100 == 0:
                 self._gerar_relatorio_intermediario(ciclo)
 
-            # Pausa entre ciclos (em produçêo seria baseado em eventos)
+            # Pausa entre ciclos (em produção seria baseado em eventos)
             time.sleep(0.01)  # Simula intervalo
 
         # Relatório final
         return self._gerar_relatorio_final()
 
     def _executar_operacao_ciclo(self, numero_ciclo: int) -&gt; Dict:
-        &quot;&quot;&quot;Executa uma operaçêo do ciclo&quot;&quot;&quot;
+        &quot;&quot;&quot;Executa uma operação do ciclo&quot;&quot;&quot;
         # Simula diferentes tipos de operações
         tipos = [&quot;monitoramento&quot;, &quot;processamento&quot;, &quot;analise&quot;, &quot;otimizacao&quot;]
         tipo = tipos[numero_ciclo % len(tipos)]
@@ -616,9 +483,9 @@ class SistemaAutonomo7Dias:
         }
 
     def _auto_corrigir(self, saude: Dict):
-        &quot;&quot;&quot;Implementa auto-correçêo&quot;&quot;&quot;
-        print(f&quot;⚠️ Auto-correçêo ativada: {saude['status']}&quot;)
-        # Implementaria lógica de correçêo real
+        &quot;&quot;&quot;Implementa auto-correção&quot;&quot;&quot;
+        print(f&quot;⚠️ Auto-correção ativada: {saude['status']}&quot;)
+        # Implementaria lógica de correção real
 
     def _gerar_relatorio_intermediario(self, ciclo: int):
         &quot;&quot;&quot;Gera relatório parcial&quot;&quot;&quot;
@@ -643,8 +510,8 @@ class SistemaAutonomo7Dias:
             &quot;conclusao&quot;: &quot;Sistema operou autonomamente com sucesso por 7 dias&quot;
         }
 
-# Demonstraçêo (versêo acelerada para teste)
-print(&quot;Demonstraçêo do Sistema Autônomo (versêo acelerada)\n&quot;)
+# Demonstração (versão acelerada para teste)
+print(&quot;Demonstração do Sistema Autônomo (versão acelerada)\n&quot;)
 sistema = SistemaAutonomo7Dias()
 sistema.estado_sistema = &quot;operando&quot;
 
@@ -662,22 +529,14 @@ print(f&quot;\n📊 RELATÓRIO FINAL&quot;)
 print(f&quot;Total operações: {relatorio['total_operacoes']}&quot;)
 print(f&quot;Taxa de sucesso: {relatorio['taxa_sucesso_final']*100:.1f}%&quot;)
 print(f&quot;Disponibilidade: {relatorio['disponibilidade']}&quot;)
-</code></pre>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Entrega esperada:</p>
-<li class="mb-2">[ ] Sistema roda por 7 dias reais ininterruptos</li>
-<li class="mb-2">[ ] Log detalhado de todas operações</li>
-<li class="mb-2">[ ] Auto-correçêo funcionando</li>
-<li class="mb-2">[ ] Relatório final com métricas de uptime</li>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Projeto 4: Agente que Aprende e Replica Seu Estilo</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Objetivo:</strong> Sistema que analisa seu estilo de comunicaçêo e o replica com 90%+ precisêo.</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+</code></pre> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Entrega esperada:</p> <li class="mb-2">[ ] Sistema roda por 7 dias reais ininterruptos</li> <li class="mb-2">[ ] Log detalhado de todas operações</li> <li class="mb-2">[ ] Auto-correção funcionando</li> <li class="mb-2">[ ] Relatório final com métricas de uptime</li> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Projeto 4: Agente que Aprende e Replica Seu Estilo</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Objetivo:</strong> Sistema que analisa seu estilo de comunicação e o replica com 90%+ precisão.</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass
 from typing import List, Dict
 from collections import Counter
 
 @dataclass
 class AgenteReplicadorEstilo:
-    &quot;&quot;&quot;Aprende e replica estilo de comunicaçêo&quot;&quot;&quot;
+    &quot;&quot;&quot;Aprende e replica estilo de comunicação&quot;&quot;&quot;
 
     def analisar_estilo(self, textos_referencia: List[str]) -&gt; Dict:
         &quot;&quot;&quot;Analisa características do estilo&quot;&quot;&quot;
@@ -739,7 +598,7 @@ class AgenteReplicadorEstilo:
         }
 
     def _analisar_tom(self, textos: List[str]) -&gt; Dict:
-        &quot;&quot;&quot;Analisa tom de comunicaçêo&quot;&quot;&quot;
+        &quot;&quot;&quot;Analisa tom de comunicação&quot;&quot;&quot;
         # Análise simplificada de tom
         indicadores_formal = [&quot;portanto&quot;, &quot;assim&quot;, &quot;desta forma&quot;, &quot;ademais&quot;]
         indicadores_informal = [&quot;tipo&quot;, &quot;meio que&quot;, &quot;cara&quot;, &quot;né&quot;]
@@ -780,9 +639,9 @@ class AgenteReplicadorEstilo:
         tamanho_frase = int(perfil_estilo[&quot;estrutura&quot;][&quot;palavras_por_frase_media&quot;])
         tom = perfil_estilo[&quot;tom&quot;][&quot;formalidade&quot;]
 
-        # Geraçêo simplificada (em produçêo usaria LLM com o perfil)
+        # Geração simplificada (em produção usaria LLM com o perfil)
         if tom == &quot;informal&quot;:
-            texto = f&quot;Entêo, sobre {assunto}... Tipo, é importante entender que...&quot;
+            texto = f&quot;Então, sobre {assunto}... Tipo, é importante entender que...&quot;
         else:
             texto = f&quot;Relativamente a {assunto}, é fundamental compreender que...&quot;
 
@@ -797,8 +656,8 @@ replicador = AgenteReplicadorEstilo()
 
 # Textos de exemplo do seu estilo
 meus_textos = [
-    &quot;Sistemas intencionais sêo o futuro da IA. Ponto final. 🚀&quot;,
-    &quot;**ESIA** muda tudo. Nêo é hype, é padrêo 2026.&quot;,
+    &quot;Sistemas intencionais são o futuro da IA. Ponto final. 🚀&quot;,
+    &quot;**ESIA** muda tudo. Não é hype, é padrão 2026.&quot;,
     &quot;Você precisa entender: agentes autônomos ≠ chatbots.&quot;
 ]
 
@@ -809,17 +668,9 @@ print(f&quot;Tom: {perfil['tom']['formalidade']}&quot;)
 print(f&quot;Padrões únicos: {perfil['padroes_unicos']}&quot;)
 
 # Replica estilo
-novo_texto = replicador.replicar_estilo(&quot;delegaçêo moderna&quot;, perfil)
+novo_texto = replicador.replicar_estilo(&quot;delegação moderna&quot;, perfil)
 print(f&quot;\nTexto gerado no seu estilo:\n{novo_texto}&quot;)
-</code></pre>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Entrega esperada:</p>
-<li class="mb-2">[ ] Análise de >= 50 textos seus</li>
-<li class="mb-2">[ ] Perfil de estilo com 10+ características</li>
-<li class="mb-2">[ ] Geraçêo de textos com 90%+ similaridade</li>
-<li class="mb-2">[ ] Teste cego: humanos nêo distinguem original de réplica</li>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Projeto 5: Sistema de Inteligência Competitiva 24/7</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Objetivo:</strong> Monitor contínuo de mercado, concorrência e tendências com alertas inteligentes.</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+</code></pre> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Entrega esperada:</p> <li class="mb-2">[ ] Análise de >= 50 textos seus</li> <li class="mb-2">[ ] Perfil de estilo com 10+ características</li> <li class="mb-2">[ ] Geração de textos com 90%+ similaridade</li> <li class="mb-2">[ ] Teste cego: humanos não distinguem original de réplica</li> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Projeto 5: Sistema de Inteligência Competitiva 24/7</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Objetivo:</strong> Monitor contínuo de mercado, concorrência e tendências com alertas inteligentes.</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass, field
 from typing import List, Dict
 from datetime import datetime
@@ -891,10 +742,10 @@ class SistemaInteligenciaCompetitiva:
                 &quot;oportunidade&quot;: &quot;Posicionar como early adopter&quot;
             },
             {
-                &quot;tendencia&quot;: &quot;Regulaçêo de IA em discussêo&quot;,
+                &quot;tendencia&quot;: &quot;Regulação de IA em discussão&quot;,
                 &quot;velocidade&quot;: &quot;moderado&quot;,
                 &quot;impacto&quot;: &quot;Compliance será diferencial&quot;,
-                &quot;acao&quot;: &quot;Preparar certificaçêo antecipadamente&quot;
+                &quot;acao&quot;: &quot;Preparar certificação antecipadamente&quot;
             }
         ]
 
@@ -906,7 +757,7 @@ class SistemaInteligenciaCompetitiva:
         if float(mercado[&quot;crescimento_anual&quot;].strip(&quot;%&quot;)) &gt; 20:
             insights.append({
                 &quot;tipo&quot;: &quot;oportunidade_mercado&quot;,
-                &quot;titulo&quot;: &quot;Mercado em expansêo acelerada&quot;,
+                &quot;titulo&quot;: &quot;Mercado em expansão acelerada&quot;,
                 &quot;descricao&quot;: f&quot;Crescimento de {mercado['crescimento_anual']} abre espaço para novos players&quot;,
                 &quot;acao_sugerida&quot;: &quot;Acelerar go-to-market&quot;
             })
@@ -932,7 +783,7 @@ class SistemaInteligenciaCompetitiva:
         return insights
 
     def _detectar_alertas_criticos(self, insights: List[Dict]) -&gt; List[Dict]:
-        &quot;&quot;&quot;Detecta situações que requerem atençêo imediata&quot;&quot;&quot;
+        &quot;&quot;&quot;Detecta situações que requerem atenção imediata&quot;&quot;&quot;
         alertas = []
 
         for insight in insights:
@@ -964,89 +815,57 @@ sistema_ic = SistemaInteligenciaCompetitiva()
 resultado = sistema_ic.monitorar_continuamente()
 
 print(&quot;📊 DASHBOARD DE INTELIGÊNCIA COMPETITIVA\n&quot;)
-print(f&quot;Última atualizaçêo: {resultado['ultima_atualizacao']}&quot;)
+print(f&quot;Última atualização: {resultado['ultima_atualizacao']}&quot;)
 print(f&quot;Insights novos: {resultado['insights_novos']}&quot;)
 print(f&quot;Alertas críticos: {resultado['alertas_criticos']}&quot;)
 print(f&quot;\n{resultado['dashboard']['resumo_executivo']}&quot;)
 print(f&quot;\nPróximas ações:&quot;)
 for acao in resultado['dashboard']['proximas_acoes']:
     print(f&quot;  - {acao}&quot;)
-</code></pre>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Entrega esperada:</p>
-<li class="mb-2">[ ] Sistema monitora >= 10 fontes diferentes</li>
-<li class="mb-2">[ ] Dashboard atualizado a cada hora</li>
-<li class="mb-2">[ ] Sistema de alertas funcionando</li>
-<li class="mb-2">[ ] Demonstraçêo com insights reais do seu mercado</li>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Conclusêo dos Projetos
-        </h2>
-        <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Completar estes 5 projetos significa que você domina:</p>
-<li class="mb-2">Sistemas multiagentes coordenados</li>
-<li class="mb-2">Meta-aprendizado e auto-otimizaçêo</li>
-<li class="mb-2">Operaçêo autônoma contínua</li>
-<li class="mb-2">Replicaçêo de padrões complexos</li>
-<li class="mb-2">Inteligência competitiva automatizada</li>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Você está pronto para construir sistemas de IA de nível enterprise em 2026.</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">© 2025 FEI - Formaçêo em Engenharia de Intençêo</p>
-      </div>
-
-      <!-- Conclusao -->
-      <div class="bg-gradient-to-r from-nivel-4s to-orange-600 text-white rounded-xl p-8">
-        <h2 class="text-3xl font-bold mb-4">Conclusao do Modulo</h2>
-        <p class="text-lg mb-6">
-          Voce dominou os conceitos essenciais de 5 Projetos Real-World 2026 no contexto de sistemas autonomos 2026.
-        </p>
-        <div class="flex gap-4">
-          <a href="nivel-4s-modulo-10.html" class="px-6 py-3 bg-white text-nivel-4s rounded-lg font-semibold hover:bg-neutral-100">← Módulo 10</a>
-          <a href="nivel-4s-modulo-12.html" class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:opacity-90">Módulo 12 →</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-3 gap-8">
-        <div>
-          <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3>
-          <p class="text-sm">Formacao completa para dominar a nova era da IA</p>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Niveis</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li>
-            <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li>
-            <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li>
-            <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Links</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../index.html" class="hover:text-white">Inicio</a></li>
-            <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Voltar ao Nivel 4S</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm">
-        <p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../js/app.js"></script>
-  <script>
-    // Initialize syntax highlighting
+</code></pre> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Entrega esperada:</p> <li class="mb-2">[ ] Sistema monitora >= 10 fontes diferentes</li> <li class="mb-2">[ ] Dashboard atualizado a cada hora</li> <li class="mb-2">[ ] Sistema de alertas funcionando</li> <li class="mb-2">[ ] Demonstração com insights reais do seu mercado</li> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Conclusão dos Projetos </h2> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Completar estes 5 projetos significa que você domina:</p> <li class="mb-2">Sistemas multiagentes coordenados</li> <li class="mb-2">Meta-aprendizado e auto-otimização</li> <li class="mb-2">Operação autônoma contínua</li> <li class="mb-2">Replicação de padrões complexos</li> <li class="mb-2">Inteligência competitiva automatizada</li> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Você está pronto para construir sistemas de IA de nível enterprise em 2026.</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">© 2025 FEI - Formação em Engenharia de Intenção</p> </div> <div class="bg-gradient-to-r from-nivel-4s to-orange-600 text-white rounded-xl p-8"> <h2 class="text-3xl font-bold mb-4">Conclusao do Modulo</h2> <p class="text-lg mb-6"> Voce dominou os conceitos essenciais de 5 Projetos Real-World 2026 no contexto de sistemas autonomos 2026. </p> <div class="flex gap-4"> <a href="nivel-4s-modulo-10.html" class="px-6 py-3 bg-white text-nivel-4s rounded-lg font-semibold hover:bg-neutral-100">← Módulo 10</a> <a href="nivel-4s-modulo-12.html" class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:opacity-90">Módulo 12 →</a> </div> </div> </div> </section> <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="grid md:grid-cols-3 gap-8"> <div> <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3> <p class="text-sm">Formacao completa para dominar a nova era da IA</p> </div> <div> <h4 class="font-semibold text-white mb-4">Niveis</h4> <ul class="space-y-2 text-sm"> <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li> <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li> <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li> <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li> </ul> </div> <div> <h4 class="font-semibold text-white mb-4">Links</h4> <ul class="space-y-2 text-sm"> <li><a href="../index.html" class="hover:text-white">Inicio</a></li> <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Voltar ao Nivel 4S</a></li> </ul> </div> </div> <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm"> <p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p> </div> </div> </footer> <script src="../js/app.js"></script> <script> // Initialize syntax highlighting
     document.addEventListener('DOMContentLoaded', (event) => {
       document.querySelectorAll('pre code').forEach((block) => {
         hljs.highlightBlock(block);
       });
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>

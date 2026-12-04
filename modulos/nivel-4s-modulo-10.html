@@ -1,17 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 10: O "Cérebro Central" do Sistema | FEI Nível 4S</title>
-  <meta name="description" content="O componente mais importante de qualquer sistema intencional é o **Agente Orquestrador**.">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tailwind Config -->
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="scroll-smooth"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 10: O "Cérebro Central" do Sistema | FEI Nível 4S</title> <meta name="description" content="O componente mais importante de qualquer sistema intencional é o **Agente Orquestrador**."> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -23,164 +41,7 @@
           },
         }
       }
-    }
-  </script>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Highlight.js for syntax highlighting -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
-
-  <style>
-    * {
-      transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
-    }
-    .preload * {
-      transition: none !important;
-    }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100">
-
-  <!-- Navigation -->
-  <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <div class="flex items-center">
-          <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-4s bg-clip-text text-transparent">
-            FEI - Engenharia de Intencao
-          </a>
-        </div>
-        <div class="hidden md:flex items-center space-x-8">
-          <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Inicio</a>
-          <a href="../niveis/nivel-4s.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Nivel 4S</a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Breadcrumb -->
-  <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <nav class="flex text-sm" aria-label="Breadcrumb">
-        <a href="../index.html" class="text-nivel-4s hover:text-orange-700">Inicio</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <a href="../niveis/nivel-4s.html" class="text-nivel-4s hover:text-orange-700">Nivel 4S</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <span class="text-neutral-600 dark:text-neutral-400">Modulo 10</span>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-r from-nivel-4s to-orange-600 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
-      <div class="flex items-center gap-4 mb-4">
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Modulo 10
-        </span>
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Nivel 4S - Sistemas Intencionais 2026
-        </span>
-        <span class="inline-block px-4 py-2 bg-white/30 rounded-full text-sm font-semibold">
-          Estado da Arte 2026
-        </span>
-      </div>
-      <h1 class="text-4xl lg:text-5xl font-bold mb-4">
-        O "Cérebro Central" do Sistema
-      </h1>
-      <p class="text-xl text-white/90">
-        O componente mais importante de qualquer sistema intencional é o **Agente Orquestrador**.
-      </p>
-    </div>
-  </section>
-
-  <!-- Content -->
-  <section class="py-12 bg-neutral-50 dark:bg-neutral-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <!-- Download Button -->
-      <div class="flex justify-end mb-6">
-        <a href="../downloads/nivel-4s-modulo-10.md" download class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:bg-orange-600 inline-flex items-center gap-2">
-          <span>Download MD</span>
-        </a>
-      </div>
-
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Agente Orquestrador de Alto Nível
-        </h2>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-4">O componente mais importante de qualquer sistema intencional é o <strong>Agente Orquestrador</strong>.</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Enquanto outros agentes sêo especialistas, o Orquestrador é o gerente geral que coordena tudo.</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">As 8 Responsabilidades do Orquestrador</h3>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">1. Entender Intençêo Macro</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Traduz objetivos de alto nível em estratégias executáveis.</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">2. Quebrar em Objetivos</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Decompõe missêo complexa em metas intermediárias e microtarefas.</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">3. Distribuir Entre Agentes</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Delega tarefas para agentes especializados baseado em competências.</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">4. Validar Resultados</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Verifica qualidade e alinhamento com objetivos antes de prosseguir.</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">5. Corrigir Falhas</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Detecta problemas e implementa soluções ou escalona para humano.</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">6. Buscar Dados Externos</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Identifica quando precisa de informações adicionais e busca autonomamente.</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">7. Evoluir o Sistema</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Aprende padrões, otimiza processos e sugere melhorias.</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">8. Manter Alinhamento com o Humano</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Garante que o sistema sempre opera de acordo com intençêo do usuário.</p>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Implementaçêo Completa do Orquestrador
-        </h2>
-        <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+    } </script> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"> <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script> <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script> <style>*{transition:background-color .2s ease-in-out,border-color .2s ease-in-out,color .2s ease-in-out}.preload *{transition:none!important}body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100"> <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-16"> <div class="flex items-center"> <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-4s bg-clip-text text-transparent"> FEI - Engenharia de Intencao </a> </div> <div class="hidden md:flex items-center space-x-8"> <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Inicio</a> <a href="../niveis/nivel-4s.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Nivel 4S</a> <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <nav class="flex text-sm" aria-label="Breadcrumb"> <a href="../index.html" class="text-nivel-4s hover:text-orange-700">Inicio</a> <span class="mx-2 text-neutral-400">/</span> <a href="../niveis/nivel-4s.html" class="text-nivel-4s hover:text-orange-700">Nivel 4S</a> <span class="mx-2 text-neutral-400">/</span> <span class="text-neutral-600 dark:text-neutral-400">Modulo 10</span> </nav> </div> </div> <section class="bg-gradient-to-r from-nivel-4s to-orange-600 py-16"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white"> <div class="flex items-center gap-4 mb-4"> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold"> Modulo 10 </span> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold"> Nivel 4S - Sistemas Intencionais 2026 </span> <span class="inline-block px-4 py-2 bg-white/30 rounded-full text-sm font-semibold"> Estado da Arte 2026 </span> </div> <h1 class="text-4xl lg:text-5xl font-bold mb-4"> O "Cérebro Central" do Sistema </h1> <p class="text-xl text-white/90"> O componente mais importante de qualquer sistema intencional é o **Agente Orquestrador**. </p> </div> </section> <section class="py-12 bg-neutral-50 dark:bg-neutral-900"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-end mb-6"> <a href="../downloads/nivel-4s-modulo-10.md" download class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:bg-orange-600 inline-flex items-center gap-2"> <span>Download MD</span> </a> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Agente Orquestrador de Alto Nível </h2> <p class="text-neutral-700 dark:text-neutral-300 mb-4">O componente mais importante de qualquer sistema intencional é o <strong>Agente Orquestrador</strong>.</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Enquanto outros agentes são especialistas, o Orquestrador é o gerente geral que coordena tudo.</p> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">As 8 Responsabilidades do Orquestrador</h3> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">1. Entender Intenção Macro</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Traduz objetivos de alto nível em estratégias executáveis.</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">2. Quebrar em Objetivos</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Decompõe missão complexa em metas intermediárias e microtarefas.</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">3. Distribuir Entre Agentes</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Delega tarefas para agentes especializados baseado em competências.</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">4. Validar Resultados</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Verifica qualidade e alinhamento com objetivos antes de prosseguir.</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">5. Corrigir Falhas</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Detecta problemas e implementa soluções ou escalona para humano.</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">6. Buscar Dados Externos</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Identifica quando precisa de informações adicionais e busca autonomamente.</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">7. Evoluir o Sistema</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Aprende padrões, otimiza processos e sugere melhorias.</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">8. Manter Alinhamento com o Humano</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Garante que o sistema sempre opera de acordo com intenção do usuário.</p> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Implementação Completa do Orquestrador </h2> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass, field
 from typing import List, Dict, Optional, Callable, Any
 from enum import Enum
@@ -188,11 +49,11 @@ from datetime import datetime
 import json
 
 class StatusTarefa(Enum):
-    PENDENTE = &quot;aguardando execuçêo&quot;
-    EM_PROGRESSO = &quot;em execuçêo&quot;
+    PENDENTE = &quot;aguardando execução&quot;
+    EM_PROGRESSO = &quot;em execução&quot;
     BLOQUEADA = &quot;bloqueada por dependência&quot;
     CONCLUIDA = &quot;concluída com sucesso&quot;
-    FALHA = &quot;falhou na execuçêo&quot;
+    FALHA = &quot;falhou na execução&quot;
     CANCELADA = &quot;cancelada&quot;
 
 class PrioridadeTarefa(Enum):
@@ -232,21 +93,21 @@ class AgenteOrquestrador:
     agentes_disponiveis: List[AgenteEspecializado]
     tarefas: List[Tarefa] = field(default_factory=list)
     historico_decisoes: List[Dict] = field(default_factory=list)
-    alinhamento_humano: float = 1.0  # Grau de alinhamento com intençêo humana
+    alinhamento_humano: float = 1.0  # Grau de alinhamento com intenção humana
 
     def receber_intencao(self, intencao: str, contexto: Dict) -&gt; Dict:
-        &quot;&quot;&quot;1. Recebe e entende intençêo de alto nível&quot;&quot;&quot;
+        &quot;&quot;&quot;1. Recebe e entende intenção de alto nível&quot;&quot;&quot;
         self.missao_macro = intencao
 
-        print(f&quot;📥 Intençêo recebida: {intencao}&quot;)
+        print(f&quot;📥 Intenção recebida: {intencao}&quot;)
 
-        # Analisa intençêo
+        # Analisa intenção
         analise = self._analisar_intencao(intencao, contexto)
 
         # Quebra em objetivos
         objetivos = self._decompo_em_objetivos(analise)
 
-        # Cria plano de execuçêo
+        # Cria plano de execução
         plano = self._criar_plano_execucao(objetivos)
 
         self._registrar_decisao(&quot;receber_intencao&quot;, {
@@ -263,7 +124,7 @@ class AgenteOrquestrador:
         }
 
     def _analisar_intencao(self, intencao: str, contexto: Dict) -&gt; Dict:
-        &quot;&quot;&quot;Analisa e estrutura a intençêo&quot;&quot;&quot;
+        &quot;&quot;&quot;Analisa e estrutura a intenção&quot;&quot;&quot;
         return {
             &quot;intencao_original&quot;: intencao,
             &quot;objetivo_principal&quot;: self._extrair_objetivo_principal(intencao),
@@ -274,13 +135,13 @@ class AgenteOrquestrador:
         }
 
     def _extrair_objetivo_principal(self, intencao: str) -&gt; str:
-        &quot;&quot;&quot;Extrai objetivo principal da intençêo&quot;&quot;&quot;
-        # Em implementaçêo real, usaria LLM para análise semântica
+        &quot;&quot;&quot;Extrai objetivo principal da intenção&quot;&quot;&quot;
+        # Em implementação real, usaria LLM para análise semântica
         return intencao.split(&quot;.&quot;)[0] if &quot;.&quot; in intencao else intencao
 
     def _identificar_metricas(self, intencao: str) -&gt; List[str]:
-        &quot;&quot;&quot;Identifica métricas mencionadas na intençêo&quot;&quot;&quot;
-        metricas_conhecidas = [&quot;conversêo&quot;, &quot;engajamento&quot;, &quot;receita&quot;, &quot;satisfaçêo&quot;, &quot;eficiência&quot;]
+        &quot;&quot;&quot;Identifica métricas mencionadas na intenção&quot;&quot;&quot;
+        metricas_conhecidas = [&quot;conversão&quot;, &quot;engajamento&quot;, &quot;receita&quot;, &quot;satisfação&quot;, &quot;eficiência&quot;]
         return [m for m in metricas_conhecidas if m in intencao.lower()]
 
     def _estimar_complexidade(self, intencao: str) -&gt; str:
@@ -294,7 +155,7 @@ class AgenteOrquestrador:
             return &quot;complexa&quot;
 
     def _decompo_em_objetivos(self, analise: Dict) -&gt; List[Dict]:
-        &quot;&quot;&quot;2. Quebra missêo complexa em objetivos menores&quot;&quot;&quot;
+        &quot;&quot;&quot;2. Quebra missão complexa em objetivos menores&quot;&quot;&quot;
         objetivo_principal = analise[&quot;objetivo_principal&quot;]
         complexidade = analise[&quot;complexidade&quot;]
 
@@ -305,7 +166,7 @@ class AgenteOrquestrador:
         return [
             {&quot;objetivo&quot;: &quot;Pesquisar e reunir informações&quot;, &quot;prioridade&quot;: PrioridadeTarefa.ALTA},
             {&quot;objetivo&quot;: &quot;Elaborar estratégia&quot;, &quot;prioridade&quot;: PrioridadeTarefa.ALTA},
-            {&quot;objetivo&quot;: &quot;Executar implementaçêo&quot;, &quot;prioridade&quot;: PrioridadeTarefa.MEDIA},
+            {&quot;objetivo&quot;: &quot;Executar implementação&quot;, &quot;prioridade&quot;: PrioridadeTarefa.MEDIA},
             {&quot;objetivo&quot;: &quot;Validar e ajustar&quot;, &quot;prioridade&quot;: PrioridadeTarefa.MEDIA},
             {&quot;objetivo&quot;: &quot;Documentar e reportar&quot;, &quot;prioridade&quot;: PrioridadeTarefa.BAIXA}
         ]
@@ -372,7 +233,7 @@ class AgenteOrquestrador:
 
     def executar_plano(self) -&gt; Dict:
         &quot;&quot;&quot;Executa plano orquestrando todos os agentes&quot;&quot;&quot;
-        print(f&quot;\n🎯 Iniciando execuçêo do plano ({len(self.tarefas)} tarefas)&quot;)
+        print(f&quot;\n🎯 Iniciando execução do plano ({len(self.tarefas)} tarefas)&quot;)
 
         resultados = []
 
@@ -447,7 +308,7 @@ class AgenteOrquestrador:
         tarefa.inicio = datetime.now()
         tarefa.tentativas += 1
 
-        # Simula execuçêo do agente (em produçêo, delegaria de verdade)
+        # Simula execução do agente (em produção, delegaria de verdade)
         import random
         sucesso = random.random() &gt; 0.2  # 80% de chance de sucesso
 
@@ -461,7 +322,7 @@ class AgenteOrquestrador:
         else:
             resultado = {
                 &quot;sucesso&quot;: False,
-                &quot;erro&quot;: &quot;Falha na execuçêo&quot;,
+                &quot;erro&quot;: &quot;Falha na execução&quot;,
                 &quot;qualidade&quot;: 0.0
             }
             tarefa.status = StatusTarefa.FALHA
@@ -481,7 +342,7 @@ class AgenteOrquestrador:
         if not resultado.get(&quot;sucesso&quot;):
             return {
                 &quot;aprovado&quot;: False,
-                &quot;razao&quot;: &quot;Tarefa falhou na execuçêo&quot;
+                &quot;razao&quot;: &quot;Tarefa falhou na execução&quot;
             }
 
         qualidade = resultado.get(&quot;qualidade&quot;, 0)
@@ -511,7 +372,7 @@ class AgenteOrquestrador:
             self._escalar_para_humano(tarefa, validacao)
 
     def _escalar_para_humano(self, tarefa: Tarefa, motivo: Dict):
-        &quot;&quot;&quot;Escala problema para supervisêo humana&quot;&quot;&quot;
+        &quot;&quot;&quot;Escala problema para supervisão humana&quot;&quot;&quot;
         self._registrar_decisao(&quot;escalacao_humano&quot;, {
             &quot;tarefa_id&quot;: tarefa.id,
             &quot;descricao&quot;: tarefa.descricao,
@@ -520,7 +381,7 @@ class AgenteOrquestrador:
         })
 
     def _registrar_decisao(self, tipo: str, detalhes: Dict):
-        &quot;&quot;&quot;Registra decisêo para auditoria e aprendizado&quot;&quot;&quot;
+        &quot;&quot;&quot;Registra decisão para auditoria e aprendizado&quot;&quot;&quot;
         self.historico_decisoes.append({
             &quot;timestamp&quot;: datetime.now().isoformat(),
             &quot;tipo&quot;: tipo,
@@ -531,7 +392,7 @@ class AgenteOrquestrador:
         &quot;&quot;&quot;6. Busca informações externas quando necessário&quot;&quot;&quot;
         print(f&quot;🔍 Buscando dados externos: {necessidade}&quot;)
 
-        # Em produçêo, integraria com APIs, bancos de dados, web scraping, etc
+        # Em produção, integraria com APIs, bancos de dados, web scraping, etc
         return {
             &quot;fonte&quot;: &quot;api_externa&quot;,
             &quot;dados&quot;: {&quot;exemplo&quot;: &quot;dados relevantes&quot;},
@@ -585,7 +446,7 @@ class AgenteOrquestrador:
 
         if analise[&quot;taxa_sucesso_geral&quot;] &lt; 0.8:
             melhorias.append(&quot;Aumentar número de tentativas permitidas&quot;)
-            melhorias.append(&quot;Adicionar validaçêo intermediária&quot;)
+            melhorias.append(&quot;Adicionar validação intermediária&quot;)
 
         if analise[&quot;tipo_tarefa_mais_falha&quot;]:
             melhorias.append(f&quot;Criar agente especializado em {analise['tipo_tarefa_mais_falha']}&quot;)
@@ -593,7 +454,7 @@ class AgenteOrquestrador:
         return melhorias
 
     def verificar_alinhamento_humano(self) -&gt; Dict:
-        &quot;&quot;&quot;8. Garante alinhamento com intençêo humana&quot;&quot;&quot;
+        &quot;&quot;&quot;8. Garante alinhamento com intenção humana&quot;&quot;&quot;
         return {
             &quot;alinhamento_atual&quot;: self.alinhamento_humano,
             &quot;desvios_detectados&quot;: self.alinhamento_humano &lt; 0.9,
@@ -609,7 +470,7 @@ class AgenteOrquestrador:
         relatorio = f&quot;&quot;&quot;
 📊 RELATÓRIO EXECUTIVO DO ORQUESTRADOR
 
-Missêo: {self.missao_macro}
+Missão: {self.missao_macro}
 
 📈 Progresso:
 - Total de tarefas: {total_tarefas}
@@ -658,9 +519,9 @@ orquestrador = AgenteOrquestrador(
     agentes_disponiveis=agentes
 )
 
-# Recebe intençêo de alto nível
+# Recebe intenção de alto nível
 intencao = &quot;&quot;&quot;Criar campanha de marketing digital para lançamento de produto,
-com foco em conversêo acima de 3% e geraçêo de 500 leads qualificados em 30 dias&quot;&quot;&quot;
+com foco em conversão acima de 3% e geração de 500 leads qualificados em 30 dias&quot;&quot;&quot;
 
 plano = orquestrador.receber_intencao(intencao, {
     &quot;restricoes&quot;: [&quot;budget máximo R$10k&quot;, &quot;sem promessas falsas&quot;],
@@ -673,14 +534,7 @@ print(f&quot;\n{orquestrador.gerar_relatorio_executivo()}&quot;)
 resultado_execucao = orquestrador.executar_plano()
 
 print(f&quot;\n{orquestrador.gerar_relatorio_executivo()}&quot;)
-</code></pre>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Padrões de Orquestraçêo
-        </h2>
-        <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+</code></pre> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Padrões de Orquestração </h2> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from enum import Enum
 
 class PadraoOrquestracao(Enum):
@@ -691,7 +545,7 @@ class PadraoOrquestracao(Enum):
 
 @dataclass
 class ConfiguracaoOrquestracao:
-    &quot;&quot;&quot;Configuraçêo do comportamento do orquestrador&quot;&quot;&quot;
+    &quot;&quot;&quot;Configuração do comportamento do orquestrador&quot;&quot;&quot;
     padrao: PadraoOrquestracao
     max_tarefas_paralelas: int = 3
     timeout_tarefa_minutos: int = 30
@@ -699,98 +553,68 @@ class ConfiguracaoOrquestracao:
     escalacao_automatica: bool = True
     aprendizado_continuo: bool = True
 
-# Orquestraçêo Sequencial: Cada tarefa após a anterior
+# Orquestração Sequencial: Cada tarefa após a anterior
 config_sequencial = ConfiguracaoOrquestracao(
     padrao=PadraoOrquestracao.SEQUENCIAL,
     max_tarefas_paralelas=1
 )
 
-# Orquestraçêo Paralela: Máximo de tarefas simultâneas
+# Orquestração Paralela: Máximo de tarefas simultâneas
 config_paralela = ConfiguracaoOrquestracao(
     padrao=PadraoOrquestracao.PARALELO,
     max_tarefas_paralelas=5
 )
 
-# Orquestraçêo Adaptativa: Ajusta baseado em performance
+# Orquestração Adaptativa: Ajusta baseado em performance
 config_adaptativa = ConfiguracaoOrquestracao(
     padrao=PadraoOrquestracao.ADAPTATIVO,
     max_tarefas_paralelas=3,
     aprendizado_continuo=True
 )
-</code></pre>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          O Orquestrador É o Cérebro
-        </h2>
-        <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Diferença entre agente especialista e orquestrador:</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">| Aspecto | Agente Especialista | Orquestrador |</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">|---------|---------------------|--------------|</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">| Foco | Tarefa específica | Coordenaçêo global |</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">| Escopo | Domínio restrito | Visêo macro |</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">| Decisões | Táticas | Estratégicas |</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">| Autonomia | Executa o que recebe | Decide o que fazer |</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">| Relacionamento | Recebe ordens | Delega tarefas |</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">| Aprendizado | Melhora na especialidade | Otimiza o sistema todo |</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">O orquestrador pensa, os agentes executam.</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">© 2025 FEI - Formaçêo em Engenharia de Intençêo</p>
-      </div>
-
-      <!-- Conclusao -->
-      <div class="bg-gradient-to-r from-nivel-4s to-orange-600 text-white rounded-xl p-8">
-        <h2 class="text-3xl font-bold mb-4">Conclusao do Modulo</h2>
-        <p class="text-lg mb-6">
-          Voce dominou os conceitos essenciais de O "Cérebro Central" do Sistema no contexto de sistemas autonomos 2026.
-        </p>
-        <div class="flex gap-4">
-          <a href="nivel-4s-modulo-9.html" class="px-6 py-3 bg-white text-nivel-4s rounded-lg font-semibold hover:bg-neutral-100">← Módulo 9</a>
-          <a href="nivel-4s-modulo-11.html" class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:opacity-90">Módulo 11 →</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-3 gap-8">
-        <div>
-          <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3>
-          <p class="text-sm">Formacao completa para dominar a nova era da IA</p>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Niveis</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li>
-            <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li>
-            <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li>
-            <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Links</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../index.html" class="hover:text-white">Inicio</a></li>
-            <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Voltar ao Nivel 4S</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm">
-        <p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../js/app.js"></script>
-  <script>
-    // Initialize syntax highlighting
+</code></pre> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> O Orquestrador É o Cérebro </h2> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Diferença entre agente especialista e orquestrador:</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">| Aspecto | Agente Especialista | Orquestrador |</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">|---------|---------------------|--------------|</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">| Foco | Tarefa específica | Coordenação global |</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">| Escopo | Domínio restrito | Visão macro |</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">| Decisões | Táticas | Estratégicas |</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">| Autonomia | Executa o que recebe | Decide o que fazer |</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">| Relacionamento | Recebe ordens | Delega tarefas |</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">| Aprendizado | Melhora na especialidade | Otimiza o sistema todo |</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">O orquestrador pensa, os agentes executam.</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">© 2025 FEI - Formação em Engenharia de Intenção</p> </div> <div class="bg-gradient-to-r from-nivel-4s to-orange-600 text-white rounded-xl p-8"> <h2 class="text-3xl font-bold mb-4">Conclusao do Modulo</h2> <p class="text-lg mb-6"> Voce dominou os conceitos essenciais de O "Cérebro Central" do Sistema no contexto de sistemas autonomos 2026. </p> <div class="flex gap-4"> <a href="nivel-4s-modulo-9.html" class="px-6 py-3 bg-white text-nivel-4s rounded-lg font-semibold hover:bg-neutral-100">← Módulo 9</a> <a href="nivel-4s-modulo-11.html" class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:opacity-90">Módulo 11 →</a> </div> </div> </div> </section> <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="grid md:grid-cols-3 gap-8"> <div> <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3> <p class="text-sm">Formacao completa para dominar a nova era da IA</p> </div> <div> <h4 class="font-semibold text-white mb-4">Niveis</h4> <ul class="space-y-2 text-sm"> <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li> <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li> <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li> <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li> </ul> </div> <div> <h4 class="font-semibold text-white mb-4">Links</h4> <ul class="space-y-2 text-sm"> <li><a href="../index.html" class="hover:text-white">Inicio</a></li> <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Voltar ao Nivel 4S</a></li> </ul> </div> </div> <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm"> <p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p> </div> </div> </footer> <script src="../js/app.js"></script> <script> // Initialize syntax highlighting
     document.addEventListener('DOMContentLoaded', (event) => {
       document.querySelectorAll('pre code').forEach((block) => {
         hljs.highlightBlock(block);
       });
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>

@@ -1,17 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 1: A Nova Arquitetura da IA em 2026 | FEI Nível 4S</title>
-  <meta name="description" content="Estado da Arte 2026">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tailwind Config -->
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="scroll-smooth"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 1: A Nova Arquitetura da IA em 2026 | FEI Nível 4S</title> <meta name="description" content="Estado da Arte 2026"> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -23,159 +41,7 @@
           },
         }
       }
-    }
-  </script>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Highlight.js for syntax highlighting -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
-
-  <style>
-    * {
-      transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
-    }
-    .preload * {
-      transition: none !important;
-    }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100">
-
-  <!-- Navigation -->
-  <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <div class="flex items-center">
-          <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-4s bg-clip-text text-transparent">
-            FEI - Engenharia de Intencao
-          </a>
-        </div>
-        <div class="hidden md:flex items-center space-x-8">
-          <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Inicio</a>
-          <a href="../niveis/nivel-4s.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Nivel 4S</a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Breadcrumb -->
-  <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <nav class="flex text-sm" aria-label="Breadcrumb">
-        <a href="../index.html" class="text-nivel-4s hover:text-orange-700">Inicio</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <a href="../niveis/nivel-4s.html" class="text-nivel-4s hover:text-orange-700">Nivel 4S</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <span class="text-neutral-600 dark:text-neutral-400">Modulo 1</span>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-r from-nivel-4s to-orange-600 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
-      <div class="flex items-center gap-4 mb-4">
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Modulo 1
-        </span>
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Nivel 4S - Sistemas Intencionais 2026
-        </span>
-        <span class="inline-block px-4 py-2 bg-white/30 rounded-full text-sm font-semibold">
-          Estado da Arte 2026
-        </span>
-      </div>
-      <h1 class="text-4xl lg:text-5xl font-bold mb-4">
-        A Nova Arquitetura da IA em 2026
-      </h1>
-      <p class="text-xl text-white/90">
-        Estado da Arte 2026
-      </p>
-    </div>
-  </section>
-
-  <!-- Content -->
-  <section class="py-12 bg-neutral-50 dark:bg-neutral-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <!-- Download Button -->
-      <div class="flex justify-end mb-6">
-        <a href="../downloads/nivel-4s-modulo-1.md" download class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:bg-orange-600 inline-flex items-center gap-2">
-          <span>Download MD</span>
-        </a>
-      </div>
-
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Nível 4S - Sistemas Intencionais 2026
-        </h2>
-        <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Estado da Arte 2026</p>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          A Grande Mudança de 2025-2026
-        </h2>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-4">2026 marca a <strong>ruptura definitiva</strong> na forma como entendemos inteligência artificial. Nêo falamos mais de modelos que "respondem bem" - falamos de <strong>sistemas que pensam, planejam e executam ao longo de semanas ou meses</strong>.</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">A Engenharia de Intençêo evolui para algo maior:</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Engenharia de Sistemas Intencionais Autônomos (ESIA)</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">A disciplina que projeta, instrui e governa redes de agentes com propósito de longo prazo, memória persistente e capacidade de evoluçêo autônoma.</p>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Como a IA Atual Funciona (2025-2026)
-        </h2>
-        <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">1. Raciocínio Contínuo</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">A IA nêo apenas responde - ela <strong>pensa antes de agir</strong>. Modelos modernos processam internamente cenários, avaliam opções e validam lógica antes de apresentar resultados.</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Exemplo Prático:</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+    } </script> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"> <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script> <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script> <style>*{transition:background-color .2s ease-in-out,border-color .2s ease-in-out,color .2s ease-in-out}.preload *{transition:none!important}body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100"> <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-16"> <div class="flex items-center"> <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-4s bg-clip-text text-transparent"> FEI - Engenharia de Intencao </a> </div> <div class="hidden md:flex items-center space-x-8"> <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Inicio</a> <a href="../niveis/nivel-4s.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Nivel 4S</a> <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <nav class="flex text-sm" aria-label="Breadcrumb"> <a href="../index.html" class="text-nivel-4s hover:text-orange-700">Inicio</a> <span class="mx-2 text-neutral-400">/</span> <a href="../niveis/nivel-4s.html" class="text-nivel-4s hover:text-orange-700">Nivel 4S</a> <span class="mx-2 text-neutral-400">/</span> <span class="text-neutral-600 dark:text-neutral-400">Modulo 1</span> </nav> </div> </div> <section class="bg-gradient-to-r from-nivel-4s to-orange-600 py-16"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white"> <div class="flex items-center gap-4 mb-4"> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold"> Modulo 1 </span> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold"> Nivel 4S - Sistemas Intencionais 2026 </span> <span class="inline-block px-4 py-2 bg-white/30 rounded-full text-sm font-semibold"> Estado da Arte 2026 </span> </div> <h1 class="text-4xl lg:text-5xl font-bold mb-4"> A Nova Arquitetura da IA em 2026 </h1> <p class="text-xl text-white/90"> Estado da Arte 2026 </p> </div> </section> <section class="py-12 bg-neutral-50 dark:bg-neutral-900"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-end mb-6"> <a href="../downloads/nivel-4s-modulo-1.md" download class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:bg-orange-600 inline-flex items-center gap-2"> <span>Download MD</span> </a> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Nível 4S - Sistemas Intencionais 2026 </h2> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Estado da Arte 2026</p> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> A Grande Mudança de 2025-2026 </h2> <p class="text-neutral-700 dark:text-neutral-300 mb-4">2026 marca a <strong>ruptura definitiva</strong> na forma como entendemos inteligência artificial. Não falamos mais de modelos que "respondem bem" - falamos de <strong>sistemas que pensam, planejam e executam ao longo de semanas ou meses</strong>.</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">A Engenharia de Intenção evolui para algo maior:</p> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Engenharia de Sistemas Intencionais Autônomos (ESIA)</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">A disciplina que projeta, instrui e governa redes de agentes com propósito de longo prazo, memória persistente e capacidade de evolução autônoma.</p> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Como a IA Atual Funciona (2025-2026) </h2> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">1. Raciocínio Contínuo</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">A IA não apenas responde - ela <strong>pensa antes de agir</strong>. Modelos modernos processam internamente cenários, avaliam opções e validam lógica antes de apresentar resultados.</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Exemplo Prático:</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass
 from typing import List, Dict, Optional
 from enum import Enum
@@ -223,25 +89,25 @@ class SistemaRaciocinioContinuo:
         &quot;&quot;&quot;Gera múltiplas opções baseado na análise&quot;&quot;&quot;
         opcoes = []
 
-        # Opçêo conservadora
+        # Opção conservadora
         opcoes.append(Opcao(
             descricao=&quot;Abordagem incremental segura&quot;,
-            vantagens=[&quot;Baixo risco&quot;, &quot;Validaçêo contínua&quot;, &quot;Fácil rollback&quot;],
+            vantagens=[&quot;Baixo risco&quot;, &quot;Validação contínua&quot;, &quot;Fácil rollback&quot;],
             desvantagens=[&quot;Mais lento&quot;, &quot;Pode perder momentum&quot;],
             impacto_estimado=0.6,
             riscos=[&quot;Competidor pode nos ultrapassar&quot;]
         ))
 
-        # Opçêo agressiva
+        # Opção agressiva
         opcoes.append(Opcao(
-            descricao=&quot;Implementaçêo rápida completa&quot;,
+            descricao=&quot;Implementação rápida completa&quot;,
             vantagens=[&quot;Rápido time-to-market&quot;, &quot;Vantagem competitiva&quot;],
-            desvantagens=[&quot;Alto risco&quot;, &quot;Difícil correçêo&quot;],
+            desvantagens=[&quot;Alto risco&quot;, &quot;Difícil correção&quot;],
             impacto_estimado=0.9,
             riscos=[&quot;Falhas podem ser críticas&quot;, &quot;Custo alto se errar&quot;]
         ))
 
-        # Opçêo balanceada
+        # Opção balanceada
         opcoes.append(Opcao(
             descricao=&quot;MVP com iterações rápidas&quot;,
             vantagens=[&quot;Balanço risco/velocidade&quot;, &quot;Feedback contínuo&quot;],
@@ -258,7 +124,7 @@ class SistemaRaciocinioContinuo:
         return opcoes
 
     def avaliar_cenarios(self, opcoes: List[Opcao], contexto: Dict) -&gt; Dict:
-        &quot;&quot;&quot;Avalia cada opçêo em diferentes cenários&quot;&quot;&quot;
+        &quot;&quot;&quot;Avalia cada opção em diferentes cenários&quot;&quot;&quot;
         avaliacoes = {}
 
         for i, opcao in enumerate(opcoes):
@@ -288,7 +154,7 @@ class SistemaRaciocinioContinuo:
         return avaliacoes
 
     def validar_logica(self, opcao: Opcao, contexto: Dict) -&gt; bool:
-        &quot;&quot;&quot;Valida se a decisêo faz sentido logicamente&quot;&quot;&quot;
+        &quot;&quot;&quot;Valida se a decisão faz sentido logicamente&quot;&quot;&quot;
         checks = []
 
         # Check 1: Recursos suficientes?
@@ -329,7 +195,7 @@ class SistemaRaciocinioContinuo:
         # 3. Avalia cenários
         avaliacoes = self.avaliar_cenarios(opcoes, contexto)
 
-        # 4. Seleciona melhor opçêo
+        # 4. Seleciona melhor opção
         melhor = max(
             avaliacoes.items(),
             key=lambda x: x[1][&quot;score_final&quot;]
@@ -365,32 +231,26 @@ contexto = {
     &quot;recursos&quot;: {&quot;equipe&quot;: 5, &quot;tempo&quot;: &quot;curto&quot;, &quot;budget&quot;: &quot;medio&quot;},
     &quot;restricoes&quot;: [&quot;Qualidade mínima&quot;, &quot;Compliance LGPD&quot;],
     &quot;prazo&quot;: &quot;3 meses&quot;,
-    &quot;criterios_sucesso&quot;: [&quot;NPS &gt; 8&quot;, &quot;Conversêo &gt; 5%&quot;, &quot;Zero bugs críticos&quot;]
+    &quot;criterios_sucesso&quot;: [&quot;NPS &gt; 8&quot;, &quot;Conversão &gt; 5%&quot;, &quot;Zero bugs críticos&quot;]
 }
 
 decisao = sistema.decidir(problema, contexto)
 
-print(&quot;DECISêO FINAL:&quot;)
-print(f&quot;Opçêo: {decisao['opcao_escolhida']}&quot;)
+print(&quot;DECISão FINAL:&quot;)
+print(f&quot;Opção: {decisao['opcao_escolhida']}&quot;)
 print(f&quot;Score: {decisao['score']:.2f}&quot;)
-print(f&quot;Validaçêo: {'✅' if decisao['validacao_logica'] else '❌'}&quot;)
+print(f&quot;Validação: {'✅' if decisao['validacao_logica'] else '❌'}&quot;)
 print(f&quot;Justificativa: {decisao['justificativa']}&quot;)
 print(f&quot;\nO sistema pensou em {decisao['passos_raciocinio']} passos antes de decidir&quot;)
-</code></pre>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Saída:</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
-DECISêO FINAL:
-Opçêo: MVP com iterações rápidas
+</code></pre> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Saída:</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+DECISão FINAL:
+Opção: MVP com iterações rápidas
 Score: 0.78
-Validaçêo: ✅
+Validação: ✅
 Justificativa: Melhor balanço entre impacto (0.75) e riscos (1 identificados)
 
 O sistema pensou em 5 passos antes de decidir
-</code></pre>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">2. Memória Persistente</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Sistemas modernos <strong>lembram de você</strong>. Suas preferências, estilo de trabalho, projetos em andamento e aprendizados ao longo do tempo.</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Implementaçêo Completa:</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+</code></pre> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">2. Memória Persistente</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Sistemas modernos <strong>lembram de você</strong>. Suas preferências, estilo de trabalho, projetos em andamento e aprendizados ao longo do tempo.</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Implementação Completa:</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from datetime import datetime
 from typing import Dict, List, Any
 import json
@@ -407,7 +267,7 @@ class MemoriaPersistente:
         self.contexto_sessao: Dict = {}
 
     def registrar_interacao(self, tipo: str, conteudo: str, feedback: str = None):
-        &quot;&quot;&quot;Registra cada interaçêo para aprendizado&quot;&quot;&quot;
+        &quot;&quot;&quot;Registra cada interação para aprendizado&quot;&quot;&quot;
         interacao = {
             &quot;timestamp&quot;: datetime.now().isoformat(),
             &quot;tipo&quot;: tipo,
@@ -565,10 +425,7 @@ formato_preferido = memoria.inferir_preferencia_dominante(&quot;formato_conteudo
 print(f&quot;\n🎯 Sistema ajusta automaticamente:&quot;)
 print(f&quot;   Tom: {tom_preferido}&quot;)
 print(f&quot;   Formato: {formato_preferido}&quot;)
-</code></pre>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">3. Delegaçêo Interna</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Um sistema pode criar <strong>sub-agentes especializados</strong> para diferentes partes de um problema complexo, coordenando o trabalho entre eles.</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+</code></pre> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">3. Delegação Interna</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Um sistema pode criar <strong>sub-agentes especializados</strong> para diferentes partes de um problema complexo, coordenando o trabalho entre eles.</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from typing import Protocol, List
 from abc import ABC, abstractmethod
 
@@ -614,7 +471,7 @@ class AgenteEstruturador(AgenteEspecializado):
         pesquisa = input_data[&quot;pesquisa&quot;]
 
         estrutura = {
-            &quot;introducao&quot;: &quot;Contextualizaçêo do tema&quot;,
+            &quot;introducao&quot;: &quot;Contextualização do tema&quot;,
             &quot;fundamentos&quot;: &quot;Conceitos básicos&quot;,
             &quot;implementacao&quot;: &quot;Como aplicar na prática&quot;,
             &quot;casos_estudo&quot;: &quot;Exemplos reais&quot;,
@@ -671,7 +528,7 @@ class OrquestradorAgentes:
 
         for nome_agente, transformacao in pipeline:
             if nome_agente not in self.agentes:
-                raise ValueError(f&quot;Agente {nome_agente} nêo registrado&quot;)
+                raise ValueError(f&quot;Agente {nome_agente} não registrado&quot;)
 
             agente = self.agentes[nome_agente]
 
@@ -685,7 +542,7 @@ class OrquestradorAgentes:
             if not agente.validar_resultado(resultado):
                 raise ValueError(f&quot;Resultado do agente {nome_agente} inválido&quot;)
 
-            # Registra execuçêo
+            # Registra execução
             self.historico_execucoes.append({
                 &quot;agente&quot;: nome_agente,
                 &quot;input&quot;: input_agente,
@@ -698,7 +555,7 @@ class OrquestradorAgentes:
         return resultado_atual
 
 
-# Exemplo completo de delegaçêo
+# Exemplo completo de delegação
 orquestrador = OrquestradorAgentes()
 
 # Registra agentes especializados
@@ -721,15 +578,12 @@ input_inicial = {
 
 resultado_final = orquestrador.executar_pipeline(pipeline, input_inicial)
 
-print(&quot;PIPELINE DE DELEGAÇêO EXECUTADO:&quot;)
+print(&quot;PIPELINE DE DELEGAÇão EXECUTADO:&quot;)
 print(f&quot;✅ Pesquisa: {resultado_final['fontes_encontradas']}&quot;)
 print(f&quot;✅ Estrutura: {resultado_final['total_secoes']} seções&quot;)
 print(f&quot;✅ Conteúdo: {resultado_final['total_palavras']} palavras&quot;)
 print(f&quot;\nTotal de agentes utilizados: {len(orquestrador.historico_execucoes)}&quot;)
-</code></pre>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">4. Autocorreçêo Pré-Saída</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Antes de entregar qualquer resultado, o sistema <strong>valida a própria saída</strong>, verifica consistência, qualidade e alinhamento com o objetivo.</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+</code></pre> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">4. Autocorreção Pré-Saída</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Antes de entregar qualquer resultado, o sistema <strong>valida a própria saída</strong>, verifica consistência, qualidade e alinhamento com o objetivo.</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass
 from typing import List, Callable
 
@@ -748,7 +602,7 @@ class SistemaAutocorrecao:
         self.tentativas_correcao = 3
 
     def adicionar_regra(self, regra: RegraValidacao):
-        &quot;&quot;&quot;Adiciona regra de validaçêo&quot;&quot;&quot;
+        &quot;&quot;&quot;Adiciona regra de validação&quot;&quot;&quot;
         self.regras.append(regra)
 
     def validar(self, conteudo: Dict) -&gt; tuple[bool, List[str]]:
@@ -786,7 +640,7 @@ class SistemaAutocorrecao:
         return conteudo_corrigido
 
     def processar_com_validacao(self, conteudo: Dict) -&gt; Dict:
-        &quot;&quot;&quot;Processa com validaçêo e autocorreçêo&quot;&quot;&quot;
+        &quot;&quot;&quot;Processa com validação e autocorreção&quot;&quot;&quot;
         tentativa = 0
         conteudo_atual = conteudo
 
@@ -827,7 +681,7 @@ class SistemaAutocorrecao:
 # Exemplo de uso
 sistema = SistemaAutocorrecao()
 
-# Define regras de validaçêo
+# Define regras de validação
 sistema.adicionar_regra(RegraValidacao(
     nome=&quot;Tamanho Mínimo&quot;,
     descricao=&quot;Conteúdo deve ter pelo menos 500 palavras&quot;,
@@ -866,15 +720,12 @@ conteudo_inicial = {
 resultado = sistema.processar_com_validacao(conteudo_inicial)
 
 print(f&quot;STATUS: {resultado['status']}&quot;)
-print(f&quot;Tentativas de correçêo: {resultado['tentativas']}&quot;)
+print(f&quot;Tentativas de correção: {resultado['tentativas']}&quot;)
 if resultado['status'] == &quot;aprovado&quot;:
     print(&quot;✅ Conteúdo validado e aprovado!&quot;)
     print(f&quot;Tags adicionadas: {resultado['conteudo'].get('tags', [])}&quot;)
     print(f&quot;Seções: {resultado['conteudo'].get('secoes', [])}&quot;)
-</code></pre>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">5. Planejamento de Longo Prazo</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Sistemas conseguem <strong>manter objetivos ao longo de semanas ou meses</strong>, ajustando estratégias conforme o contexto evolui.</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+</code></pre> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">5. Planejamento de Longo Prazo</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Sistemas conseguem <strong>manter objetivos ao longo de semanas ou meses</strong>, ajustando estratégias conforme o contexto evolui.</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from datetime import datetime, timedelta
 from enum import Enum
 
@@ -1046,27 +897,14 @@ if ajustes:
     for ajuste in ajustes:
         print(f&quot;  - Meta {ajuste['meta_id']}: {ajuste['acao']}&quot;)
         print(f&quot;    Motivo: {ajuste['motivo']}&quot;)
-</code></pre>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          A Grande Mudança: Do Comando para a Intençêo
-        </h2>
-        <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">ANTES (2020-2023): Modelo de Comando</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">"O que você quer agora?"</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+</code></pre> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> A Grande Mudança: Do Comando para a Intenção </h2> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">ANTES (2020-2023): Modelo de Comando</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">"O que você quer agora?"</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 Usuário: &quot;Escreva um post sobre IA&quot;
 IA: [Escreve post]
 Usuário: &quot;Agora crie uma imagem&quot;
 IA: [Cria imagem]
 Usuário: &quot;Publique no Instagram&quot;
 IA: [Publica]
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Problema:</strong> Você precisa gerenciar cada etapa manualmente.</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">AGORA (2025-2026): Modelo de Intençêo</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">"O que você quer construir nas próximas semanas?"</p>
-<pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+</code></pre> <p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Problema:</strong> Você precisa gerenciar cada etapa manualmente.</p> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">AGORA (2025-2026): Modelo de Intenção</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">"O que você quer construir nas próximas semanas?"</p> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 Usuário: &quot;Mantenha minha presença ativa no Instagram com conteúdo de IA, 3x por semana, alinhado com minha marca.&quot;
 
 Sistema:
@@ -1077,84 +915,50 @@ Sistema:
 - Agenda publicações
 - Monitora performance
 - Ajusta estratégia baseado em resultados
-</code></pre>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Revoluçêo:</strong> Você define o objetivo, o sistema gerencia o processo completo.</p>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Conclusêo
-        </h2>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-4">Você entendeu a revoluçêo de 2026: IA deixou de ser ferramenta de resposta para se tornar sistema de execuçêo intencional autônoma.</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">O que você dominou:</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ As 6 capacidades fundamentais da IA moderna (raciocínio, memória, delegaçêo, autocorreçêo, planejamento, especializaçêo)</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Raciocínio contínuo com código Python funcional</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Memória persistente que aprende sobre o usuário</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Delegaçêo interna com orquestraçêo de agentes</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Autocorreçêo pré-saída com sistema de validaçêo</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Planejamento de longo prazo adaptativo</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ A mudança de modelo de comando para modelo de intençêo</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Como funciona a execuçêo baseada em intençêo composta</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Por que 2026 marca uma ruptura definitiva na IA</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Próximo módulo:</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">No Módulo 2, você vai aprender o conceito completo de <strong>Sistemas Intencionais</strong>: estruturas que vêo além de agentes isolados, operando com missêo de longo prazo, evoluçêo própria e autonomia supervisionada.</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">© 2025 FEI - Formaçêo em Engenharia de Intençêo</p>
-      </div>
-
-      <!-- Conclusao -->
-      <div class="bg-gradient-to-r from-nivel-4s to-orange-600 text-white rounded-xl p-8">
-        <h2 class="text-3xl font-bold mb-4">Conclusao do Modulo</h2>
-        <p class="text-lg mb-6">
-          Voce dominou os conceitos essenciais de A Nova Arquitetura da IA em 2026 no contexto de sistemas autonomos 2026.
-        </p>
-        <div class="flex gap-4">
-          <a href="../niveis/nivel-4s.html" class="px-6 py-3 bg-white text-nivel-4s rounded-lg font-semibold hover:bg-neutral-100">← Voltar ao Nível 4S</a>
-          <a href="nivel-4s-modulo-2.html" class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:opacity-90">Módulo 2 →</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-3 gap-8">
-        <div>
-          <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3>
-          <p class="text-sm">Formacao completa para dominar a nova era da IA</p>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Niveis</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li>
-            <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li>
-            <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li>
-            <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Links</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../index.html" class="hover:text-white">Inicio</a></li>
-            <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Voltar ao Nivel 4S</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm">
-        <p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../js/app.js"></script>
-  <script>
-    // Initialize syntax highlighting
+</code></pre> <p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>Revolução:</strong> Você define o objetivo, o sistema gerencia o processo completo.</p> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Conclusão </h2> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Você entendeu a revolução de 2026: IA deixou de ser ferramenta de resposta para se tornar sistema de execução intencional autônoma.</p> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">O que você dominou:</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ As 6 capacidades fundamentais da IA moderna (raciocínio, memória, delegação, autocorreção, planejamento, especialização)</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Raciocínio contínuo com código Python funcional</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Memória persistente que aprende sobre o usuário</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Delegação interna com orquestração de agentes</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Autocorreção pré-saída com sistema de validação</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Planejamento de longo prazo adaptativo</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ A mudança de modelo de comando para modelo de intenção</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Como funciona a execução baseada em intenção composta</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ Por que 2026 marca uma ruptura definitiva na IA</p> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Próximo módulo:</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">No Módulo 2, você vai aprender o conceito completo de <strong>Sistemas Intencionais</strong>: estruturas que vão além de agentes isolados, operando com missão de longo prazo, evolução própria e autonomia supervisionada.</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">© 2025 FEI - Formação em Engenharia de Intenção</p> </div> <div class="bg-gradient-to-r from-nivel-4s to-orange-600 text-white rounded-xl p-8"> <h2 class="text-3xl font-bold mb-4">Conclusao do Modulo</h2> <p class="text-lg mb-6"> Voce dominou os conceitos essenciais de A Nova Arquitetura da IA em 2026 no contexto de sistemas autonomos 2026. </p> <div class="flex gap-4"> <a href="../niveis/nivel-4s.html" class="px-6 py-3 bg-white text-nivel-4s rounded-lg font-semibold hover:bg-neutral-100">← Voltar ao Nível 4S</a> <a href="nivel-4s-modulo-2.html" class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:opacity-90">Módulo 2 →</a> </div> </div> </div> </section> <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="grid md:grid-cols-3 gap-8"> <div> <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3> <p class="text-sm">Formacao completa para dominar a nova era da IA</p> </div> <div> <h4 class="font-semibold text-white mb-4">Niveis</h4> <ul class="space-y-2 text-sm"> <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li> <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li> <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li> <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li> </ul> </div> <div> <h4 class="font-semibold text-white mb-4">Links</h4> <ul class="space-y-2 text-sm"> <li><a href="../index.html" class="hover:text-white">Inicio</a></li> <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Voltar ao Nivel 4S</a></li> </ul> </div> </div> <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm"> <p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p> </div> </div> </footer> <script src="../js/app.js"></script> <script> // Initialize syntax highlighting
     document.addEventListener('DOMContentLoaded', (event) => {
       document.querySelectorAll('pre code').forEach((block) => {
         hljs.highlightBlock(block);
       });
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>

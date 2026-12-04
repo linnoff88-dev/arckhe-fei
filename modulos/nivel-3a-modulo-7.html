@@ -1,340 +1,139 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 7: Boas Práticas e Segurança | FEI Nível 3A</title>
-  <meta name="description" content="Aprenda a criar sistemas de agentes seguros, confiáveis e éticos">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            'nivel-1': '#3B82F6',
-            'nivel-2': '#9b59b6',
-            'nivel-3a': '#10B981',
-            'nivel-4s': '#6C67BD',
-          },
+<!DOCTYPE html><html lang="pt-BR" class="scroll-smooth"><head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
         }
-      }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
     }
-  </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    * {
-      transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
-    }
-    .preload * {
-      transition: none !important;
-    }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-  
+  })(); </script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Módulo 7: Boas Práticas e Segurança | FEI Nível 3A</title><meta name="description" content="Aprenda a criar sistemas de agentes seguros, confiáveis e éticos"><script src="https://cdn.tailwindcss.com"></script><script>
+tailwind.config = {
+darkMode: 'class',
+theme: {
+extend: {
+colors: {
+'nivel-1': '#3B82F6',
+'nivel-2': '#9b59b6',
+'nivel-3a': '#10B981',
+'nivel-4s': '#6C67BD',
+},
+}
+}
+}
+</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"><style>
+* {
+transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
+}
+.preload * {
+transition: none !important;
+}
+body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
 /* === ARCKHÉ Responsive === */
 @media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
+body { font-size: 15px; }
+.wrap, .container, .maxw { padding: 0 1rem; }
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.4rem; }
+h3 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.nav, .menu { flex-wrap: wrap; }
+.btn, .cta { width: 100%; text-align: center; }
+.hero, .banner { padding: 2rem 1rem; }
+table { display: block; overflow-x: auto; }
+pre { font-size: 0.8rem; overflow-x: auto; }
+img, video { max-width: 100%; height: auto; }
 }
 @media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
+body { font-size: 14px; }
+h1 { font-size: 1.5rem; }
+h2 { font-size: 1.2rem; }
+.grid, .cols { grid-template-columns: 1fr; }
+.btn, .cta { padding: 0.7rem 1rem; }
 }
 @media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
+.wrap, .container { max-width: 1100px; margin: 0 auto; }
 }
 /* Viewport meta (se não existir) */
 
-</style>
-</head>
-<body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100">
-  <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <div class="flex items-center">
-          <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-3a bg-clip-text text-transparent">
-            FEI - Engenharia de Intencao
-          </a>
-        </div>
-        <div class="hidden md:flex items-center space-x-8">
-          <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-3a">Inicio</a>
-          <a href="../niveis/nivel-3a.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-3a">Nivel 3A</a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <nav class="flex text-sm" aria-label="Breadcrumb">
-        <a href="../index.html" class="text-nivel-3a hover:text-green-700">Inicio</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <a href="../niveis/nivel-3a.html" class="text-nivel-3a hover:text-green-700">Nivel 3A</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <span class="text-neutral-600 dark:text-neutral-400">Modulo 7</span>
-      </nav>
-    </div>
-  </div>
-
-  <section class="bg-gradient-to-r from-nivel-3a to-green-600 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
-      <div class="flex items-center gap-4 mb-4">
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">Modulo 7</span>
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">Nivel 3A</span>
-      </div>
-      <h1 class="text-4xl lg:text-5xl font-bold mb-4">Boas Praticas e Seguranca</h1>
-      <p class="text-xl text-white/90">Criando sistemas de agentes seguros, confiaveis e eticos</p>
-    </div>
-  </section>
-
-  <section class="py-12 bg-neutral-50 dark:bg-neutral-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-end mb-6">
-        <a href="../downloads/nivel-3a-modulo-7.md" download class="px-6 py-3 bg-nivel-3a text-white rounded-lg font-semibold hover:bg-green-600">Download MD</a>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold mb-4">Introducao</h2>
-        <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4">
-          Agentes autonomos sao poderosos, mas <strong>com grande poder vem grande responsabilidade</strong>. Este modulo ensina como criar sistemas seguros, confiaveis e eticos.
-        </p>
-        <div class="bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 p-6 rounded-lg">
-          <h3 class="font-bold text-red-600 mb-2">Alerta Importante</h3>
-          <p class="text-neutral-700 dark:text-neutral-300">Sistemas mal projetados podem tomar decisoes prejudiciais, gastar recursos desnecessariamente ou violar principios eticos. Seguranca e qualidade nao sao opcionais.</p>
-        </div>
-      </div>
-
-      <div class="grid md:grid-cols-5 gap-4 mb-8">
-        <div class="bg-nivel-3a text-white p-6 rounded-xl text-center">
-          <div class="text-3xl font-bold mb-2">1</div>
-          <div class="font-semibold">Controle de Intencao</div>
-        </div>
-        <div class="bg-blue-500 text-white p-6 rounded-xl text-center">
-          <div class="text-3xl font-bold mb-2">2</div>
-          <div class="font-semibold">Verificacao de Coerencia</div>
-        </div>
-        <div class="bg-purple-500 text-white p-6 rounded-xl text-center">
-          <div class="text-3xl font-bold mb-2">3</div>
-          <div class="font-semibold">Supervisao Humana</div>
-        </div>
-        <div class="bg-orange-500 text-white p-6 rounded-xl text-center">
-          <div class="text-3xl font-bold mb-2">4</div>
-          <div class="font-semibold">Limitacao de Escopo</div>
-        </div>
-        <div class="bg-red-500 text-white p-6 rounded-xl text-center">
-          <div class="text-3xl font-bold mb-2">5</div>
-          <div class="font-semibold">Criterios de Parada</div>
-        </div>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold mb-6">1. Controle de Intencao</h2>
-        <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6">
-          Agentes podem interpretar instrucoes de forma nao intencional. Intencao explicita e fundamental.
-        </p>
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="bg-red-50 dark:bg-red-900/20 p-6 rounded-lg border-l-4 border-red-500">
-            <h3 class="font-bold text-red-600 mb-3">Ruim (Vago)</h3>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300">"Aumente as vendas"</p>
-            <p class="text-xs mt-2 text-neutral-600 dark:text-neutral-400">Problema: Nao define como, quando ou limites eticos</p>
-          </div>
-          <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg border-l-4 border-nivel-3a">
-            <h3 class="font-bold text-nivel-3a mb-3">Bom (Especifico)</h3>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300">"Aumente vendas em 20% nos proximos 3 meses atraves de marketing de conteudo etico, sem taticas agressivas"</p>
-            <p class="text-xs mt-2 text-nivel-600 dark:text-neutral-400">Define: objetivo, prazo, metodo e limites</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold mb-6">2. Niveis de Supervisao Humana</h2>
-        <div class="space-y-4">
-          <div class="border-l-4 border-nivel-3a pl-6 bg-nivel-3a/10 p-4 rounded-r-lg">
-            <h3 class="font-bold mb-2">Nivel 1: Automacao Total</h3>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2">Agente decide e executa sem intervencao</p>
-            <p class="text-xs text-neutral-600 dark:text-neutral-400"><strong>Use quando:</strong> Tarefas repetitivas, baixo risco, bem testadas</p>
-          </div>
-          <div class="border-l-4 border-blue-500 pl-6 bg-blue-50 dark:bg-blue-900/20 p-4 rounded-r-lg">
-            <h3 class="font-bold mb-2">Nivel 2: Aprovacao Antes de Executar</h3>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2">Agente propoe, humano aprova, agente executa</p>
-            <p class="text-xs text-neutral-600 dark:text-neutral-400"><strong>Use quando:</strong> Decisoes importantes, medio risco</p>
-          </div>
-          <div class="border-l-4 border-purple-500 pl-6 bg-purple-50 dark:bg-purple-900/20 p-4 rounded-r-lg">
-            <h3 class="font-bold mb-2">Nivel 3: Humano no Loop</h3>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2">Agente consulta humano em pontos criticos</p>
-            <p class="text-xs text-neutral-600 dark:text-neutral-400"><strong>Use quando:</strong> Decisoes complexas, alto risco</p>
-          </div>
-          <div class="border-l-4 border-orange-500 pl-6 bg-orange-50 dark:bg-orange-900/20 p-4 rounded-r-lg">
-            <h3 class="font-bold mb-2">Nivel 4: Humano Supervisionando</h3>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2">Agente age, humano monitora e pode intervir</p>
-            <p class="text-xs text-neutral-600 dark:text-neutral-400"><strong>Use quando:</strong> Processos continuos que precisam vigilancia</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold mb-6">3. Criterios de Parada</h2>
-        <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6">
-          Agentes em loops precisam saber <strong>quando parar</strong> para evitar desperdicio de recursos.
-        </p>
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="bg-nivel-3a/10 p-4 rounded-lg">
-            <h3 class="font-bold text-nivel-3a mb-2">Baseado em Qualidade</h3>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300">Para quando atinge nivel satisfatorio</p>
-            <code class="text-xs">Score >= 8/10</code>
-          </div>
-          <div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg">
-            <h3 class="font-bold text-blue-600 mb-2">Baseado em Tempo</h3>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300">Para apos tempo limite</p>
-            <code class="text-xs">Timeout: 30min</code>
-          </div>
-          <div class="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-lg">
-            <h3 class="font-bold text-purple-600 mb-2">Baseado em Iteracoes</h3>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300">Para apos N tentativas</p>
-            <code class="text-xs">Max: 5 iteracoes</code>
-          </div>
-          <div class="bg-orange-50 dark:bg-orange-900/20 p-4 rounded-lg">
-            <h3 class="font-bold text-orange-600 mb-2">Baseado em Custo</h3>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300">Para ao atingir limite financeiro</p>
-            <code class="text-xs">Max: $10 API</code>
-          </div>
-          <div class="bg-pink-50 dark:bg-pink-900/20 p-4 rounded-lg">
-            <h3 class="font-bold text-pink-600 mb-2">Baseado em Convergencia</h3>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300">Para quando melhoria e insignificante</p>
-            <code class="text-xs">Melhoria < 2%</code>
-          </div>
-          <div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg">
-            <h3 class="font-bold text-green-600 mb-2">Multiplos Criterios</h3>
-            <p class="text-sm text-neutral-700 dark:text-neutral-300">Combina varios criterios</p>
-            <code class="text-xs">Primeiro que ocorrer</code>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold mb-6">Checklist de Seguranca</h2>
-        <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6">
-          Use este checklist antes de colocar qualquer agente em producao:
-        </p>
-        <div class="grid md:grid-cols-2 gap-6">
-          <div class="bg-nivel-3a/10 p-6 rounded-lg">
-            <h3 class="font-bold text-nivel-3a mb-4">Controles Basicos</h3>
-            <div class="space-y-2 text-sm">
-              <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Intencao claramente definida</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Limites explicitos documentados</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Criterios de parada configurados</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Nivel de supervisao definido</label>
-            </div>
-          </div>
-          <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg">
-            <h3 class="font-bold text-blue-600 mb-4">Seguranca</h3>
-            <div class="space-y-2 text-sm">
-              <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Acessos minimos necessarios</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Dados sensiveis protegidos</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Acoes registradas (audit trail)</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Backup e rollback disponiveis</label>
-            </div>
-          </div>
-          <div class="bg-purple-50 dark:bg-purple-900/20 p-6 rounded-lg">
-            <h3 class="font-bold text-purple-600 mb-4">Qualidade</h3>
-            <div class="space-y-2 text-sm">
-              <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Protocolos de validacao implementados</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Testes em ambiente seguro</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Casos extremos considerados</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Plano de contencao existe</label>
-            </div>
-          </div>
-          <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg">
-            <h3 class="font-bold text-green-600 mb-4">Etica</h3>
-            <div class="space-y-2 text-sm">
-              <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Nao viola normas eticas</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Decisoes sao explicaveis</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Feedback de usuarios existe</label>
-              <label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Revisao periodica estabelecida</label>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-gradient-to-r from-nivel-3a to-green-600 text-white rounded-xl p-8">
-        <h2 class="text-3xl font-bold mb-4">Parabens! Nivel 3A Completo</h2>
-        <p class="text-lg mb-6">Voce dominou os fundamentos de Agentes e Sistemas Autonomos com Engenharia de Intencao.</p>
-        <div class="bg-white/10 backdrop-blur p-6 rounded-lg mb-6">
-          <h3 class="font-bold text-xl mb-2">Voce agora sabe:</h3>
-          <ul class="space-y-2">
-            <li>Criar agentes especializados profissionais</li>
-            <li>Organizar sistemas multiagentes complexos</li>
-            <li>Implementar projetos reais e aplicaveis</li>
-            <li>Garantir seguranca e qualidade</li>
-            <li>Aplicar boas praticas e etica</li>
-          </ul>
-        </div>
-        <div class="flex gap-4">
-          <a href="nivel-3a-modulo-6.html" class="px-6 py-3 bg-neutral-200 dark:bg-neutral-700 rounded-lg font-semibold">
-            ← Módulo 6
-          </a>
-          <a href="../niveis/nivel-3a.html" class="px-6 py-3 bg-nivel-3a text-white rounded-lg font-semibold">
-            Voltar ao Nível 3A →
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-3 gap-8">
-        <div>
-          <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3>
-          <p class="text-sm">Formacao completa para dominar a nova era da IA</p>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Niveis</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li>
-            <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li>
-            <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li>
-            <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Links</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../index.html" class="hover:text-white">Inicio</a></li>
-            <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Voltar ao Nivel 3A</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm">
-        <p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p>
-      </div>
-    </div>
-  </footer>
-  <script src="../js/app.js"></script>
-</body>
-</html>
+/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style></head><body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100"><nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-between items-center h-16"><div class="flex items-center"><a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-3a bg-clip-text text-transparent">
+FEI - Engenharia de Intencao
+</a></div><div class="hidden md:flex items-center space-x-8"><a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-3a">Inicio</a><a href="../niveis/nivel-3a.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-3a">Nivel 3A</a><button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700"><svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path></svg><svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path></svg></button></div></div></div></nav><div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"><nav class="flex text-sm" aria-label="Breadcrumb"><a href="../index.html" class="text-nivel-3a hover:text-green-700">Inicio</a><span class="mx-2 text-neutral-400">/</span><a href="../niveis/nivel-3a.html" class="text-nivel-3a hover:text-green-700">Nivel 3A</a><span class="mx-2 text-neutral-400">/</span><span class="text-neutral-600 dark:text-neutral-400">Modulo 7</span></nav></div></div><section class="bg-gradient-to-r from-nivel-3a to-green-600 py-16"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white"><div class="flex items-center gap-4 mb-4"><span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">Modulo 7</span><span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">Nivel 3A</span></div><h1 class="text-4xl lg:text-5xl font-bold mb-4">Boas Praticas e Seguranca</h1><p class="text-xl text-white/90">Criando sistemas de agentes seguros, confiaveis e eticos</p></div></section><section class="py-12 bg-neutral-50 dark:bg-neutral-900"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex justify-end mb-6"><a href="../downloads/nivel-3a-modulo-7.md" download class="px-6 py-3 bg-nivel-3a text-white rounded-lg font-semibold hover:bg-green-600">Download MD</a></div><div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"><h2 class="text-3xl font-bold mb-4">Introducao</h2><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4">
+Agentes autonomos sao poderosos, mas <strong>com grande poder vem grande responsabilidade</strong>. Este modulo ensina como criar sistemas seguros, confiaveis e eticos.
+</p><div class="bg-red-50 dark:bg-red-900/20 border-l-4 border-red-500 p-6 rounded-lg"><h3 class="font-bold text-red-600 mb-2">Alerta Importante</h3><p class="text-neutral-700 dark:text-neutral-300">Sistemas mal projetados podem tomar decisoes prejudiciais, gastar recursos desnecessariamente ou violar principios eticos. Seguranca e qualidade nao sao opcionais.</p></div></div><div class="grid md:grid-cols-5 gap-4 mb-8"><div class="bg-nivel-3a text-white p-6 rounded-xl text-center"><div class="text-3xl font-bold mb-2">1</div><div class="font-semibold">Controle de Intencao</div></div><div class="bg-blue-500 text-white p-6 rounded-xl text-center"><div class="text-3xl font-bold mb-2">2</div><div class="font-semibold">Verificacao de Coerencia</div></div><div class="bg-purple-500 text-white p-6 rounded-xl text-center"><div class="text-3xl font-bold mb-2">3</div><div class="font-semibold">Supervisao Humana</div></div><div class="bg-orange-500 text-white p-6 rounded-xl text-center"><div class="text-3xl font-bold mb-2">4</div><div class="font-semibold">Limitacao de Escopo</div></div><div class="bg-red-500 text-white p-6 rounded-xl text-center"><div class="text-3xl font-bold mb-2">5</div><div class="font-semibold">Criterios de Parada</div></div></div><div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"><h2 class="text-3xl font-bold mb-6">1. Controle de Intencao</h2><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6">
+Agentes podem interpretar instrucoes de forma nao intencional. Intencao explicita e fundamental.
+</p><div class="grid md:grid-cols-2 gap-6"><div class="bg-red-50 dark:bg-red-900/20 p-6 rounded-lg border-l-4 border-red-500"><h3 class="font-bold text-red-600 mb-3">Ruim (Vago)</h3><p class="text-sm text-neutral-700 dark:text-neutral-300">"Aumente as vendas"</p><p class="text-xs mt-2 text-neutral-600 dark:text-neutral-400">Problema: Nao define como, quando ou limites eticos</p></div><div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg border-l-4 border-nivel-3a"><h3 class="font-bold text-nivel-3a mb-3">Bom (Especifico)</h3><p class="text-sm text-neutral-700 dark:text-neutral-300">"Aumente vendas em 20% nos proximos 3 meses atraves de marketing de conteudo etico, sem taticas agressivas"</p><p class="text-xs mt-2 text-nivel-600 dark:text-neutral-400">Define: objetivo, prazo, metodo e limites</p></div></div></div><div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"><h2 class="text-3xl font-bold mb-6">2. Niveis de Supervisao Humana</h2><div class="space-y-4"><div class="border-l-4 border-nivel-3a pl-6 bg-nivel-3a/10 p-4 rounded-r-lg"><h3 class="font-bold mb-2">Nivel 1: Automacao Total</h3><p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2">Agente decide e executa sem intervencao</p><p class="text-xs text-neutral-600 dark:text-neutral-400"><strong>Use quando:</strong> Tarefas repetitivas, baixo risco, bem testadas</p></div><div class="border-l-4 border-blue-500 pl-6 bg-blue-50 dark:bg-blue-900/20 p-4 rounded-r-lg"><h3 class="font-bold mb-2">Nivel 2: Aprovacao Antes de Executar</h3><p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2">Agente propoe, humano aprova, agente executa</p><p class="text-xs text-neutral-600 dark:text-neutral-400"><strong>Use quando:</strong> Decisoes importantes, medio risco</p></div><div class="border-l-4 border-purple-500 pl-6 bg-purple-50 dark:bg-purple-900/20 p-4 rounded-r-lg"><h3 class="font-bold mb-2">Nivel 3: Humano no Loop</h3><p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2">Agente consulta humano em pontos criticos</p><p class="text-xs text-neutral-600 dark:text-neutral-400"><strong>Use quando:</strong> Decisoes complexas, alto risco</p></div><div class="border-l-4 border-orange-500 pl-6 bg-orange-50 dark:bg-orange-900/20 p-4 rounded-r-lg"><h3 class="font-bold mb-2">Nivel 4: Humano Supervisionando</h3><p class="text-sm text-neutral-700 dark:text-neutral-300 mb-2">Agente age, humano monitora e pode intervir</p><p class="text-xs text-neutral-600 dark:text-neutral-400"><strong>Use quando:</strong> Processos continuos que precisam vigilancia</p></div></div></div><div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"><h2 class="text-3xl font-bold mb-6">3. Criterios de Parada</h2><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6">
+Agentes em loops precisam saber <strong>quando parar</strong> para evitar desperdicio de recursos.
+</p><div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4"><div class="bg-nivel-3a/10 p-4 rounded-lg"><h3 class="font-bold text-nivel-3a mb-2">Baseado em Qualidade</h3><p class="text-sm text-neutral-700 dark:text-neutral-300">Para quando atinge nivel satisfatorio</p><code class="text-xs">Score >= 8/10</code></div><div class="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-lg"><h3 class="font-bold text-blue-600 mb-2">Baseado em Tempo</h3><p class="text-sm text-neutral-700 dark:text-neutral-300">Para apos tempo limite</p><code class="text-xs">Timeout: 30min</code></div><div class="bg-purple-50 dark:bg-purple-900/20 p-4 rounded-lg"><h3 class="font-bold text-purple-600 mb-2">Baseado em Iteracoes</h3><p class="text-sm text-neutral-700 dark:text-neutral-300">Para apos N tentativas</p><code class="text-xs">Max: 5 iteracoes</code></div><div class="bg-orange-50 dark:bg-orange-900/20 p-4 rounded-lg"><h3 class="font-bold text-orange-600 mb-2">Baseado em Custo</h3><p class="text-sm text-neutral-700 dark:text-neutral-300">Para ao atingir limite financeiro</p><code class="text-xs">Max: $10 API</code></div><div class="bg-pink-50 dark:bg-pink-900/20 p-4 rounded-lg"><h3 class="font-bold text-pink-600 mb-2">Baseado em Convergencia</h3><p class="text-sm text-neutral-700 dark:text-neutral-300">Para quando melhoria e insignificante</p><code class="text-xs">Melhoria < 2%</code></div><div class="bg-green-50 dark:bg-green-900/20 p-4 rounded-lg"><h3 class="font-bold text-green-600 mb-2">Multiplos Criterios</h3><p class="text-sm text-neutral-700 dark:text-neutral-300">Combina varios criterios</p><code class="text-xs">Primeiro que ocorrer</code></div></div></div><div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"><h2 class="text-3xl font-bold mb-6">Checklist de Seguranca</h2><p class="text-lg text-neutral-700 dark:text-neutral-300 mb-6">
+Use este checklist antes de colocar qualquer agente em producao:
+</p><div class="grid md:grid-cols-2 gap-6"><div class="bg-nivel-3a/10 p-6 rounded-lg"><h3 class="font-bold text-nivel-3a mb-4">Controles Basicos</h3><div class="space-y-2 text-sm"><label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Intencao claramente definida</label><label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Limites explicitos documentados</label><label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Criterios de parada configurados</label><label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Nivel de supervisao definido</label></div></div><div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg"><h3 class="font-bold text-blue-600 mb-4">Seguranca</h3><div class="space-y-2 text-sm"><label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Acessos minimos necessarios</label><label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Dados sensiveis protegidos</label><label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Acoes registradas (audit trail)</label><label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Backup e rollback disponiveis</label></div></div><div class="bg-purple-50 dark:bg-purple-900/20 p-6 rounded-lg"><h3 class="font-bold text-purple-600 mb-4">Qualidade</h3><div class="space-y-2 text-sm"><label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Protocolos de validacao implementados</label><label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Testes em ambiente seguro</label><label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Casos extremos considerados</label><label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Plano de contencao existe</label></div></div><div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg"><h3 class="font-bold text-green-600 mb-4">Etica</h3><div class="space-y-2 text-sm"><label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Nao viola normas eticas</label><label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Decisoes sao explicaveis</label><label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Feedback de usuarios existe</label><label class="flex items-center gap-2"><input type="checkbox" class="w-4 h-4"> Revisao periodica estabelecida</label></div></div></div></div><div class="bg-gradient-to-r from-nivel-3a to-green-600 text-white rounded-xl p-8"><h2 class="text-3xl font-bold mb-4">Parabens! Nivel 3A Completo</h2><p class="text-lg mb-6">Voce dominou os fundamentos de Agentes e Sistemas Autonomos com Engenharia de Intencao.</p><div class="bg-white/10 backdrop-blur p-6 rounded-lg mb-6"><h3 class="font-bold text-xl mb-2">Voce agora sabe:</h3><ul class="space-y-2"><li>Criar agentes especializados profissionais</li><li>Organizar sistemas multiagentes complexos</li><li>Implementar projetos reais e aplicaveis</li><li>Garantir seguranca e qualidade</li><li>Aplicar boas praticas e etica</li></ul></div><div class="flex gap-4"><a href="nivel-3a-modulo-6.html" class="px-6 py-3 bg-neutral-200 dark:bg-neutral-700 rounded-lg font-semibold">
+← Módulo 6
+</a><a href="../niveis/nivel-3a.html" class="px-6 py-3 bg-nivel-3a text-white rounded-lg font-semibold">
+Voltar ao Nível 3A →
+</a></div></div></div></section><footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="grid md:grid-cols-3 gap-8"><div><h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3><p class="text-sm">Formacao completa para dominar a nova era da IA</p></div><div><h4 class="font-semibold text-white mb-4">Niveis</h4><ul class="space-y-2 text-sm"><li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li><li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li><li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li><li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li></ul></div><div><h4 class="font-semibold text-white mb-4">Links</h4><ul class="space-y-2 text-sm"><li><a href="../index.html" class="hover:text-white">Inicio</a></li><li><a href="../niveis/nivel-3a.html" class="hover:text-white">Voltar ao Nivel 3A</a></li></ul></div></div><div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm"><p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p></div></div></footer><script src="../js/app.js"></script><script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body></html>

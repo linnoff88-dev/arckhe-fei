@@ -1,17 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 6: Casos de Uso Reais | FEI</title>
-  <meta name="description" content="6 Casos de Uso Práticos de Engenharia de Intençêo - Módulo Completo">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tailwind Config -->
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="scroll-smooth"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 6: Casos de Uso Reais | FEI</title> <meta name="description" content="6 Casos de Uso Práticos de Engenharia de Intenção - Módulo Completo"> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -23,280 +41,61 @@
           },
         }
       }
-    }
-  </script>
+    } </script> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>*{transition:background-color .2s ease-in-out,border-color .2s ease-in-out,color .2s ease-in-out}.preload *{transition:none!important}body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100"> <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-16"> <div class="flex items-center"> <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-2 bg-clip-text text-transparent"> 🎓 FEI - Engenharia de Intenção </a> </div> <div class="hidden md:flex items-center space-x-8"> <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-1">Início</a> <a href="../niveis/nivel-1.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-1">Nível 1</a> <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <nav class="flex text-sm" aria-label="Breadcrumb"> <a href="../index.html" class="text-nivel-1 hover:text-blue-700">Início</a> <span class="mx-2 text-neutral-400">/</span> <a href="../niveis/nivel-1.html" class="text-nivel-1 hover:text-blue-700">Nível 1</a> <span class="mx-2 text-neutral-400">/</span> <span class="text-neutral-600 dark:text-neutral-400">Módulo 6</span> </nav> </div> </div> <section class="bg-gradient-to-r from-nivel-1 to-blue-600 py-16"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white"> <div class="flex items-center gap-4 mb-4"> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold"> Módulo 6 </span> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold"> Aplicações </span> </div> <h1 class="text-4xl lg:text-5xl font-bold mb-4"> 🎯 Casos de Uso Reais </h1> <p class="text-xl text-white/90"> 6 aplicações práticas de Engenharia de Intenção no mundo real </p> </div> </section> <section class="py-12 bg-neutral-50 dark:bg-neutral-900"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-end mb-6"> <a href="../downloads/nivel-1-modulo-6.md" download class="px-6 py-3 bg-nivel-1 text-white rounded-lg font-semibold hover:bg-blue-600 inline-flex items-center gap-2"> <span>📥</span> <span>Download MD</span> </a> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-4"> 🎯 Introdução </h2> <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4"> Teoria é essencial, mas <strong>aplicação real</strong> é onde a Engenharia de Intenção mostra seu verdadeiro poder. Neste módulo, você verá <strong>6 casos de uso práticos</strong> do mundo real, com exemplos completos e adaptáveis. </p> <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4"> Cada caso de uso inclui: <strong>contexto</strong>, <strong>objetivo</strong>, <strong>solicitação completa</strong> e <strong>dicas de adaptação</strong> para seu contexto. </p> <div class="bg-nivel-1/10 border-l-4 border-nivel-1 p-6 rounded-lg"> <h3 class="font-bold text-nivel-1 mb-2">💡 Como usar este módulo?</h3> <p class="text-neutral-700 dark:text-neutral-300"> Não apenas leia — <strong>adapte</strong> e <strong>teste</strong> cada caso de uso no seu trabalho real. A verdadeira maestria vem da prática aplicada. </p> </div> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <div class="flex items-center gap-3 mb-6"> <span class="text-4xl">📚</span> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100"> Caso de Uso 1: Criar Cursos Online </h2> </div> <div class="bg-neutral-50 dark:bg-neutral-700 p-6 rounded-lg mb-6"> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">📋 Contexto</h3> <p class="text-neutral-700 dark:text-neutral-300"> Você é especialista em um tema e quer criar um curso online estruturado, didático e que venda. Precisa de estrutura completa desde o posicionamento até exercícios práticos. </p> </div> <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg border border-green-500 mb-6"> <h3 class="text-xl font-bold text-green-700 dark:text-green-400 mb-4">✅ Solicitação Completa</h3> <pre class="text-xs font-mono text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap bg-white dark:bg-neutral-700 p-4 rounded">OBJETIVO: Criar estrutura completa de curso online sobre [SEU TEMA]
 
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    * {
-      transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
-    }
-    .preload * {
-      transition: none !important;
-    }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100">
-
-  <!-- Navigation -->
-  <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <div class="flex items-center">
-          <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-2 bg-clip-text text-transparent">
-            🎓 FEI - Engenharia de Intençêo
-          </a>
-        </div>
-        <div class="hidden md:flex items-center space-x-8">
-          <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-1">Início</a>
-          <a href="../niveis/nivel-1.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-1">Nível 1</a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Breadcrumb -->
-  <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <nav class="flex text-sm" aria-label="Breadcrumb">
-        <a href="../index.html" class="text-nivel-1 hover:text-blue-700">Início</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <a href="../niveis/nivel-1.html" class="text-nivel-1 hover:text-blue-700">Nível 1</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <span class="text-neutral-600 dark:text-neutral-400">Módulo 6</span>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-r from-nivel-1 to-blue-600 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
-      <div class="flex items-center gap-4 mb-4">
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Módulo 6
-        </span>
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Aplicações
-        </span>
-      </div>
-      <h1 class="text-4xl lg:text-5xl font-bold mb-4">
-        🎯 Casos de Uso Reais
-      </h1>
-      <p class="text-xl text-white/90">
-        6 aplicações práticas de Engenharia de Intençêo no mundo real
-      </p>
-    </div>
-  </section>
-
-  <!-- Content -->
-  <section class="py-12 bg-neutral-50 dark:bg-neutral-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <!-- Download Button -->
-      <div class="flex justify-end mb-6">
-        <a href="../downloads/nivel-1-modulo-6.md" download class="px-6 py-3 bg-nivel-1 text-white rounded-lg font-semibold hover:bg-blue-600 inline-flex items-center gap-2">
-          <span>📥</span>
-          <span>Download MD</span>
-        </a>
-      </div>
-
-      <!-- Introduçêo -->
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-4">
-          🎯 Introduçêo
-        </h2>
-        <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4">
-          Teoria é essencial, mas <strong>aplicaçêo real</strong> é onde a Engenharia de Intençêo mostra seu verdadeiro poder. Neste módulo, você verá <strong>6 casos de uso práticos</strong> do mundo real, com exemplos completos e adaptáveis.
-        </p>
-        <p class="text-lg text-neutral-700 dark:text-neutral-300 mb-4">
-          Cada caso de uso inclui: <strong>contexto</strong>, <strong>objetivo</strong>, <strong>solicitaçêo completa</strong> e <strong>dicas de adaptaçêo</strong> para seu contexto.
-        </p>
-        <div class="bg-nivel-1/10 border-l-4 border-nivel-1 p-6 rounded-lg">
-          <h3 class="font-bold text-nivel-1 mb-2">💡 Como usar este módulo?</h3>
-          <p class="text-neutral-700 dark:text-neutral-300">
-            Nêo apenas leia — <strong>adapte</strong> e <strong>teste</strong> cada caso de uso no seu trabalho real. A verdadeira maestria vem da prática aplicada.
-          </p>
-        </div>
-      </div>
-
-      <!-- Caso de Uso 1 -->
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <div class="flex items-center gap-3 mb-6">
-          <span class="text-4xl">📚</span>
-          <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100">
-            Caso de Uso 1: Criar Cursos Online
-          </h2>
-        </div>
-
-        <div class="bg-neutral-50 dark:bg-neutral-700 p-6 rounded-lg mb-6">
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">📋 Contexto</h3>
-          <p class="text-neutral-700 dark:text-neutral-300">
-            Você é especialista em um tema e quer criar um curso online estruturado, didático e que venda. Precisa de estrutura completa desde o posicionamento até exercícios práticos.
-          </p>
-        </div>
-
-        <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg border border-green-500 mb-6">
-          <h3 class="text-xl font-bold text-green-700 dark:text-green-400 mb-4">✅ Solicitaçêo Completa</h3>
-          <pre class="text-xs font-mono text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap bg-white dark:bg-neutral-700 p-4 rounded">OBJETIVO: Criar estrutura completa de curso online sobre [SEU TEMA]
-
-INTENÇêO:
+INTENÇão:
 - Público: [Iniciantes/Intermediários/Avançados] em [área]
 - Objetivo do aluno: [O que ele quer conseguir]
 - Diferencial: [Por que escolheriam seu curso]
 
 CONTEXTO:
-- Duraçêo alvo: [X horas de conteúdo]
+- Duração alvo: [X horas de conteúdo]
 - Formato: Vídeo-aulas + materiais de apoio
 - Plataforma: [Hotmart/Udemy/Própria]
 - Investimento do aluno: R$ [valor]
 
 ENTREGA ESPERADA:
 1. Posicionamento do curso (título, subtítulo, promessa)
-2. Estrutura de módulos e aulas (com duraçêo estimada)
-3. Descriçêo detalhada de cada módulo
+2. Estrutura de módulos e aulas (com duração estimada)
+3. Descrição detalhada de cada módulo
 4. Exercícios práticos para cada módulo
 5. Material complementar sugerido
 6. Sequência pedagógica justificada
 
 CRITÉRIOS:
-- Progressêo lógica do básico ao avançado
-- Foco em aplicaçêo prática, nêo só teoria
+- Progressão lógica do básico ao avançado
+- Foco em aplicação prática, não só teoria
 - Exercícios que validam aprendizado
-- Diferenciaçêo clara entre módulos</pre>
-        </div>
-
-        <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg">
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">🔧 Adaptações Possíveis</h3>
-          <ul class="text-sm text-neutral-700 dark:text-neutral-300 space-y-2">
-            <li><strong>• Para curso corporativo:</strong> Adicione "Aplicaçêo imediata no contexto empresarial"</li>
-            <li><strong>• Para curso técnico:</strong> Inclua "Projetos práticos progressivos"</li>
-            <li><strong>• Para curso de soft skills:</strong> Enfatize "Exemplos de situações reais e role-play"</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Caso de Uso 2 -->
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <div class="flex items-center gap-3 mb-6">
-          <span class="text-4xl">💼</span>
-          <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100">
-            Caso de Uso 2: Estratégias de Negócios
-          </h2>
-        </div>
-
-        <div class="bg-neutral-50 dark:bg-neutral-700 p-6 rounded-lg mb-6">
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">📋 Contexto</h3>
-          <p class="text-neutral-700 dark:text-neutral-300">
-            Você precisa criar uma estratégia de crescimento para empresa em fase de escala. A estratégia precisa ser data-driven, acionável e alinhada com recursos disponíveis.
-          </p>
-        </div>
-
-        <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg border border-green-500 mb-6">
-          <h3 class="text-xl font-bold text-green-700 dark:text-green-400 mb-4">✅ Solicitaçêo Completa</h3>
-          <pre class="text-xs font-mono text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap bg-white dark:bg-neutral-700 p-4 rounded">ROLE: Você é consultor estratégico com especializaçêo em escala de startups B2B SaaS
+- Diferenciação clara entre módulos</pre> </div> <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg"> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">🔧 Adaptações Possíveis</h3> <ul class="text-sm text-neutral-700 dark:text-neutral-300 space-y-2"> <li><strong>• Para curso corporativo:</strong> Adicione "Aplicação imediata no contexto empresarial"</li> <li><strong>• Para curso técnico:</strong> Inclua "Projetos práticos progressivos"</li> <li><strong>• Para curso de soft skills:</strong> Enfatize "Exemplos de situações reais e role-play"</li> </ul> </div> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <div class="flex items-center gap-3 mb-6"> <span class="text-4xl">💼</span> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100"> Caso de Uso 2: Estratégias de Negócios </h2> </div> <div class="bg-neutral-50 dark:bg-neutral-700 p-6 rounded-lg mb-6"> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">📋 Contexto</h3> <p class="text-neutral-700 dark:text-neutral-300"> Você precisa criar uma estratégia de crescimento para empresa em fase de escala. A estratégia precisa ser data-driven, acionável e alinhada com recursos disponíveis. </p> </div> <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg border border-green-500 mb-6"> <h3 class="text-xl font-bold text-green-700 dark:text-green-400 mb-4">✅ Solicitação Completa</h3> <pre class="text-xs font-mono text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap bg-white dark:bg-neutral-700 p-4 rounded">ROLE: Você é consultor estratégico com especialização em escala de startups B2B SaaS
 
 CONTEXTO:
 - Empresa: SaaS B2B para [nicho]
 - Estágio: [ARR atual], [Nº clientes], [time de X pessoas]
 - Mercado: Brasil, concorrência [descrever]
 - Recursos: R$[orçamento] para próximos 6 meses
-- Desafios atuais: [CAC alto/churn/conversêo/etc]
+- Desafios atuais: [CAC alto/churn/conversão/etc]
 
 OBJETIVO: Estratégia de crescimento 3x em 12 meses
 
 ANÁLISE NECESSÁRIA:
-1. Diagnóstico da situaçêo atual (forças, fraquezas, oportunidades)
-2. Identificaçêo de alavancas de crescimento mais eficazes
-3. Priorizaçêo baseada em ROI esperado vs esforço
+1. Diagnóstico da situação atual (forças, fraquezas, oportunidades)
+2. Identificação de alavancas de crescimento mais eficazes
+3. Priorização baseada em ROI esperado vs esforço
 
 ENTREGA:
 - Estratégia principal + 2 alternativas
 - Roadmap trimestral detalhado
 - Métricas de acompanhamento (leading e lagging)
 - Budget breakdown
-- Riscos e planos de mitigaçêo
+- Riscos e planos de mitigação
 - Quick wins (primeiros 30 dias)
 
-FORMATO: Documento executivo com resumo 1 página + detalhamento por seçêo</pre>
-        </div>
-
-        <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg">
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">🔧 Adaptações Possíveis</h3>
-          <ul class="text-sm text-neutral-700 dark:text-neutral-300 space-y-2">
-            <li><strong>• Para e-commerce:</strong> Foque em "CAC, LTV, taxa de conversêo, ticket médio"</li>
-            <li><strong>• Para serviços:</strong> Enfatize "Retençêo, upsell, referrals"</li>
-            <li><strong>• Para produto físico:</strong> Adicione "Logística, margens, canais de distribuiçêo"</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Caso de Uso 3 -->
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <div class="flex items-center gap-3 mb-6">
-          <span class="text-4xl">🔬</span>
-          <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100">
-            Caso de Uso 3: Pesquisa e Análise Avançada
-          </h2>
-        </div>
-
-        <div class="bg-neutral-50 dark:bg-neutral-700 p-6 rounded-lg mb-6">
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">📋 Contexto</h3>
-          <p class="text-neutral-700 dark:text-neutral-300">
-            Você precisa realizar pesquisa profunda sobre um tema complexo, sintetizar múltiplas fontes, e gerar insights acionáveis para tomada de decisêo.
-          </p>
-        </div>
-
-        <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg border border-green-500 mb-6">
-          <h3 class="text-xl font-bold text-green-700 dark:text-green-400 mb-4">✅ Solicitaçêo Completa</h3>
-          <pre class="text-xs font-mono text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap bg-white dark:bg-neutral-700 p-4 rounded">OBJETIVO: Análise profunda sobre [TEMA/MERCADO/TECNOLOGIA]
+FORMATO: Documento executivo com resumo 1 página + detalhamento por seção</pre> </div> <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg"> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">🔧 Adaptações Possíveis</h3> <ul class="text-sm text-neutral-700 dark:text-neutral-300 space-y-2"> <li><strong>• Para e-commerce:</strong> Foque em "CAC, LTV, taxa de conversão, ticket médio"</li> <li><strong>• Para serviços:</strong> Enfatize "Retenção, upsell, referrals"</li> <li><strong>• Para produto físico:</strong> Adicione "Logística, margens, canais de distribuição"</li> </ul> </div> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <div class="flex items-center gap-3 mb-6"> <span class="text-4xl">🔬</span> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100"> Caso de Uso 3: Pesquisa e Análise Avançada </h2> </div> <div class="bg-neutral-50 dark:bg-neutral-700 p-6 rounded-lg mb-6"> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">📋 Contexto</h3> <p class="text-neutral-700 dark:text-neutral-300"> Você precisa realizar pesquisa profunda sobre um tema complexo, sintetizar múltiplas fontes, e gerar insights acionáveis para tomada de decisão. </p> </div> <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg border border-green-500 mb-6"> <h3 class="text-xl font-bold text-green-700 dark:text-green-400 mb-4">✅ Solicitação Completa</h3> <pre class="text-xs font-mono text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap bg-white dark:bg-neutral-700 p-4 rounded">OBJETIVO: Análise profunda sobre [TEMA/MERCADO/TECNOLOGIA]
 
 CONTEXTO DE USO:
-- Decisêo que isso vai informar: [Investir/Pivotar/Contratar/etc]
+- Decisão que isso vai informar: [Investir/Pivotar/Contratar/etc]
 - Stakeholders: [Quem vai ler e usar]
-- Prazo de decisêo: [urgência]
+- Prazo de decisão: [urgência]
 
 ESCOPO DA ANÁLISE:
 1. Estado atual do [mercado/tecnologia/tema]
@@ -311,49 +110,18 @@ FONTES A CONSIDERAR:
 [Liste estudos, relatórios, dados que você já tem]
 
 CRITÉRIOS DE QUALIDADE:
-- Baseado em dados concretos, nêo opiniões
+- Baseado em dados concretos, não opiniões
 - Múltiplas perspectivas apresentadas
-- Insights nêo-óbvios destacados
+- Insights não-óbvios destacados
 - Recomendações com trade-offs explícitos
 
 FORMATO:
 - Executive summary (1 página)
-- Análise detalhada por seçêo
+- Análise detalhada por seção
 - Visualizações sugeridas (gráficos, tabelas, frameworks)
 - Bibliografia e fontes
 
-RACIOCÍNIO: Use pensamento crítico para questionar premissas e identificar vieses</pre>
-        </div>
-
-        <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg">
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">🔧 Adaptações Possíveis</h3>
-          <ul class="text-sm text-neutral-700 dark:text-neutral-300 space-y-2">
-            <li><strong>• Para análise de concorrência:</strong> Foque em "Posicionamento, pricing, features, reviews"</li>
-            <li><strong>• Para análise tecnológica:</strong> Inclua "Maturidade, adoçêo, casos de uso, limitações"</li>
-            <li><strong>• Para análise de mercado:</strong> Enfatize "Tamanho (TAM/SAM/SOM), crescimento, barreiras"</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Caso de Uso 4 -->
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <div class="flex items-center gap-3 mb-6">
-          <span class="text-4xl">💻</span>
-          <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100">
-            Caso de Uso 4: Programaçêo Assistida
-          </h2>
-        </div>
-
-        <div class="bg-neutral-50 dark:bg-neutral-700 p-6 rounded-lg mb-6">
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">📋 Contexto</h3>
-          <p class="text-neutral-700 dark:text-neutral-300">
-            Você precisa desenvolver funcionalidade complexa, com código limpo, testado, documentado e seguindo boas práticas da sua stack tecnológica.
-          </p>
-        </div>
-
-        <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg border border-green-500 mb-6">
-          <h3 class="text-xl font-bold text-green-700 dark:text-green-400 mb-4">✅ Solicitaçêo Completa</h3>
-          <pre class="text-xs font-mono text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap bg-white dark:bg-neutral-700 p-4 rounded">CONTEXTO TÉCNICO:
+RACIOCÍNIO: Use pensamento crítico para questionar premissas e identificar vieses</pre> </div> <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg"> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">🔧 Adaptações Possíveis</h3> <ul class="text-sm text-neutral-700 dark:text-neutral-300 space-y-2"> <li><strong>• Para análise de concorrência:</strong> Foque em "Posicionamento, pricing, features, reviews"</li> <li><strong>• Para análise tecnológica:</strong> Inclua "Maturidade, adoção, casos de uso, limitações"</li> <li><strong>• Para análise de mercado:</strong> Enfatize "Tamanho (TAM/SAM/SOM), crescimento, barreiras"</li> </ul> </div> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <div class="flex items-center gap-3 mb-6"> <span class="text-4xl">💻</span> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100"> Caso de Uso 4: Programação Assistida </h2> </div> <div class="bg-neutral-50 dark:bg-neutral-700 p-6 rounded-lg mb-6"> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">📋 Contexto</h3> <p class="text-neutral-700 dark:text-neutral-300"> Você precisa desenvolver funcionalidade complexa, com código limpo, testado, documentado e seguindo boas práticas da sua stack tecnológica. </p> </div> <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg border border-green-500 mb-6"> <h3 class="text-xl font-bold text-green-700 dark:text-green-400 mb-4">✅ Solicitação Completa</h3> <pre class="text-xs font-mono text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap bg-white dark:bg-neutral-700 p-4 rounded">CONTEXTO TÉCNICO:
 - Stack: [linguagem, framework, database]
 - Padrões do projeto: [arquitetura, convenções]
 - Integrações existentes: [APIs, serviços]
@@ -365,57 +133,26 @@ REQUISITOS:
 Funcionais:
 - [Lista de funcionalidades específicas]
 
-Nêo-funcionais:
+Não-funcionais:
 - Performance: [requisitos]
 - Segurança: [requisitos]
 - Escalabilidade: [requisitos]
 
 EXPECTATIVAS DE CÓDIGO:
-- Seguir [padrêo de arquitetura: MVC/Clean/etc]
+- Seguir [padrão de arquitetura: MVC/Clean/etc]
 - Testes unitários para lógica crítica
 - Tratamento de erros robusto
 - Type-safe (se aplicável)
-- Documentaçêo inline (JSDoc/docstrings)
+- Documentação inline (JSDoc/docstrings)
 - Logging apropriado
 
 ENTREGA:
 1. Código da funcionalidade
 2. Testes
-3. Documentaçêo de uso
+3. Documentação de uso
 4. Considerações de deploy/migration (se aplicável)
 
-DELEGAÇêO: Se precisar de detalhes sobre estrutura existente ou decisões arquiteturais, pergunte antes de implementar</pre>
-        </div>
-
-        <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg">
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">🔧 Adaptações Possíveis</h3>
-          <ul class="text-sm text-neutral-700 dark:text-neutral-300 space-y-2">
-            <li><strong>• Para refatoraçêo:</strong> "Mantenha interface pública, melhore implementaçêo interna"</li>
-            <li><strong>• Para debugging:</strong> "Analise código, identifique bug, sugira fix com testes"</li>
-            <li><strong>• Para revisêo de código:</strong> "Revise seguindo [checklist de boas práticas]"</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Caso de Uso 5 -->
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <div class="flex items-center gap-3 mb-6">
-          <span class="text-4xl">✍️</span>
-          <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100">
-            Caso de Uso 5: Criaçêo de Conteúdo
-          </h2>
-        </div>
-
-        <div class="bg-neutral-50 dark:bg-neutral-700 p-6 rounded-lg mb-6">
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">📋 Contexto</h3>
-          <p class="text-neutral-700 dark:text-neutral-300">
-            Você precisa criar conteúdo estratégico (artigos, posts, emails) que engaje sua audiência, construa autoridade e gere conversêo.
-          </p>
-        </div>
-
-        <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg border border-green-500 mb-6">
-          <h3 class="text-xl font-bold text-green-700 dark:text-green-400 mb-4">✅ Solicitaçêo Completa</h3>
-          <pre class="text-xs font-mono text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap bg-white dark:bg-neutral-700 p-4 rounded">CAPACITY: Atue como copywriter especializado em [nicho/vertical]
+DELEGAÇão: Se precisar de detalhes sobre estrutura existente ou decisões arquiteturais, pergunte antes de implementar</pre> </div> <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg"> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">🔧 Adaptações Possíveis</h3> <ul class="text-sm text-neutral-700 dark:text-neutral-300 space-y-2"> <li><strong>• Para refatoração:</strong> "Mantenha interface pública, melhore implementação interna"</li> <li><strong>• Para debugging:</strong> "Analise código, identifique bug, sugira fix com testes"</li> <li><strong>• Para revisão de código:</strong> "Revise seguindo [checklist de boas práticas]"</li> </ul> </div> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <div class="flex items-center gap-3 mb-6"> <span class="text-4xl">✍️</span> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100"> Caso de Uso 5: Criação de Conteúdo </h2> </div> <div class="bg-neutral-50 dark:bg-neutral-700 p-6 rounded-lg mb-6"> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">📋 Contexto</h3> <p class="text-neutral-700 dark:text-neutral-300"> Você precisa criar conteúdo estratégico (artigos, posts, emails) que engaje sua audiência, construa autoridade e gere conversão. </p> </div> <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg border border-green-500 mb-6"> <h3 class="text-xl font-bold text-green-700 dark:text-green-400 mb-4">✅ Solicitação Completa</h3> <pre class="text-xs font-mono text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap bg-white dark:bg-neutral-700 p-4 rounded">CAPACITY: Atue como copywriter especializado em [nicho/vertical]
 
 AUDIÊNCIA:
 - Perfil: [demographics, psychographics]
@@ -432,7 +169,7 @@ CONTEXTO:
 TÓPICO: [Tema específico do conteúdo]
 
 ESTRUTURA DESEJADA:
-- Hook inicial (primeiros 3 segundos de atençêo)
+- Hook inicial (primeiros 3 segundos de atenção)
 - Desenvolvimento com storytelling ou dados
 - Insights práticos e acionáveis
 - CTA apropriado para fase do funel
@@ -444,56 +181,25 @@ RESTRIÇÕES:
 
 EXPERIMENT: Forneça 2 versões:
 1. Mais emocional/storytelling
-2. Mais racional/data-driven</pre>
-        </div>
-
-        <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg">
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">🔧 Adaptações Possíveis</h3>
-          <ul class="text-sm text-neutral-700 dark:text-neutral-300 space-y-2">
-            <li><strong>• Para email marketing:</strong> Adicione "Subject lines (3 opções) + preview text"</li>
-            <li><strong>• Para vídeo:</strong> Inclua "Script com marcações de tempo e cues visuais"</li>
-            <li><strong>• Para social media:</strong> Especifique "Formato nativo (carrossel/thread/vídeo)"</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Caso de Uso 6 -->
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <div class="flex items-center gap-3 mb-6">
-          <span class="text-4xl">🧩</span>
-          <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100">
-            Caso de Uso 6: Resoluçêo de Problemas Complexos
-          </h2>
-        </div>
-
-        <div class="bg-neutral-50 dark:bg-neutral-700 p-6 rounded-lg mb-6">
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">📋 Contexto</h3>
-          <p class="text-neutral-700 dark:text-neutral-300">
-            Você enfrenta problema multifacetado sem soluçêo óbvia. Precisa de análise sistemática, geraçêo de alternativas e framework de decisêo.
-          </p>
-        </div>
-
-        <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg border border-green-500 mb-6">
-          <h3 class="text-xl font-bold text-green-700 dark:text-green-400 mb-4">✅ Solicitaçêo Completa</h3>
-          <pre class="text-xs font-mono text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap bg-white dark:bg-neutral-700 p-4 rounded">PROBLEMA: [Descriçêo detalhada do problema]
+2. Mais racional/data-driven</pre> </div> <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg"> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">🔧 Adaptações Possíveis</h3> <ul class="text-sm text-neutral-700 dark:text-neutral-300 space-y-2"> <li><strong>• Para email marketing:</strong> Adicione "Subject lines (3 opções) + preview text"</li> <li><strong>• Para vídeo:</strong> Inclua "Script com marcações de tempo e cues visuais"</li> <li><strong>• Para social media:</strong> Especifique "Formato nativo (carrossel/thread/vídeo)"</li> </ul> </div> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <div class="flex items-center gap-3 mb-6"> <span class="text-4xl">🧩</span> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100"> Caso de Uso 6: Resolução de Problemas Complexos </h2> </div> <div class="bg-neutral-50 dark:bg-neutral-700 p-6 rounded-lg mb-6"> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">📋 Contexto</h3> <p class="text-neutral-700 dark:text-neutral-300"> Você enfrenta problema multifacetado sem solução óbvia. Precisa de análise sistemática, geração de alternativas e framework de decisão. </p> </div> <div class="bg-green-50 dark:bg-green-900/20 p-6 rounded-lg border border-green-500 mb-6"> <h3 class="text-xl font-bold text-green-700 dark:text-green-400 mb-4">✅ Solicitação Completa</h3> <pre class="text-xs font-mono text-neutral-700 dark:text-neutral-300 whitespace-pre-wrap bg-white dark:bg-neutral-700 p-4 rounded">PROBLEMA: [Descrição detalhada do problema]
 
 CONTEXTO:
 - O que já foi tentado: [soluções anteriores e por que falharam]
 - Restrições: [tempo, budget, recursos, políticas]
 - Stakeholders afetados: [quem é impactado]
-- Consequências de nêo resolver: [urgência, impacto]
+- Consequências de não resolver: [urgência, impacto]
 
-OBJETIVO: Desenvolver soluçêo viável e implementável
+OBJETIVO: Desenvolver solução viável e implementável
 
 ABORDAGEM DE RACIOCÍNIO:
 1. Decomponha o problema em componentes menores
-2. Identifique causas raiz (nêo apenas sintomas)
+2. Identifique causas raiz (não apenas sintomas)
 3. Gere 5 abordagens diferentes (criatividade)
-4. Avalie cada uma com framework de decisêo
+4. Avalie cada uma com framework de decisão
 5. Recomende melhor caminho com justificativa
 
-CRITÉRIOS DE AVALIAÇêO:
-- Viabilidade de implementaçêo
+CRITÉRIOS DE AVALIAÇão:
+- Viabilidade de implementação
 - Impacto esperado
 - Riscos e mitigações
 - Custo-benefício
@@ -502,86 +208,51 @@ CRITÉRIOS DE AVALIAÇêO:
 ENTREGA:
 1. Análise do problema (causas raiz)
 2. Matriz de soluções (comparativa)
-3. Recomendaçêo principal + backup
-4. Roadmap de implementaçêo
+3. Recomendação principal + backup
+4. Roadmap de implementação
 5. Métricas de sucesso
-6. Plano B se a soluçêo falhar
+6. Plano B se a solução falhar
 
 REFLECTIVE: Antes de propor soluções, confirme que você entendeu:
-o problema, as restrições, e o contexto de decisêo</pre>
-        </div>
-
-        <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg">
-          <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">🔧 Adaptações Possíveis</h3>
-          <ul class="text-sm text-neutral-700 dark:text-neutral-300 space-y-2">
-            <li><strong>• Para conflitos de equipe:</strong> Use "Análise de stakeholders + abordagem de mediaçêo"</li>
-            <li><strong>• Para problemas técnicos:</strong> Inclua "Root cause analysis + debug sistemático"</li>
-            <li><strong>• Para decisões estratégicas:</strong> Adicione "Análise de cenários + árvore de decisêo"</li>
-          </ul>
-        </div>
-      </div>
-
-      <!-- Conclusêo -->
-      <div class="bg-gradient-to-r from-nivel-1 to-blue-600 text-white rounded-xl p-8">
-        <h2 class="text-3xl font-bold mb-4">🎓 Conclusêo do Módulo</h2>
-        <p class="text-lg mb-6">
-          Você viu <strong>6 casos de uso práticos</strong> que cobrem as principais aplicações de Engenharia de Intençêo no mundo real. Agora é hora de aplicar no SEU contexto.
-        </p>
-        <div class="bg-white/10 backdrop-blur p-6 rounded-lg mb-6">
-          <h3 class="font-bold text-xl mb-2">✅ O que você dominou:</h3>
-          <ul class="space-y-2">
-            <li>• Criar cursos estruturados e didáticos</li>
-            <li>• Desenvolver estratégias de negócio acionáveis</li>
-            <li>• Realizar pesquisas e análises profundas</li>
-            <li>• Programar com assistência de IA de forma profissional</li>
-            <li>• Criar conteúdo estratégico que converte</li>
-            <li>• Resolver problemas complexos sistematicamente</li>
-          </ul>
-        </div>
-        <div class="flex gap-4">
-          <a href="modulo-5.html" class="px-6 py-3 bg-neutral-200 dark:bg-neutral-700 rounded-lg font-semibold">
-            ← Módulo 5
-          </a>
-          <a href="modulo-7.html" class="px-6 py-3 bg-nivel-1 text-white rounded-lg font-semibold">
-            Módulo 7 →
-          </a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-3 gap-8">
-        <div>
-          <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intençêo</h3>
-          <p class="text-sm">Formaçêo completa para dominar a nova era da IA</p>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Níveis</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nível 1: Fundamentos</a></li>
-            <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nível 2: Programa Completo</a></li>
-            <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nível 3A: Agentes</a></li>
-            <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nível 4S: Sistemas 2026</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Links</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../index.html" class="hover:text-white">Início</a></li>
-            <li><a href="../niveis/nivel-1.html" class="hover:text-white">Voltar ao Nível 1</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm">
-        <p>&copy; 2025 FEI - Formaçêo em Engenharia de Intençêo.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../js/app.js"></script>
-</body>
-</html>
+o problema, as restrições, e o contexto de decisão</pre> </div> <div class="bg-blue-50 dark:bg-blue-900/20 p-6 rounded-lg"> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">🔧 Adaptações Possíveis</h3> <ul class="text-sm text-neutral-700 dark:text-neutral-300 space-y-2"> <li><strong>• Para conflitos de equipe:</strong> Use "Análise de stakeholders + abordagem de mediação"</li> <li><strong>• Para problemas técnicos:</strong> Inclua "Root cause analysis + debug sistemático"</li> <li><strong>• Para decisões estratégicas:</strong> Adicione "Análise de cenários + árvore de decisão"</li> </ul> </div> </div> <div class="bg-gradient-to-r from-nivel-1 to-blue-600 text-white rounded-xl p-8"> <h2 class="text-3xl font-bold mb-4">🎓 Conclusão do Módulo</h2> <p class="text-lg mb-6"> Você viu <strong>6 casos de uso práticos</strong> que cobrem as principais aplicações de Engenharia de Intenção no mundo real. Agora é hora de aplicar no SEU contexto. </p> <div class="bg-white/10 backdrop-blur p-6 rounded-lg mb-6"> <h3 class="font-bold text-xl mb-2">✅ O que você dominou:</h3> <ul class="space-y-2"> <li>• Criar cursos estruturados e didáticos</li> <li>• Desenvolver estratégias de negócio acionáveis</li> <li>• Realizar pesquisas e análises profundas</li> <li>• Programar com assistência de IA de forma profissional</li> <li>• Criar conteúdo estratégico que converte</li> <li>• Resolver problemas complexos sistematicamente</li> </ul> </div> <div class="flex gap-4"> <a href="modulo-5.html" class="px-6 py-3 bg-neutral-200 dark:bg-neutral-700 rounded-lg font-semibold"> ← Módulo 5 </a> <a href="modulo-7.html" class="px-6 py-3 bg-nivel-1 text-white rounded-lg font-semibold"> Módulo 7 → </a> </div> </div> </div> </section> <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="grid md:grid-cols-3 gap-8"> <div> <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intenção</h3> <p class="text-sm">Formação completa para dominar a nova era da IA</p> </div> <div> <h4 class="font-semibold text-white mb-4">Níveis</h4> <ul class="space-y-2 text-sm"> <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nível 1: Fundamentos</a></li> <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nível 2: Programa Completo</a></li> <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nível 3A: Agentes</a></li> <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nível 4S: Sistemas 2026</a></li> </ul> </div> <div> <h4 class="font-semibold text-white mb-4">Links</h4> <ul class="space-y-2 text-sm"> <li><a href="../index.html" class="hover:text-white">Início</a></li> <li><a href="../niveis/nivel-1.html" class="hover:text-white">Voltar ao Nível 1</a></li> </ul> </div> </div> <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm"> <p>&copy; 2025 FEI - Formação em Engenharia de Intenção.</p> </div> </div> </footer> <script src="../js/app.js"></script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

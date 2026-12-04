@@ -1,17 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Módulo 9: A Nova Forma de Delegar | FEI Nível 4S</title>
-  <meta name="description" content="> Você nêo diz **o que fazer**.">
-
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Tailwind Config -->
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="scroll-smooth"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Módulo 9: A Nova Forma de Delegar | FEI Nível 4S</title> <meta name="description" content="> Você não diz **o que fazer**."> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -23,165 +41,7 @@
           },
         }
       }
-    }
-  </script>
-
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Highlight.js for syntax highlighting -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
-
-  <style>
-    * {
-      transition: background-color 200ms ease-in-out, border-color 200ms ease-in-out, color 200ms ease-in-out;
-    }
-    .preload * {
-      transition: none !important;
-    }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100">
-
-  <!-- Navigation -->
-  <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <div class="flex items-center">
-          <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-4s bg-clip-text text-transparent">
-            FEI - Engenharia de Intencao
-          </a>
-        </div>
-        <div class="hidden md:flex items-center space-x-8">
-          <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Inicio</a>
-          <a href="../niveis/nivel-4s.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Nivel 4S</a>
-          <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700">
-            <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path>
-            </svg>
-            <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-              <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path>
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Breadcrumb -->
-  <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-      <nav class="flex text-sm" aria-label="Breadcrumb">
-        <a href="../index.html" class="text-nivel-4s hover:text-orange-700">Inicio</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <a href="../niveis/nivel-4s.html" class="text-nivel-4s hover:text-orange-700">Nivel 4S</a>
-        <span class="mx-2 text-neutral-400">/</span>
-        <span class="text-neutral-600 dark:text-neutral-400">Modulo 9</span>
-      </nav>
-    </div>
-  </div>
-
-  <!-- Hero Section -->
-  <section class="bg-gradient-to-r from-nivel-4s to-orange-600 py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white">
-      <div class="flex items-center gap-4 mb-4">
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Modulo 9
-        </span>
-        <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold">
-          Nivel 4S - Sistemas Intencionais 2026
-        </span>
-        <span class="inline-block px-4 py-2 bg-white/30 rounded-full text-sm font-semibold">
-          Estado da Arte 2026
-        </span>
-      </div>
-      <h1 class="text-4xl lg:text-5xl font-bold mb-4">
-        A Nova Forma de Delegar
-      </h1>
-      <p class="text-xl text-white/90">
-        > Você nêo diz **o que fazer**.
-      </p>
-    </div>
-  </section>
-
-  <!-- Content -->
-  <section class="py-12 bg-neutral-50 dark:bg-neutral-900">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-      <!-- Download Button -->
-      <div class="flex justify-end mb-6">
-        <a href="../downloads/nivel-4s-modulo-9.md" download class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:bg-orange-600 inline-flex items-center gap-2">
-          <span>Download MD</span>
-        </a>
-      </div>
-
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          A Chave da Nova Era
-        </h2>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-4">> Você nêo diz <strong>o que fazer</strong>.</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">> Você diz <strong>o que deve ser garantido</strong>.</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>A mudança fundamental:</strong> De microgerenciamento para governança por resultados.</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Comparaçêo</h3>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">❌ Delegaçêo Antiga:</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">"Faça um post no Instagram."</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">✔ Delegaçêo Moderna:</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">"Mantenha minha presença ativa no Instagram com conteúdo alinhado à minha marca e programaçêo semanal, pedindo aprovaçêo quando houver temas sensíveis."</p>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Os 3 Princípios da Delegaçêo Moderna
-        </h2>
-        <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">1. Intencional</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Foco no resultado desejado, nêo no processo.</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">2. Contínua</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">Nêo é pontual - é um comportamento persistente.</p>
-<h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">3. Evolutiva</h3>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">O sistema aprende e melhora ao longo do tempo.</p>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Sistema de Delegaçêo Intencional
-        </h2>
-        <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+    } </script> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css"> <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script> <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script> <style>*{transition:background-color .2s ease-in-out,border-color .2s ease-in-out,color .2s ease-in-out}.preload *{transition:none!important}body{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="preload bg-neutral-50 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100"> <nav class="sticky top-0 z-50 bg-white/90 dark:bg-neutral-800/90 backdrop-blur-sm border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-16"> <div class="flex items-center"> <a href="../index.html" class="text-2xl font-bold bg-gradient-to-r from-nivel-1 to-nivel-4s bg-clip-text text-transparent"> FEI - Engenharia de Intencao </a> </div> <div class="hidden md:flex items-center space-x-8"> <a href="../index.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Inicio</a> <a href="../niveis/nivel-4s.html" class="text-neutral-700 dark:text-neutral-300 hover:text-nivel-4s">Nivel 4S</a> <button id="theme-toggle" class="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-700"> <svg id="theme-toggle-dark-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z"></path> </svg> <svg id="theme-toggle-light-icon" class="hidden w-5 h-5" fill="currentColor" viewBox="0 0 20 20"> <path d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" fill-rule="evenodd" clip-rule="evenodd"></path> </svg> </button> </div> </div> </div> </nav> <div class="bg-white dark:bg-neutral-800 border-b border-neutral-200 dark:border-neutral-700"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4"> <nav class="flex text-sm" aria-label="Breadcrumb"> <a href="../index.html" class="text-nivel-4s hover:text-orange-700">Inicio</a> <span class="mx-2 text-neutral-400">/</span> <a href="../niveis/nivel-4s.html" class="text-nivel-4s hover:text-orange-700">Nivel 4S</a> <span class="mx-2 text-neutral-400">/</span> <span class="text-neutral-600 dark:text-neutral-400">Modulo 9</span> </nav> </div> </div> <section class="bg-gradient-to-r from-nivel-4s to-orange-600 py-16"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-white"> <div class="flex items-center gap-4 mb-4"> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold"> Modulo 9 </span> <span class="inline-block px-4 py-2 bg-white/20 rounded-full text-sm font-semibold"> Nivel 4S - Sistemas Intencionais 2026 </span> <span class="inline-block px-4 py-2 bg-white/30 rounded-full text-sm font-semibold"> Estado da Arte 2026 </span> </div> <h1 class="text-4xl lg:text-5xl font-bold mb-4"> A Nova Forma de Delegar </h1> <p class="text-xl text-white/90"> > Você não diz **o que fazer**. </p> </div> </section> <section class="py-12 bg-neutral-50 dark:bg-neutral-900"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-end mb-6"> <a href="../downloads/nivel-4s-modulo-9.md" download class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:bg-orange-600 inline-flex items-center gap-2"> <span>Download MD</span> </a> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> A Chave da Nova Era </h2> <p class="text-neutral-700 dark:text-neutral-300 mb-4">> Você não diz <strong>o que fazer</strong>.</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">> Você diz <strong>o que deve ser garantido</strong>.</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4"><strong>A mudança fundamental:</strong> De microgerenciamento para governança por resultados.</p> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">Comparação</h3> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">❌ Delegação Antiga:</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">"Faça um post no Instagram."</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">✔ Delegação Moderna:</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">"Mantenha minha presença ativa no Instagram com conteúdo alinhado à minha marca e programação semanal, pedindo aprovação quando houver temas sensíveis."</p> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Os 3 Princípios da Delegação Moderna </h2> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">1. Intencional</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Foco no resultado desejado, não no processo.</p> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">2. Contínua</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Não é pontual - é um comportamento persistente.</p> <h3 class="text-xl font-bold text-neutral-900 dark:text-neutral-100 mb-3">3. Evolutiva</h3> <p class="text-neutral-700 dark:text-neutral-300 mb-4">O sistema aprende e melhora ao longo do tempo.</p> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Sistema de Delegação Intencional </h2> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass, field
 from typing import List, Dict, Optional, Callable
 from enum import Enum
@@ -189,19 +49,19 @@ from datetime import datetime, timedelta
 
 class TipoDelegacao(Enum):
     PONTUAL = &quot;tarefa única&quot;
-    RECORRENTE = &quot;repetiçêo programada&quot;
+    RECORRENTE = &quot;repetição programada&quot;
     CONTINUA = &quot;comportamento persistente&quot;
     ADAPTATIVA = &quot;evolui com feedback&quot;
 
 class NivelAutonomia(Enum):
-    SUPERVISIONADO = &quot;aprovaçêo em cada açêo&quot;
-    SEMI_AUTONOMO = &quot;aprovaçêo em decisões críticas&quot;
+    SUPERVISIONADO = &quot;aprovação em cada ação&quot;
+    SEMI_AUTONOMO = &quot;aprovação em decisões críticas&quot;
     AUTONOMO = &quot;opera independentemente dentro dos limites&quot;
     EVOLUTIVO = &quot;adapta limites baseado em performance&quot;
 
 @dataclass
 class DelegacaoIntencional:
-    &quot;&quot;&quot;Define delegaçêo baseada em objetivos, nêo tarefas&quot;&quot;&quot;
+    &quot;&quot;&quot;Define delegação baseada em objetivos, não tarefas&quot;&quot;&quot;
     nome: str
     intencao_principal: str
     resultados_esperados: List[str]
@@ -214,11 +74,11 @@ class DelegacaoIntencional:
     prazo: Optional[datetime] = None
 
     def validar_delegacao(self) -&gt; Dict:
-        &quot;&quot;&quot;Valida se delegaçêo está bem definida&quot;&quot;&quot;
+        &quot;&quot;&quot;Valida se delegação está bem definida&quot;&quot;&quot;
         issues = []
 
         if not self.intencao_principal or len(self.intencao_principal) &lt; 20:
-            issues.append(&quot;Intençêo muito vaga - seja mais específico&quot;)
+            issues.append(&quot;Intenção muito vaga - seja mais específico&quot;)
 
         if len(self.resultados_esperados) &lt; 1:
             issues.append(&quot;Defina pelo menos um resultado esperado&quot;)
@@ -227,20 +87,20 @@ class DelegacaoIntencional:
             issues.append(&quot;Defina pelo menos 2 métricas mensuráveis&quot;)
 
         if not self.restricoes:
-            issues.append(&quot;Defina limites claros (o que NêO pode fazer)&quot;)
+            issues.append(&quot;Defina limites claros (o que Não pode fazer)&quot;)
 
         return {
             &quot;valida&quot;: len(issues) == 0,
             &quot;issues&quot;: issues,
             &quot;score_clareza&quot;: self._calcular_clareza(),
-            &quot;recomendacao&quot;: &quot;Revisar delegaçêo&quot; if issues else &quot;Delegaçêo clara, pode prosseguir&quot;
+            &quot;recomendacao&quot;: &quot;Revisar delegação&quot; if issues else &quot;Delegação clara, pode prosseguir&quot;
         }
 
     def _calcular_clareza(self) -&gt; float:
-        &quot;&quot;&quot;Calcula quêo clara está a delegaçêo&quot;&quot;&quot;
+        &quot;&quot;&quot;Calcula quão clara está a delegação&quot;&quot;&quot;
         score = 0.0
 
-        # Intençêo clara (0-0.3)
+        # Intenção clara (0-0.3)
         if len(self.intencao_principal) &gt; 50:
             score += 0.3
         elif len(self.intencao_principal) &gt; 20:
@@ -254,7 +114,7 @@ class DelegacaoIntencional:
 
         return min(1.0, score)
 
-# Exemplo de delegaçêo antiga (errado)
+# Exemplo de delegação antiga (errado)
 delegacao_antiga = DelegacaoIntencional(
     nome=&quot;Post Instagram&quot;,
     intencao_principal=&quot;Fazer post&quot;,
@@ -267,17 +127,17 @@ delegacao_antiga = DelegacaoIntencional(
     contexto_operacao={}
 )
 
-# Exemplo de delegaçêo moderna (correto)
+# Exemplo de delegação moderna (correto)
 delegacao_moderna = DelegacaoIntencional(
-    nome=&quot;Gestêo de Presença no Instagram&quot;,
+    nome=&quot;Gestão de Presença no Instagram&quot;,
     intencao_principal=&quot;&quot;&quot;Manter presença ativa e alinhada com minha marca no Instagram,
     publicando conteúdo de valor que engaja meu público-alvo (empreendedores 25-45 anos)
-    e fortalece meu posicionamento como especialista em IA e automaçêo&quot;&quot;&quot;,
+    e fortalece meu posicionamento como especialista em IA e automação&quot;&quot;&quot;,
     resultados_esperados=[
         &quot;Engajamento médio acima de 3% por post&quot;,
         &quot;Crescimento orgânico de 5-10% ao mês&quot;,
         &quot;Conteúdo consistente com valores da marca&quot;,
-        &quot;Programaçêo regular (mínimo 3x/semana)&quot;
+        &quot;Programação regular (mínimo 3x/semana)&quot;
     ],
     metricas_sucesso={
         &quot;taxa_engajamento&quot;: 0.03,
@@ -286,8 +146,8 @@ delegacao_moderna = DelegacaoIntencional(
         &quot;alinhamento_marca&quot;: 0.9
     },
     restricoes=[
-        &quot;Nunca postar sobre política ou religiêo&quot;,
-        &quot;Nêo fazer promessas financeiras específicas&quot;,
+        &quot;Nunca postar sobre política ou religião&quot;,
+        &quot;Não fazer promessas financeiras específicas&quot;,
         &quot;Manter tom profissional e inspirador&quot;,
         &quot;Respeitar propriedade intelectual&quot;
     ],
@@ -308,24 +168,17 @@ delegacao_moderna = DelegacaoIntencional(
     }
 )
 
-print(&quot;Delegaçêo Antiga:&quot;)
+print(&quot;Delegação Antiga:&quot;)
 print(delegacao_antiga.validar_delegacao())
-print(f&quot;\nDelegaçêo Moderna:&quot;)
+print(f&quot;\nDelegação Moderna:&quot;)
 print(delegacao_moderna.validar_delegacao())
-</code></pre>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Padrões de Delegaçêo por Cenário
-        </h2>
-        <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+</code></pre> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Padrões de Delegação por Cenário </h2> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass
 from typing import Dict, List
 
 @dataclass
 class PadraoDelegacao:
-    &quot;&quot;&quot;Template de delegaçêo para cenários comuns&quot;&quot;&quot;
+    &quot;&quot;&quot;Template de delegação para cenários comuns&quot;&quot;&quot;
     cenario: str
     delegacao_modelo: DelegacaoIntencional
 
@@ -335,7 +188,7 @@ padroes_delegacao = {
         cenario=&quot;Gerenciar campanhas de email&quot;,
         delegacao_modelo=DelegacaoIntencional(
             nome=&quot;Email Marketing Autônomo&quot;,
-            intencao_principal=&quot;&quot;&quot;Gerencie comunicaçêo por email mantendo relacionamento
+            intencao_principal=&quot;&quot;&quot;Gerencie comunicação por email mantendo relacionamento
             com lista, enviando conteúdo relevante que educa e converte, respeitando
             frequência ideal e mantendo métricas de engajamento saudáveis&quot;&quot;&quot;,
             resultados_esperados=[
@@ -352,9 +205,9 @@ padroes_delegacao = {
             },
             restricoes=[
                 &quot;Nunca enviar mais de 2 emails/semana&quot;,
-                &quot;Nêo fazer spam ou promessas falsas&quot;,
+                &quot;Não fazer spam ou promessas falsas&quot;,
                 &quot;Respeitar horário comercial&quot;,
-                &quot;Sempre incluir opçêo de descadastro clara&quot;
+                &quot;Sempre incluir opção de descadastro clara&quot;
             ],
             tipo=TipoDelegacao.CONTINUA,
             nivel_autonomia=NivelAutonomia.SEMI_AUTONOMO,
@@ -377,11 +230,11 @@ padroes_delegacao = {
             nome=&quot;Suporte Autônomo 24/7&quot;,
             intencao_principal=&quot;&quot;&quot;Forneça suporte rápido e eficaz aos clientes,
             resolvendo dúvidas técnicas e problemas comuns de forma autônoma,
-            mantendo alto nível de satisfaçêo e escalando para humano quando necessário&quot;&quot;&quot;,
+            mantendo alto nível de satisfação e escalando para humano quando necessário&quot;&quot;&quot;,
             resultados_esperados=[
                 &quot;Tempo resposta &lt; 5 minutos&quot;,
-                &quot;Taxa resoluçêo primeira interaçêo &gt; 70%&quot;,
-                &quot;Satisfaçêo cliente &gt; 4.5/5&quot;,
+                &quot;Taxa resolução primeira interação &gt; 70%&quot;,
+                &quot;Satisfação cliente &gt; 4.5/5&quot;,
                 &quot;Disponibilidade 24/7&quot;
             ],
             metricas_sucesso={
@@ -391,8 +244,8 @@ padroes_delegacao = {
                 &quot;disponibilidade&quot;: 1.0
             },
             restricoes=[
-                &quot;Nunca prometer funcionalidades nêo existentes&quot;,
-                &quot;Nêo oferecer descontos sem autorizaçêo&quot;,
+                &quot;Nunca prometer funcionalidades não existentes&quot;,
+                &quot;Não oferecer descontos sem autorização&quot;,
                 &quot;Manter tom respeitoso mesmo com clientes difíceis&quot;,
                 &quot;Proteger informações confidenciais&quot;
             ],
@@ -407,14 +260,14 @@ padroes_delegacao = {
             contexto_operacao={
                 &quot;canais&quot;: [&quot;chat&quot;, &quot;email&quot;, &quot;whatsapp&quot;],
                 &quot;horario&quot;: &quot;24/7&quot;,
-                &quot;base_conhecimento&quot;: &quot;documentaçêo do produto&quot;,
+                &quot;base_conhecimento&quot;: &quot;documentação do produto&quot;,
                 &quot;idiomas&quot;: [&quot;português&quot;, &quot;inglês&quot;]
             }
         )
     ),
 
     &quot;criacao_conteudo&quot;: PadraoDelegacao(
-        cenario=&quot;Produçêo de conteúdo educativo&quot;,
+        cenario=&quot;Produção de conteúdo educativo&quot;,
         delegacao_modelo=DelegacaoIntencional(
             nome=&quot;Criador de Conteúdo Autônomo&quot;,
             intencao_principal=&quot;&quot;&quot;Produza conteúdo educativo de qualidade que posiciona
@@ -435,7 +288,7 @@ padroes_delegacao = {
             restricoes=[
                 &quot;Nunca plagiar conteúdo&quot;,
                 &quot;Citar fontes de dados e estatísticas&quot;,
-                &quot;Manter tom educativo, nêo vendedor&quot;,
+                &quot;Manter tom educativo, não vendedor&quot;,
                 &quot;Revisar fatos antes de publicar&quot;
             ],
             tipo=TipoDelegacao.CONTINUA,
@@ -447,7 +300,7 @@ padroes_delegacao = {
             ],
             contexto_operacao={
                 &quot;plataformas&quot;: [&quot;blog&quot;, &quot;linkedin&quot;, &quot;medium&quot;],
-                &quot;temas&quot;: [&quot;IA&quot;, &quot;automaçêo&quot;, &quot;produtividade&quot;],
+                &quot;temas&quot;: [&quot;IA&quot;, &quot;automação&quot;, &quot;produtividade&quot;],
                 &quot;formato&quot;: &quot;artigos 1000-1500 palavras&quot;,
                 &quot;tom&quot;: &quot;profissional e didático&quot;
             }
@@ -457,10 +310,10 @@ padroes_delegacao = {
 
 # Uso dos padrões
 def criar_delegacao_a_partir_padrao(tipo: str, customizacoes: Dict) -&gt; DelegacaoIntencional:
-    &quot;&quot;&quot;Cria delegaçêo customizada a partir de padrêo&quot;&quot;&quot;
+    &quot;&quot;&quot;Cria delegação customizada a partir de padrão&quot;&quot;&quot;
     padrao = padroes_delegacao.get(tipo)
     if not padrao:
-        raise ValueError(f&quot;Padrêo '{tipo}' nêo encontrado&quot;)
+        raise ValueError(f&quot;Padrão '{tipo}' não encontrado&quot;)
 
     delegacao = padrao.delegacao_modelo
 
@@ -485,23 +338,16 @@ minha_delegacao = criar_delegacao_a_partir_padrao(
     }
 )
 
-print(f&quot;Delegaçêo customizada: {minha_delegacao.nome}&quot;)
-print(f&quot;Validaçêo: {minha_delegacao.validar_delegacao()}&quot;)
-</code></pre>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Delegaçêo com Ciclo de Feedback
-        </h2>
-        <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
+print(f&quot;Delegação customizada: {minha_delegacao.nome}&quot;)
+print(f&quot;Validação: {minha_delegacao.validar_delegacao()}&quot;)
+</code></pre> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Delegação com Ciclo de Feedback </h2> <pre class="bg-neutral-800 text-neutral-100 p-6 rounded-lg overflow-x-auto mb-6"><code class="language-python">
 from dataclasses import dataclass, field
 from typing import List, Dict
 from datetime import datetime
 
 @dataclass
 class FeedbackDelegacao:
-    &quot;&quot;&quot;Feedback sobre execuçêo da delegaçêo&quot;&quot;&quot;
+    &quot;&quot;&quot;Feedback sobre execução da delegação&quot;&quot;&quot;
     data: datetime
     metricas_alcancadas: Dict[str, float]
     desvios: List[Dict]
@@ -516,14 +362,14 @@ class SistemaDelegacaoEvolutiva:
     ajustes_automaticos: bool = True
 
     def registrar_feedback(self, feedback: FeedbackDelegacao):
-        &quot;&quot;&quot;Registra feedback de execuçêo&quot;&quot;&quot;
+        &quot;&quot;&quot;Registra feedback de execução&quot;&quot;&quot;
         self.historico_feedback.append(feedback)
 
         if self.ajustes_automaticos:
             self._ajustar_delegacao_automaticamente(feedback)
 
     def _ajustar_delegacao_automaticamente(self, feedback: FeedbackDelegacao):
-        &quot;&quot;&quot;Ajusta delegaçêo baseado em performance&quot;&quot;&quot;
+        &quot;&quot;&quot;Ajusta delegação baseado em performance&quot;&quot;&quot;
         # Se está indo muito bem, aumenta autonomia
         metricas_ok = all(
             feedback.metricas_alcancadas.get(k, 0) &gt;= v
@@ -551,7 +397,7 @@ class SistemaDelegacaoEvolutiva:
                 print(&quot;⚠️ Sistema reduzido para SEMI-AUTÔNOMO (múltiplos desvios detectados)&quot;)
 
     def gerar_relatorio_evolucao(self) -&gt; Dict:
-        &quot;&quot;&quot;Gera relatório de evoluçêo da delegaçêo&quot;&quot;&quot;
+        &quot;&quot;&quot;Gera relatório de evolução da delegação&quot;&quot;&quot;
         if not self.historico_feedback:
             return {&quot;erro&quot;: &quot;Sem feedback registrado ainda&quot;}
 
@@ -629,100 +475,54 @@ for i in range(5):
     sistema.registrar_feedback(feedback)
 
 relatorio = sistema.gerar_relatorio_evolucao()
-print(f&quot;\nRelatório de Evoluçêo:&quot;)
+print(f&quot;\nRelatório de Evolução:&quot;)
 print(f&quot;Ciclos: {relatorio['total_ciclos']}&quot;)
 print(f&quot;Autonomia: {relatorio['nivel_autonomia_atual']}&quot;)
 print(f&quot;Performance: {relatorio['performance_ultimos_30_dias']}&quot;)
-</code></pre>
-      </div>
-
-      <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8">
-        <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6">
-          Checklist da Delegaçêo Perfeita
-        </h2>
-        <p class="text-neutral-700 dark:text-neutral-300 mb-4">Antes de delegar qualquer tarefa ou responsabilidade para um sistema autônomo, valide:</p>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Intençêo Clara</strong></p>
-<li class="mb-2">[ ] Objetivo está explicitamente definido (nêo implícito)</li>
-<li class="mb-2">[ ] Resultado esperado é mensurável</li>
-<li class="mb-2">[ ] Prazo ou frequência está especificado</li>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Métricas Quantificadas</strong></p>
-<li class="mb-2">[ ] Pelo menos 2 métricas objetivas definidas</li>
-<li class="mb-2">[ ] Valores-alvo especificados</li>
-<li class="mb-2">[ ] Forma de mediçêo está clara</li>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Limites Explícitos</strong></p>
-<li class="mb-2">[ ] O que NêO pode fazer está documentado</li>
-<li class="mb-2">[ ] Áreas sensíveis identificadas</li>
-<li class="mb-2">[ ] Valores/princípios inegociáveis definidos</li>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Autonomia Calibrada</strong></p>
-<li class="mb-2">[ ] Nível de autonomia adequado ao risco</li>
-<li class="mb-2">[ ] Pontos de aprovaçêo humana definidos</li>
-<li class="mb-2">[ ] Protocolo de escalaçêo estabelecido</li>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Contexto Completo</strong></p>
-<li class="mb-2">[ ] Ferramentas/recursos disponíveis listados</li>
-<li class="mb-2">[ ] Padrões de qualidade especificados</li>
-<li class="mb-2">[ ] Tom/estilo de comunicaçêo definido</li>
-<p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Ciclo de Feedback</strong></p>
-<li class="mb-2">[ ] Frequência de relatórios definida</li>
-<li class="mb-2">[ ] Métricas serêo revisadas periodicamente</li>
-<li class="mb-2">[ ] Sistema pode evoluir baseado em resultados</li>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Se todos os itens acima estêo marcados, sua delegaçêo está pronta para 2026.</p>
-<p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">© 2025 FEI - Formaçêo em Engenharia de Intençêo</p>
-      </div>
-
-      <!-- Conclusao -->
-      <div class="bg-gradient-to-r from-nivel-4s to-orange-600 text-white rounded-xl p-8">
-        <h2 class="text-3xl font-bold mb-4">Conclusao do Modulo</h2>
-        <p class="text-lg mb-6">
-          Voce dominou os conceitos essenciais de A Nova Forma de Delegar no contexto de sistemas autonomos 2026.
-        </p>
-        <div class="flex gap-4">
-          <a href="nivel-4s-modulo-8.html" class="px-6 py-3 bg-white text-nivel-4s rounded-lg font-semibold hover:bg-neutral-100">← Módulo 8</a>
-          <a href="nivel-4s-modulo-10.html" class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:opacity-90">Módulo 10 →</a>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-3 gap-8">
-        <div>
-          <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3>
-          <p class="text-sm">Formacao completa para dominar a nova era da IA</p>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Niveis</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li>
-            <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li>
-            <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li>
-            <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-semibold text-white mb-4">Links</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="../index.html" class="hover:text-white">Inicio</a></li>
-            <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Voltar ao Nivel 4S</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm">
-        <p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="../js/app.js"></script>
-  <script>
-    // Initialize syntax highlighting
+</code></pre> </div> <div class="bg-white dark:bg-neutral-800 rounded-xl shadow-sm p-8 mb-8"> <h2 class="text-3xl font-bold text-neutral-900 dark:text-neutral-100 mb-6"> Checklist da Delegação Perfeita </h2> <p class="text-neutral-700 dark:text-neutral-300 mb-4">Antes de delegar qualquer tarefa ou responsabilidade para um sistema autônomo, valide:</p> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Intenção Clara</strong></p> <li class="mb-2">[ ] Objetivo está explicitamente definido (não implícito)</li> <li class="mb-2">[ ] Resultado esperado é mensurável</li> <li class="mb-2">[ ] Prazo ou frequência está especificado</li> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Métricas Quantificadas</strong></p> <li class="mb-2">[ ] Pelo menos 2 métricas objetivas definidas</li> <li class="mb-2">[ ] Valores-alvo especificados</li> <li class="mb-2">[ ] Forma de medição está clara</li> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Limites Explícitos</strong></p> <li class="mb-2">[ ] O que Não pode fazer está documentado</li> <li class="mb-2">[ ] Áreas sensíveis identificadas</li> <li class="mb-2">[ ] Valores/princípios inegociáveis definidos</li> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Autonomia Calibrada</strong></p> <li class="mb-2">[ ] Nível de autonomia adequado ao risco</li> <li class="mb-2">[ ] Pontos de aprovação humana definidos</li> <li class="mb-2">[ ] Protocolo de escalação estabelecido</li> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Contexto Completo</strong></p> <li class="mb-2">[ ] Ferramentas/recursos disponíveis listados</li> <li class="mb-2">[ ] Padrões de qualidade especificados</li> <li class="mb-2">[ ] Tom/estilo de comunicação definido</li> <p class="text-neutral-700 dark:text-neutral-300 mb-4">✅ <strong>Ciclo de Feedback</strong></p> <li class="mb-2">[ ] Frequência de relatórios definida</li> <li class="mb-2">[ ] Métricas serão revisadas periodicamente</li> <li class="mb-2">[ ] Sistema pode evoluir baseado em resultados</li> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">Se todos os itens acima estão marcados, sua delegação está pronta para 2026.</p> <p class="font-bold text-neutral-900 dark:text-neutral-100 mb-2">© 2025 FEI - Formação em Engenharia de Intenção</p> </div> <div class="bg-gradient-to-r from-nivel-4s to-orange-600 text-white rounded-xl p-8"> <h2 class="text-3xl font-bold mb-4">Conclusao do Modulo</h2> <p class="text-lg mb-6"> Voce dominou os conceitos essenciais de A Nova Forma de Delegar no contexto de sistemas autonomos 2026. </p> <div class="flex gap-4"> <a href="nivel-4s-modulo-8.html" class="px-6 py-3 bg-white text-nivel-4s rounded-lg font-semibold hover:bg-neutral-100">← Módulo 8</a> <a href="nivel-4s-modulo-10.html" class="px-6 py-3 bg-nivel-4s text-white rounded-lg font-semibold hover:opacity-90">Módulo 10 →</a> </div> </div> </div> </section> <footer class="bg-neutral-900 dark:bg-black text-neutral-300 py-12"> <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="grid md:grid-cols-3 gap-8"> <div> <h3 class="text-xl font-bold text-white mb-4">FEI - Engenharia de Intencao</h3> <p class="text-sm">Formacao completa para dominar a nova era da IA</p> </div> <div> <h4 class="font-semibold text-white mb-4">Niveis</h4> <ul class="space-y-2 text-sm"> <li><a href="../niveis/nivel-1.html" class="hover:text-white">Nivel 1: Fundamentos</a></li> <li><a href="../niveis/nivel-2.html" class="hover:text-white">Nivel 2: Programa Completo</a></li> <li><a href="../niveis/nivel-3a.html" class="hover:text-white">Nivel 3A: Agentes</a></li> <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Nivel 4S: Sistemas 2026</a></li> </ul> </div> <div> <h4 class="font-semibold text-white mb-4">Links</h4> <ul class="space-y-2 text-sm"> <li><a href="../index.html" class="hover:text-white">Inicio</a></li> <li><a href="../niveis/nivel-4s.html" class="hover:text-white">Voltar ao Nivel 4S</a></li> </ul> </div> </div> <div class="border-t border-neutral-800 mt-8 pt-8 text-center text-sm"> <p>&copy; 2025 FEI - Formacao em Engenharia de Intencao.</p> </div> </div> </footer> <script src="../js/app.js"></script> <script> // Initialize syntax highlighting
     document.addEventListener('DOMContentLoaded', (event) => {
       document.querySelectorAll('pre code').forEach((block) => {
         hljs.highlightBlock(block);
       });
+    }); </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
     });
-  </script>
-</body>
-</html>
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html>
