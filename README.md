@@ -1,26 +1,31 @@
-[![arckhe-fei — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-fei/)
-
 # arckhe-fei — ARCKHÉ AI
 
-Conteúdo do ecossistema **ARCKHÉ AI** publicado neste repositório.
+[![arckhe-fei](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-fei/)
 
-**URL:** https://linnoff88-dev.github.io/arckhe-fei/
+**Conteúdo completo:** [https://linnoff88-dev.github.io/arckhe-fei/](https://linnoff88-dev.github.io/arckhe-fei/)
 
-## Estrutura
+## O que há neste repositório
 
-| Pasta | Conteúdo |
-|---|---|
-| `doc/` | Conteúdo publicado |
-| `downloads/` | Conteúdo publicado |
-| `js/` | Conteúdo publicado |
-| `modulos/` | Conteúdo publicado |
-| `niveis/` | Conteúdo publicado |
+- `INSTRUCOES_NIVEL_2.md`
+- `PADRAO_LAYOUT_NAVEGACAO.md`
+- `PADRAO_MODULOS_INTERATIVOS.md`
+- `doc`
+- `downloads`
+- `index.html`
+- `js`
+- `modulos`
+- `niveis`
+- `package-lock.json`
+- `package.json`
 
-## Navegação
+## Na mesma família (N13)
 
-- [Página publicada](https://linnoff88-dev.github.io/arckhe-fei/)
-- [Repositório](https://github.com/linnoff88-dev/arckhe-fei)
+Outros projetos do núcleo **N13** — Educação ARCKHÉ (cursos temáticos avulsos):
+
+- [curso-monetizacao](https://linnoff88-dev.github.io/arckhe-curso-monetizacao/guia/)
+- [do-prompt-ao-papel](https://linnoff88-dev.github.io/arckhe-do-prompt-ao-papel/guia/)
+- [curso-cinema-ia](https://linnoff88-dev.github.io/arckhe-curso-cinema-ia/guia/)
 
 ---
 
-ARCKHÉ AI · [linnoff88-dev/arckhe-fei](https://github.com/linnoff88-dev/arckhe-fei)
+ARCKHÉ AI · [arckhe-fei](https://github.com/linnoff88-dev/arckhe-fei)
